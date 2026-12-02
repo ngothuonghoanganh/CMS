@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro, Lora } from 'next/font/google';
 import type { ReactNode } from 'react';
 import './globals.css';
 import styles from './layout.module.css';
+import { themeFontVariables } from './theme-fonts';
 
 // Every theme preset of @plp/sections references these two CSS variables.
 const sans = Be_Vietnam_Pro({
@@ -23,7 +24,7 @@ const serif = Lora({
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="vi" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="vi" className={`${sans.variable} ${serif.variable} ${themeFontVariables}`}>
       <body>
         <a className={styles.skipLink} href={`#${MAIN_CONTENT_ID}`}>
           Bỏ qua đến nội dung

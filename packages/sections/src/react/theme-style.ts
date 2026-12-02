@@ -18,10 +18,23 @@ export function schemeStyle(scheme: ColorScheme): CSSProperties {
   };
 }
 
-export function fontStyle(theme: ThemePreset): CSSProperties {
+/**
+ * The preset's fonts, corner radii and heading style as CSS variables (ADR-038). A heading field
+ * the preset leaves out sets no variable, so each section keeps its own value there.
+ */
+export function themeStyle(theme: ThemePreset): CSSProperties {
+  const { type } = theme;
   return {
     '--plp-font-heading': theme.fonts.heading,
     '--plp-font-body': theme.fonts.body,
+    '--plp-radius-card': theme.shape.card,
+    '--plp-radius-button': theme.shape.button,
+    '--plp-radius-image': theme.shape.image,
+    '--plp-radius-input': theme.shape.input,
+    ...(type.weight === undefined ? {} : { '--plp-heading-weight': type.weight }),
+    ...(type.case === undefined ? {} : { '--plp-heading-case': type.case }),
+    ...(type.tracking === undefined ? {} : { '--plp-heading-tracking': type.tracking }),
+    ...(type.leading === undefined ? {} : { '--plp-heading-leading': type.leading }),
   };
 }
 

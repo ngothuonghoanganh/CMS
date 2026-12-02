@@ -17,10 +17,11 @@ export function ThemeDots({ themePresetId }: { themePresetId: ThemePresetId }) {
 
 /**
  * The four color schemes of a preset (Sáng, Nhạt, Thương hiệu, Tối) as "Aa" tiles in the preset's
- * heading font, with the accent dot. Decorative: the preset's name and description label it.
+ * heading font, weight and corners (ADR-038), with the accent dot. Decorative: the preset's name and
+ * description label it.
  */
 export function SchemeStrip({ themePresetId }: { themePresetId: ThemePresetId }) {
-  const { schemes, fonts } = themePresets[themePresetId];
+  const { schemes, fonts, shape, type } = themePresets[themePresetId];
   return (
     <span className={styles.strip} aria-hidden="true">
       {colorSchemeIds.map((id) => {
@@ -34,6 +35,8 @@ export function SchemeStrip({ themePresetId }: { themePresetId: ThemePresetId })
               color: scheme.heading,
               borderColor: scheme.border,
               fontFamily: fonts.heading,
+              fontWeight: type.weight,
+              borderRadius: `min(${shape.card}, 12px)`,
             }}
           >
             Aa

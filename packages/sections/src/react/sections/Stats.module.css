@@ -9,9 +9,11 @@
   margin: 0;
   color: var(--plp-heading);
   font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
+  letter-spacing: var(--plp-heading-tracking, normal);
   font-size: 26px;
-  line-height: 1.25;
-  font-weight: 700;
+  line-height: max(1.25, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 700);
 }
 
 /* Two columns on phones; on wider pages every figure shares one row. */
@@ -35,9 +37,11 @@
 .value {
   color: var(--plp-heading);
   font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
+  letter-spacing: var(--plp-heading-tracking, normal);
   font-size: 28px;
-  line-height: 1.15;
-  font-weight: 700;
+  line-height: max(1.15, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 700);
   /* Digits keep their width while a figure counts up, so it does not jitter. */
   font-variant-numeric: tabular-nums;
 }

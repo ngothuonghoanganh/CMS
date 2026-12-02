@@ -12,10 +12,11 @@
   margin: 0;
   color: var(--plp-heading);
   font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
   font-size: 24px;
-  line-height: 1.25;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  line-height: max(1.25, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 700);
+  letter-spacing: calc(-0.01em + var(--plp-heading-tracking, 0em));
 }
 
 .text {

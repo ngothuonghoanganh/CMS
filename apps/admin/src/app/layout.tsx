@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import '@plp/ui/tokens.css';
 import './globals.css';
 import { Providers } from './providers';
+import { themeFontVariables } from './theme-fonts';
 
 const sans = Be_Vietnam_Pro({
   subsets: ['latin', 'vietnamese'],
@@ -34,7 +35,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="vi" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
+    <html
+      lang="vi"
+      className={`${sans.variable} ${mono.variable} ${serif.variable} ${themeFontVariables}`}
+    >
       <body>
         <Providers>{children}</Providers>
       </body>

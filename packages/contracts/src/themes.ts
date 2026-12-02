@@ -4,7 +4,23 @@ import { z } from 'zod';
  * Identifiers only. The colors and fonts of each preset live in @plp/sections, which must define
  * every id listed here (enforced by its types and its WCAG AA test).
  */
-export const themePresetIds = ['mint', 'indigo', 'sunset'] as const;
+export const themePresetIds = [
+  'mint',
+  'indigo',
+  'sunset',
+  // Added by ADR-038: presets of wave B and of the national styles.
+  'porcelain',
+  'terracotta',
+  'editorial',
+  'gold_night',
+  'steel',
+  'nordic',
+  'manifesto',
+  'washi',
+  'blush',
+  'lucky_red',
+  'sunlit',
+] as const;
 export const themePresetIdSchema = z.enum(themePresetIds);
 export type ThemePresetId = z.infer<typeof themePresetIdSchema>;
 export const DEFAULT_THEME_PRESET: ThemePresetId = 'mint';

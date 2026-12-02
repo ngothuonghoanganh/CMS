@@ -80,7 +80,7 @@
 .root [data-motion='run'][data-motion-accents~='image'] [data-m='media'] {
   animation-name: fade;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--plp-radius-image, 12px);
 }
 
 .root [data-motion='run'][data-motion-accents~='image'] [data-m='media'] img {

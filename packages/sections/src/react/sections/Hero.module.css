@@ -14,7 +14,7 @@
   align-self: flex-start;
   margin: 0;
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--plp-radius-button, 999px);
   background: var(--plp-surface);
   color: var(--plp-link);
   font-size: 13px;
@@ -26,10 +26,11 @@
   margin: 0;
   color: var(--plp-heading);
   font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
   font-size: 30px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  line-height: max(1.2, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 700);
+  letter-spacing: calc(-0.02em + var(--plp-heading-tracking, 0em));
 }
 
 .subheading {
@@ -75,7 +76,7 @@
   isolation: isolate;
   min-height: 420px;
   padding: 40px 24px;
-  border-radius: 16px;
+  border-radius: var(--plp-radius-card, 16px);
   overflow: hidden;
   background: var(--plp-surface);
 }
