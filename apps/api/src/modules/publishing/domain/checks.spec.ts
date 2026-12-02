@@ -403,6 +403,35 @@ describe('evaluateChecks: warnings', () => {
     expect(run([hero]).warnings).toEqual([]);
   });
 
+  it('warns once per section with wording advertising law restricts (ADR-037)', () => {
+    const hero = heroSection({
+      id: 'hero00000001',
+      heading: 'Nha khoa uy tín nhất Quận 3',
+      ctaLabel: 'Cam kết hoàn tiền 100%',
+    });
+    const flagged = setAtPath(hero, 'content.subheading', 'Niềng không đau, uy tín nhất, số 1.');
+    const item = only(run([flagged]).warnings, 'claim_review');
+    expect(item.title).toBe('Section “Hero” có câu quảng cáo cần kiểm tra');
+    // Three phrases at most, each once, in the order of the fields.
+    expect(item.description).toMatch(/^Có “uy tín nhất”, “không đau”, “số 1”\. Luật Quảng cáo/);
+    expect(item.target).toEqual({ kind: 'section', sectionId: hero.id, fieldPath: 'heading' });
+    expect(item.fingerprint).toBe(`claim_review:section:${hero.id}`);
+    // The button text alone is enough, and the target points at its label.
+    const button = only(
+      run([heroSection({ id: 'hero00000002', ctaLabel: 'Cam kết hoàn tiền' })]).warnings,
+      'claim_review',
+    );
+    expect(button.target).toMatchObject({ fieldPath: 'primaryCta.label' });
+    // A field the variant hides is not on the page.
+    const centered = heroSection({
+      id: 'hero00000003',
+      variant: 'centered',
+      secondaryLabel: 'Số 1 Sài Gòn',
+    });
+    expect(codes(run([centered]).warnings)).not.toContain('claim_review');
+    expect(run([heroSection()]).warnings).toEqual([]);
+  });
+
   it('warns about a missing or long SEO title and description', () => {
     expect(
       codes(run([heroSection()], { seo: cleanSeo({ title: '', description: '' }) }).warnings),

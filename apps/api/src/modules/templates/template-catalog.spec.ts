@@ -42,7 +42,7 @@ describe('the system catalog as the API serves it', () => {
       goal: 'lead',
       industry: 'dental_health',
       hasForm: true,
-      updatedAt: '2026-11-04T00:00:00.000Z',
+      updatedAt: '2026-12-02T00:00:00.000Z',
     });
     expect(summary.sections).toHaveLength(8);
     expect(toTemplateSummary(systemTemplateOrNotFound('nha-hang-thuc-don')).hasForm).toBe(false);
@@ -59,18 +59,19 @@ describe('the system catalog as the API serves it', () => {
 
 describe('systemTemplateForRef', () => {
   it('returns the template at the version the user previewed', () => {
-    const template = systemTemplateForRef({ ...start, version: 2 });
+    const template = systemTemplateForRef({ ...start, version: 3 });
     expect(template.id).toBe('nha-khoa-uu-dai');
   });
 
   it('refuses any other version with the current one, rather than make it unseen', () => {
-    // Version 1 is the one before motion styles (ADR-032).
-    for (const version of [1, 99]) {
+    // Version 1 is the one before motion styles (ADR-032), version 2 the one before usable copy
+    // (ADR-037).
+    for (const version of [1, 2, 99]) {
       expect(errorOf(() => systemTemplateForRef({ ...start, version }))).toMatchObject({
         status: 409,
         code: 'template_changed',
-        title: 'Mẫu “Ưu đãi dịch vụ nha khoa” đã có phiên bản mới (v2)',
-        context: { currentVersion: 2 },
+        title: 'Mẫu “Ưu đãi dịch vụ nha khoa” đã có phiên bản mới (v3)',
+        context: { currentVersion: 3 },
       });
     }
   });

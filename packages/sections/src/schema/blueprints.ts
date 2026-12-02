@@ -491,7 +491,7 @@ function blueprint(goal: PageGoal, siteName: string): readonly SampleSection[] {
               benefit('heart', 'Chúng tôi là ai', 'Năm thành lập, đội ngũ và điều bạn tin tưởng.'),
               benefit(
                 'heart',
-                'Cam kết với khách hàng',
+                'Cách chúng tôi làm việc',
                 'Điều khách hàng luôn nhận được khi làm việc với bạn.',
               ),
             ],
