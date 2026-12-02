@@ -87,11 +87,11 @@ describe('TemplateLibrary', () => {
     renderLibrary();
     expect(screen.getByRole('heading', { level: 1, name: 'Templates' })).toBeInTheDocument();
     const tabs = screen.getByRole('navigation', { name: 'Nguồn mẫu' });
-    expect(within(tabs).getByRole('link', { name: 'Tất cả · 19' })).toHaveAttribute(
+    expect(within(tabs).getByRole('link', { name: 'Tất cả · 31' })).toHaveAttribute(
       'aria-current',
       'page',
     );
-    expect(within(tabs).getByRole('link', { name: 'Hệ thống · 19' })).toHaveAttribute(
+    expect(within(tabs).getByRole('link', { name: 'Hệ thống · 31' })).toHaveAttribute(
       'href',
       `/workspaces/${WORKSPACE_ID}/templates?source=system&site=${KITCHEN_ID}`,
     );
@@ -102,7 +102,7 @@ describe('TemplateLibrary', () => {
       `/sites/${KITCHEN_ID}/pages/new/ai`,
     );
     expect(cardNames()).toEqual(templateSummaries.map((template) => template.name));
-    expect(screen.getByRole('status')).toHaveTextContent('19 mẫu');
+    expect(screen.getByRole('status')).toHaveTextContent('31 mẫu');
 
     const card = screen.getByRole('article', { name: 'Ưu đãi dịch vụ nha khoa' });
     expect(
@@ -134,8 +134,9 @@ describe('TemplateLibrary', () => {
     expect(cardNames()).toEqual([
       'Ưu đãi khai trương phòng tập',
       'Gói tập cá nhân với huấn luyện viên',
+      'Studio yoga · lớp thử',
     ]);
-    expect(screen.getByRole('status')).toHaveTextContent('2 mẫu');
+    expect(screen.getByRole('status')).toHaveTextContent('3 mẫu');
   });
 
   it('filters by goal, industry and form, with removable chips', async () => {
@@ -145,7 +146,7 @@ describe('TemplateLibrary', () => {
     const goals = within(filters).getByRole('group', { name: 'MỤC TIÊU' });
     const industries = within(filters).getByRole('group', { name: 'NGÀNH' });
     expect(
-      within(goals).getByRole('checkbox', { name: 'Thu lead tư vấn 6 mẫu' }),
+      within(goals).getByRole('checkbox', { name: 'Thu lead tư vấn 10 mẫu' }),
     ).toBeInTheDocument();
 
     await user.click(within(goals).getByRole('checkbox', { name: /Sự kiện \/ webinar/ }));
@@ -168,7 +169,7 @@ describe('TemplateLibrary', () => {
     await user.click(within(results).getByRole('button', { name: 'Bỏ lọc Bất động sản' }));
     // The last chip gone, focus is back on the search.
     expect(screen.getByRole('searchbox', { name: 'Tìm template' })).toHaveFocus();
-    expect(cardNames()).toHaveLength(19);
+    expect(cardNames()).toHaveLength(31);
   });
 
   it('says why nothing matches, and clears the filters', async () => {
@@ -186,7 +187,7 @@ describe('TemplateLibrary', () => {
     // Or the AI drafts it, as board 17 offers when nothing fits.
     expect(screen.getAllByRole('link', { name: 'Tạo bằng AI' })).toHaveLength(2);
     await user.click(screen.getByRole('button', { name: 'Xóa bộ lọc' }));
-    expect(cardNames()).toHaveLength(19);
+    expect(cardNames()).toHaveLength(31);
     expect(screen.getByRole('searchbox', { name: 'Tìm template' })).toHaveFocus();
   });
 
@@ -200,7 +201,7 @@ describe('TemplateLibrary', () => {
         'Bạn xem được mọi mẫu. Chỉ Chủ sở hữu, Quản trị, Biên tập và Cộng tác viên tạo được trang từ mẫu.',
       ),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /^Xem trước/ })).toHaveLength(19);
+    expect(screen.getAllByRole('link', { name: /^Xem trước/ })).toHaveLength(31);
   });
 
   it('offers a first site to a workspace without one', () => {
@@ -310,11 +311,11 @@ describe('TemplateLibrary', () => {
   it('marks the tab of the source being shown', () => {
     renderLibrary({ tab: 'system' });
     const tabs = screen.getByRole('navigation', { name: 'Nguồn mẫu' });
-    expect(within(tabs).getByRole('link', { name: 'Hệ thống · 19' })).toHaveAttribute(
+    expect(within(tabs).getByRole('link', { name: 'Hệ thống · 31' })).toHaveAttribute(
       'aria-current',
       'page',
     );
-    expect(within(tabs).getByRole('link', { name: 'Tất cả · 19' })).toHaveAttribute(
+    expect(within(tabs).getByRole('link', { name: 'Tất cả · 31' })).toHaveAttribute(
       'href',
       `/workspaces/${WORKSPACE_ID}/templates?site=${KITCHEN_ID}`,
     );
@@ -345,7 +346,7 @@ describe('TemplateLibrary', () => {
         'href',
         `/workspaces/${WORKSPACE_ID}/templates?source=marketplace&site=${KITCHEN_ID}`,
       );
-      expect(within(tabs).getByRole('link', { name: 'Tất cả · 22' })).toBeInTheDocument();
+      expect(within(tabs).getByRole('link', { name: 'Tất cả · 34' })).toBeInTheDocument();
       expect(
         within(screen.getByRole('article', { name: owned.name })).getByText(
           'MARKETPLACE · ĐÃ SỞ HỮU',

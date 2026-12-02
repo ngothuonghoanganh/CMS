@@ -1194,5 +1194,9 @@ describe('style variants (ADR-038)', () => {
       'data-placeholder="Số giấy phép, nơi cấp, ngày cấp"',
     );
     expect(render({ ...legal, variant: 'basic' }, liveCtx())).not.toContain('0312345678');
+    // A preview of the template library draws in edit mode without editing: no empty label.
+    const preview = render(legal, liveCtx({ mode: 'edit' }));
+    expect(preview).toContain('0312345678');
+    expect(preview).not.toContain('Giấy phép: ');
   });
 });

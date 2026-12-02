@@ -21,17 +21,21 @@ test.describe('TP2 · Template library v2', () => {
     const { site } = await setUpSite(page.request);
     await setUpLeadCaptureViaApi(page.request, site.id);
 
-    // 1. The library holds 19 system templates; the new industry narrows it to one.
+    // 1. The library holds 31 system templates; the new industry narrows it to two.
     await page.goto(`/workspaces/${site.workspaceId}/templates?site=${site.id}`);
     await expect(page.getByRole('heading', { level: 1, name: 'Templates' })).toBeVisible();
     const tabs = page.getByRole('navigation', { name: 'Nguồn mẫu' });
-    await expect(tabs.getByRole('link', { name: 'Hệ thống · 19' })).toBeVisible();
+    await expect(tabs.getByRole('link', { name: 'Hệ thống · 31' })).toBeVisible();
     await page
       .getByRole('complementary', { name: 'Bộ lọc' })
       .getByRole('checkbox', { name: /Nội thất & xây dựng/ })
       .check();
     const results = page.getByRole('region', { name: 'Kết quả' });
-    await expect(results.getByRole('heading', { level: 2 })).toHaveText([TEMPLATE]);
+    // The second is the Nordic one of ADR-038.
+    await expect(results.getByRole('heading', { level: 2 })).toHaveText([
+      TEMPLATE,
+      'Nội thất gỗ đóng theo đơn',
+    ]);
 
     // 2. A draft from it opens in the editor.
     await results.getByRole('button', { name: `Dùng mẫu ${TEMPLATE}` }).click();

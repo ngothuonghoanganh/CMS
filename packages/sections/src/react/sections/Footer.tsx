@@ -50,9 +50,11 @@ export function FooterSection({ section, content, ctx }: SectionProps<FooterCont
   // A page with a form always links its privacy policy (ADR-007, ADR-017), after the owner's own
   // links and only once: an owner's link to the same address already is that link.
   const policyUrl = ctx.leadCapture?.policyUrl ?? null;
+  // Only a canvas that edits keeps an empty line, to fill in; a preview leaves its label out too.
+  const editable = editing && ctx.onTextChange !== undefined;
   const legalLines =
     section.variant === 'legal'
-      ? LEGAL_LINES.filter(({ key }) => editing || filled(content[key] ?? ''))
+      ? LEGAL_LINES.filter(({ key }) => editable || filled(content[key] ?? ''))
       : [];
   const showPolicy =
     policyUrl !== null &&

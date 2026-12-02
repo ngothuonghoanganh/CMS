@@ -86,6 +86,42 @@ function stat(label: string) {
   return { value: '', label };
 }
 
+/** A figure with the line that says where it comes from, for "Số cỡ lớn" (ADR-038). */
+function sourced(label: string, source: string) {
+  return { ...stat(label), source };
+}
+
+/** The navigation bar with one line of offer above it (ADR-038). */
+function navbarOffer(label: string, role: string, announcement: string): SampleSection {
+  return {
+    type: 'navbar',
+    variant: 'announcement',
+    label: role,
+    sample: { cta: cta(label), announcement },
+  };
+}
+
+/**
+ * The footer with the legal details of the business (ADR-038). A clinic also names its licence
+ * and the person responsible for its medical work.
+ */
+function legalFooter(label: string, medical: boolean): SampleSection {
+  return {
+    type: 'footer',
+    variant: 'legal',
+    label,
+    sample: {
+      ...footer.sample,
+      legalName: '[Tên công ty hoặc hộ kinh doanh]',
+      taxCode: '[Mã số doanh nghiệp]',
+      license: medical
+        ? '[Số giấy phép hoạt động khám bệnh, chữa bệnh, nơi cấp, ngày cấp]'
+        : '[Số giấy phép kinh doanh, nơi cấp, ngày cấp]',
+      responsible: medical ? '[Họ tên, chức danh]' : '',
+    },
+  };
+}
+
 const UPDATED_ON = '2026-12-02';
 
 /*
@@ -2167,6 +2203,1382 @@ export const systemTemplates: readonly SystemTemplate[] = [
           submitLabel: 'Giữ chỗ',
           successTitle: 'Đã nhận yêu cầu giữ chỗ',
           successMessage: 'Chúng tôi sẽ gọi lại để xác nhận số chỗ và hướng dẫn đặt cọc.',
+        },
+      },
+      footer,
+    ],
+  },
+  // Wave B, milestone 1 (ADR-038): two templates per design style, each drawn with its own theme.
+  {
+    id: 'nha-hang-nhat-omakase',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Nhà hàng Nhật · đặt chỗ omakase',
+    description: 'Tiêu đề chữ lớn, một bữa omakase diễn ra thế nào, điều nên biết và form đặt chỗ.',
+    details:
+      'Cho nhà hàng Nhật phục vụ theo quầy hay theo suất: một câu mở đầu cỡ lớn, các phần của bữa ăn theo mùa, điều khách nên biết trước khi đến, câu chuyện của thực khách và form đặt chỗ theo lượt.',
+    goal: 'lead',
+    industry: 'food_beverage',
+    style: 'minimal',
+    motion: 'lively',
+    themePresetId: 'washi',
+    designStyle: 'japan',
+    sections: [
+      navbar('Đặt chỗ', 'Thanh điều hướng · nút đặt chỗ'),
+      {
+        type: 'hero',
+        variant: 'statement',
+        label: 'Hero chữ lớn · lời mời đến quầy',
+        sample: {
+          eyebrow: 'Omakase · [số] chỗ ngồi mỗi lượt',
+          heading: 'Mười hai món theo mùa, đầu bếp phục vụ từng vị khách tại quầy',
+          subheading:
+            'Thực đơn đổi theo cá về trong tuần. Mỗi tối hai lượt, [giờ] và [giờ], tại [địa chỉ].',
+          primaryCta: cta('Đặt chỗ ngồi'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'steps',
+        label: 'Một bữa omakase',
+        sample: {
+          heading: 'Một bữa omakase diễn ra thế nào',
+          items: [
+            benefit('check', 'Khai vị', 'Món nguội theo mùa và súp miso nấu với nước dùng dashi.'),
+            benefit(
+              'check',
+              'Sashimi và nigiri',
+              'Đầu bếp cắt và nắm từng miếng trước mặt bạn, theo thứ tự từ vị nhẹ tới đậm.',
+            ),
+            benefit('check', 'Món nóng và tráng miệng', 'Món nướng, mì hoặc cơm, rồi tráng miệng.'),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'grid',
+        label: 'Điều nên biết trước khi đến',
+        sample: {
+          heading: 'Điều nên biết trước khi đến',
+          items: [
+            benefit('clock', 'Đặt trước [số] ngày', 'Mỗi lượt có [số] chỗ, giữ bàn 15 phút.'),
+            benefit(
+              'leaf',
+              'Báo trước món bạn không dùng',
+              'Dị ứng hay không ăn đồ sống, đầu bếp đổi món cho bạn.',
+            ),
+            benefit('heart', 'Giá [giá] một suất', 'Chưa gồm đồ uống. Có trà và sake theo món.'),
+          ],
+        },
+      },
+      {
+        type: 'testimonials',
+        variant: 'story',
+        label: 'Câu chuyện của thực khách',
+        sample: {
+          heading: 'Thực khách kể lại',
+          items: [
+            realTestimonial('một thực khách đến lần đầu', 'Thực khách lượt [giờ]'),
+            realTestimonial('một thực khách quen', 'Thực khách từ năm [năm]'),
+          ],
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq(
+              'Có suất cho người không ăn đồ sống không?',
+              'Có. Báo khi đặt chỗ, đầu bếp thay sashimi bằng món nướng và món hấp.',
+            ),
+            faq(
+              'Đổi hoặc hủy chỗ thế nào?',
+              'Báo trước [số] giờ để đổi lượt. Hủy sát giờ, nhà hàng giữ tiền cọc [số tiền].',
+            ),
+            faq(
+              'Có nhận nhóm đông không?',
+              'Quầy nhận tối đa [số] khách một nhóm. Nhóm lớn hơn, gọi để đặt cả lượt.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form đặt chỗ',
+        sample: {
+          heading: 'Đặt chỗ ngồi tại quầy',
+          description:
+            'Để lại tên, số điện thoại, ngày, lượt và số khách. Nhà hàng gọi lại xác nhận trong ngày.',
+          showMessage: true,
+          submitLabel: 'Đặt chỗ',
+          successTitle: 'Đã nhận yêu cầu đặt chỗ',
+          successMessage: 'Nhà hàng sẽ gọi lại để xác nhận lượt và tiền cọc.',
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'homestay-kieu-nhat',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Homestay kiểu Nhật · đặt phòng',
+    description: 'Phòng tatami, một ngày ở homestay, số liệu có nguồn và form đặt phòng.',
+    details:
+      'Cho homestay hay nhà nghỉ theo phong cách Nhật: các loại phòng, một ngày ở đó diễn ra thế nào, vài con số có nguồn, câu chuyện của khách và form đặt phòng theo ngày.',
+    goal: 'lead',
+    industry: 'travel',
+    style: 'calm',
+    motion: 'smooth',
+    themePresetId: 'washi',
+    designStyle: 'japan',
+    sections: [
+      navbar('Đặt phòng', 'Thanh điều hướng · nút đặt phòng'),
+      {
+        type: 'hero',
+        variant: 'split',
+        label: 'Hero · phòng và vị trí',
+        sample: {
+          eyebrow: '[Số] phòng · cách [địa điểm] [số] phút đi bộ',
+          heading: 'Phòng chiếu tatami, bồn tắm gỗ và bữa sáng kiểu Nhật',
+          subheading:
+            'Một căn nhà gỗ yên tĩnh ở [khu vực], hợp cho cặp đôi và gia đình nhỏ. Nhận phòng từ [giờ], trả phòng trước [giờ].',
+          primaryCta: cta('Đặt phòng'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'grid',
+        label: 'Các loại phòng',
+        sample: {
+          heading: 'Chọn phòng',
+          items: [
+            benefit(
+              'leaf',
+              'Phòng đôi nhìn ra vườn',
+              'Từ [giá] một đêm, gồm bữa sáng cho 2 người.',
+            ),
+            benefit(
+              'heart',
+              'Phòng gia đình',
+              'Từ [giá] một đêm, ngủ được 4 người trên nệm futon.',
+            ),
+            benefit('star', 'Phòng có bồn tắm gỗ', 'Từ [giá] một đêm, bồn tắm riêng trong phòng.'),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'steps',
+        label: 'Một ngày ở homestay',
+        sample: {
+          heading: 'Một ngày ở [Tên homestay]',
+          items: [
+            benefit('check', 'Buổi sáng', 'Bữa sáng với cơm, cá nướng và súp miso dọn tại phòng.'),
+            benefit('check', 'Buổi chiều', 'Mượn xe đạp đi quanh [khu vực], hoặc đọc sách ở hiên.'),
+            benefit('check', 'Buổi tối', 'Tắm bồn gỗ và trà nóng trước giờ nghỉ.'),
+          ],
+        },
+      },
+      {
+        type: 'stats',
+        variant: 'big',
+        label: 'Số liệu cỡ lớn · có nguồn',
+        sample: {
+          heading: 'Vài con số của chúng tôi',
+          items: [
+            sourced('lượt khách năm [năm]', 'Theo sổ đặt phòng của homestay'),
+            sourced('phút đi bộ ra [địa điểm]', 'Đo theo đường đi bộ ngắn nhất'),
+          ],
+        },
+      },
+      {
+        type: 'testimonials',
+        variant: 'story',
+        label: 'Câu chuyện của khách',
+        sample: {
+          heading: 'Khách kể lại',
+          items: [
+            realTestimonial('một cặp đôi đã ở', 'Ở [số] đêm, tháng [tháng]'),
+            realTestimonial('một gia đình đã ở', 'Gia đình [số] người'),
+          ],
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq('Có chỗ đậu xe không?', 'Có chỗ cho [số] xe máy và [số] ô tô, báo trước khi đến.'),
+            faq(
+              'Trẻ em có ở được không?',
+              'Được. Trẻ dưới [số] tuổi ngủ chung với bố mẹ không tính phí.',
+            ),
+            faq(
+              'Hủy phòng thế nào?',
+              'Hủy trước [số] ngày được hoàn cọc. Hủy sát ngày nhận phòng, homestay giữ tiền cọc.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form đặt phòng',
+        sample: {
+          heading: 'Đặt phòng',
+          description:
+            'Để lại tên, số điện thoại, ngày đến, số đêm và số khách. Homestay gọi lại báo phòng trống.',
+          showMessage: true,
+          submitLabel: 'Gửi yêu cầu đặt phòng',
+          successTitle: 'Đã nhận yêu cầu đặt phòng',
+          successMessage: 'Homestay sẽ gọi lại báo phòng trống và hướng dẫn đặt cọc.',
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'cham-soc-da-kieu-han',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Chăm sóc da kiểu Hàn · ưu đãi khách mới',
+    description: 'Thanh ưu đãi, "Da bạn đang gặp…?", liệu trình từng bước, form đặt lịch soi da.',
+    details:
+      'Cho spa chăm sóc da: một dòng ưu đãi trên đầu trang, những điều da khách đang gặp, một buổi chăm sóc gồm những bước nào, cảm nhận khách, câu hỏi về da nhạy cảm và form đặt lịch soi da. Chân trang có thông tin pháp lý.',
+    goal: 'promo',
+    industry: 'spa_beauty',
+    style: 'calm',
+    motion: 'luxe',
+    themePresetId: 'blush',
+    designStyle: 'korea',
+    sections: [
+      navbarOffer(
+        'Đặt lịch',
+        'Thanh ưu đãi · nút đặt lịch',
+        'Khách mới giảm [số]% buổi đầu · đến hết [ngày]',
+      ),
+      {
+        type: 'hero',
+        variant: 'centered',
+        label: 'Hero · liệu trình và ưu đãi',
+        sample: {
+          eyebrow: 'Liệu trình [số] bước · khoảng [số] phút',
+          heading: 'Làm sạch, cấp ẩm và dưỡng da theo đúng loại da của bạn',
+          subheading:
+            'Chuyên viên soi da trước buổi đầu, chọn liệu trình hợp với da bạn và báo giá trước khi làm.',
+          primaryCta: cta('Đặt lịch soi da'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'problems',
+        label: 'Bạn đang gặp…? · nỗi lo về da',
+        sample: {
+          heading: 'Da bạn đang gặp những điều này?',
+          items: [
+            benefit(
+              'check',
+              'Da khô, bong tróc trong phòng máy lạnh',
+              'Kem dưỡng thấm nhanh rồi lại khô sau vài giờ.',
+            ),
+            benefit('check', 'Vùng chữ T đổ dầu, lỗ chân lông rõ', 'Lớp nền trôi trước giờ trưa.'),
+            benefit(
+              'check',
+              'Da xỉn màu sau nhiều tuần thiếu ngủ',
+              'Trang điểm nhiều hơn mà da vẫn mệt.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'steps',
+        label: 'Một buổi chăm sóc da',
+        sample: {
+          heading: 'Một buổi chăm sóc da',
+          items: [
+            benefit(
+              'check',
+              'Soi da và tư vấn',
+              'Chuyên viên xem loại da và hỏi sản phẩm bạn đang dùng.',
+            ),
+            benefit('check', 'Làm sạch sâu', 'Tẩy trang, rửa mặt và làm sạch lỗ chân lông.'),
+            benefit(
+              'check',
+              'Mặt nạ và massage',
+              'Mặt nạ cấp ẩm, massage mặt và cổ khoảng [số] phút.',
+            ),
+            benefit(
+              'check',
+              'Dưỡng da tại nhà',
+              'Bạn nhận lịch chăm sóc tại nhà ghi theo loại da.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'testimonials',
+        variant: 'cards',
+        label: 'Cảm nhận khách hàng',
+        sample: {
+          heading: 'Khách hàng nói gì',
+          items: [
+            realTestimonial('một khách da khô', 'Khách liệu trình cấp ẩm'),
+            realTestimonial('một khách da dầu', 'Khách liệu trình làm sạch'),
+            realTestimonial('một khách quen', 'Khách từ năm [năm]'),
+          ],
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq(
+              'Da nhạy cảm có làm được không?',
+              'Chuyên viên hỏi tiền sử dị ứng và thử sản phẩm trên vùng da nhỏ trước. Da đang viêm hay đang điều trị thì nên hỏi bác sĩ da liễu trước.',
+            ),
+            faq(
+              'Bao lâu nên làm một lần?',
+              'Thường [số] tuần một lần, tùy loại da và mùa trong năm.',
+            ),
+            faq(
+              'Ưu đãi khách mới áp dụng thế nào?',
+              'Giảm [số]% cho buổi đầu tiên của khách chưa từng đến, đặt lịch trước [ngày].',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form đặt lịch soi da',
+        sample: {
+          heading: 'Đặt lịch soi da',
+          description: 'Để lại tên và số điện thoại, spa gọi lại hẹn giờ trong ngày làm việc.',
+          submitLabel: 'Đặt lịch',
+          successTitle: 'Đã nhận lịch hẹn của bạn',
+          successMessage: 'Spa sẽ gọi lại để xác nhận giờ hẹn.',
+        },
+      },
+      legalFooter('Chân trang · địa chỉ và thông tin pháp lý', false),
+    ],
+  },
+  {
+    id: 'lop-tieng-han-khai-giang',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Lớp tiếng Hàn khai giảng',
+    description: 'Thanh khai giảng, ô bento về lớp học, số cỡ lớn có nguồn và form giữ chỗ.',
+    details:
+      'Cho trung tâm ngoại ngữ mở lớp mới: ngày khai giảng trên thanh đầu trang, lớp học có gì trong các ô bento, vài con số có nguồn, câu chuyện học viên và form giữ chỗ.',
+    goal: 'event',
+    industry: 'education',
+    style: 'bold',
+    motion: 'lively',
+    themePresetId: 'blush',
+    designStyle: 'korea',
+    sections: [
+      navbarOffer('Giữ chỗ', 'Thanh khai giảng · nút giữ chỗ', 'Khai giảng [ngày] · còn [số] chỗ'),
+      {
+        type: 'hero',
+        variant: 'split',
+        label: 'Hero · lớp và lịch học',
+        sample: {
+          eyebrow: 'Sơ cấp 1 · [số] buổi · [số] học viên mỗi lớp',
+          heading: 'Học tiếng Hàn từ bảng chữ cái tới hội thoại hằng ngày',
+          subheading:
+            'Lớp tối thứ [thứ] và thứ [thứ], cô [Họ tên] dạy cùng trợ giảng người Hàn. Học thử buổi đầu trước khi đóng học phí.',
+          primaryCta: cta('Giữ chỗ lớp mới'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'bento',
+        label: 'Ô bento · lớp học có gì',
+        sample: {
+          heading: 'Lớp học có gì',
+          items: [
+            benefit('smile', 'Lớp [số] học viên', 'Ai cũng được nói trong mỗi buổi học.'),
+            benefit('star', 'Giáo trình [tên]', 'Kèm sách bài tập và file nghe.'),
+            benefit('heart', 'Luyện nói với người Hàn', 'Mỗi tuần một buổi hội thoại.'),
+            benefit('clock', 'Học bù khi vắng', 'Xem lại bài giảng và học bù ở lớp khác.'),
+          ],
+        },
+      },
+      {
+        type: 'stats',
+        variant: 'big',
+        label: 'Số liệu cỡ lớn · có nguồn',
+        sample: {
+          heading: 'Trung tâm qua những con số',
+          items: [
+            sourced('học viên đã học tại trung tâm', 'Theo danh sách học viên từ năm [năm]'),
+            sourced('khóa đã khai giảng', 'Theo lịch khai giảng của trung tâm'),
+            sourced('học viên mỗi lớp', 'Sĩ số tối đa của lớp sơ cấp'),
+          ],
+        },
+      },
+      {
+        type: 'testimonials',
+        variant: 'story',
+        label: 'Câu chuyện học viên',
+        sample: {
+          heading: 'Học viên kể lại',
+          items: [
+            realTestimonial('một học viên khóa trước', 'Học viên sơ cấp, khóa [số]'),
+            realTestimonial('một học viên đi làm', 'Học viên lớp tối'),
+          ],
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq(
+              'Chưa biết gì về tiếng Hàn có học được không?',
+              'Được. Lớp sơ cấp 1 bắt đầu từ bảng chữ cái và cách phát âm.',
+            ),
+            faq('Học phí đóng thế nào?', '[Số tiền] cho cả khóa, đóng một lần hoặc chia [số] đợt.'),
+            faq(
+              'Vắng buổi thì sao?',
+              'Bạn xem lại bài giảng và học bù ở lớp cùng trình độ trong tuần.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form giữ chỗ',
+        sample: {
+          heading: 'Giữ chỗ lớp khai giảng [ngày]',
+          description:
+            'Để lại tên và số điện thoại, trung tâm gọi lại xếp lớp và hẹn buổi học thử.',
+          showEmail: true,
+          submitLabel: 'Giữ chỗ',
+          successTitle: 'Đã nhận đăng ký giữ chỗ',
+          successMessage: 'Trung tâm sẽ gọi lại để xếp lớp và hẹn buổi học thử.',
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'tiem-dimsum-khai-truong',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Tiệm dimsum khai trương',
+    description:
+      'Thanh ưu đãi khai trương, món nên gọi, dải đặt bàn nhóm và thanh Gọi/Zalo dính đáy.',
+    details:
+      'Cho nhà hàng, tiệm ăn mới mở: ưu đãi tuần khai trương trên đầu trang, những món nên gọi, dải đặt bàn cho nhóm, câu hỏi về chỗ đậu xe và giao hàng, và nút Gọi, Zalo luôn ở đáy màn hình điện thoại.',
+    goal: 'promo',
+    industry: 'food_beverage',
+    style: 'bold',
+    motion: 'lively',
+    themePresetId: 'lucky_red',
+    designStyle: 'china',
+    sections: [
+      navbarOffer(
+        'Đặt bàn',
+        'Thanh ưu đãi khai trương · nút đặt bàn',
+        'Tuần khai trương [ngày]–[ngày]: tặng [món] cho mỗi bàn',
+      ),
+      {
+        type: 'hero',
+        variant: 'centered',
+        label: 'Hero · khai trương',
+        sample: {
+          eyebrow: 'Khai trương [ngày] · [địa chỉ]',
+          heading: 'Dimsum hấp mỗi sáng, trà nóng rót tận bàn',
+          subheading:
+            'Hơn [số] món dimsum, mì và cháo, mở cửa từ [giờ] sáng. Tuần đầu, mỗi bàn được tặng [món].',
+          primaryCta: cta('Đặt bàn'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'grid',
+        label: 'Món nên gọi',
+        sample: {
+          heading: 'Món nên gọi',
+          items: [
+            benefit('star', 'Há cảo tôm', '[Giá] một xửng 4 viên, hấp khi bạn gọi.'),
+            benefit('heart', 'Xíu mại', '[Giá] một xửng, nhân thịt và tôm.'),
+            benefit('smile', 'Bánh bao kim sa', '[Giá] một xửng 3 cái, nhân trứng muối.'),
+          ],
+        },
+      },
+      {
+        type: 'cta_band',
+        variant: 'band',
+        label: 'Dải kêu gọi · đặt bàn nhóm',
+        sample: {
+          heading: 'Đặt bàn cho nhóm từ [số] người',
+          text: 'Bàn tròn [số] chỗ và phòng riêng cho tiệc gia đình, đặt trước [số] ngày.',
+          cta: cta('Đặt bàn nhóm'),
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq(
+              'Ưu đãi khai trương áp dụng thế nào?',
+              'Từ [ngày] đến [ngày], mỗi bàn được tặng một phần [món], không cần đặt trước.',
+            ),
+            faq('Có chỗ đậu xe không?', 'Có chỗ đậu xe máy trước tiệm. Ô tô đậu ở [địa điểm].'),
+            faq('Có giao tận nơi không?', 'Có, trong bán kính [số] km, gọi hoặc nhắn Zalo để đặt.'),
+          ],
+        },
+      },
+      {
+        type: 'quick_contact',
+        variant: 'sticky_bar',
+        label: 'Thanh Gọi / Zalo dính đáy',
+        sample: {
+          heading: 'Đặt bàn hoặc hỏi món',
+          text: 'Gọi hoặc nhắn Zalo, tiệm trả lời từ [giờ] đến [giờ] mỗi ngày.',
+          call: { label: 'Gọi đặt bàn', link: { kind: 'phone', phone: '' } },
+          zalo: { label: 'Nhắn Zalo', link: { kind: 'zalo', phone: '' } },
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'phong-kham-dong-y',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Phòng khám Đông y',
+    description:
+      'Những điều bệnh nhân đang gặp, một lần khám, số liệu có nguồn và thông tin pháp lý.',
+    details:
+      'Trang giới thiệu cho phòng khám y học cổ truyền: những điều bệnh nhân hay gặp, một lần khám gồm những gì, vài con số có nguồn, câu chuyện bệnh nhân, nút Gọi, Zalo dính đáy màn hình và chân trang có giấy phép, người chịu trách nhiệm chuyên môn.',
+    goal: 'about',
+    industry: 'dental_health',
+    style: 'calm',
+    motion: 'subtle',
+    themePresetId: 'lucky_red',
+    designStyle: 'china',
+    sections: [
+      navbar('Đặt lịch khám', 'Thanh điều hướng · nút đặt lịch'),
+      {
+        type: 'hero',
+        variant: 'split',
+        label: 'Hero · lời giới thiệu',
+        sample: {
+          eyebrow: 'Phòng khám y học cổ truyền · [Quận]',
+          heading: 'Khám bằng y học cổ truyền, châm cứu và xoa bóp bấm huyệt',
+          subheading:
+            'Lương y [Họ tên] khám trực tiếp, giải thích tình trạng và hướng điều trị trước khi kê thuốc.',
+          primaryCta: cta('Đặt lịch khám'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'problems',
+        label: 'Bạn đang gặp…? · điều bệnh nhân hay gặp',
+        sample: {
+          heading: 'Bạn đang gặp những điều này?',
+          items: [
+            benefit(
+              'check',
+              'Mỏi vai gáy khi ngồi làm việc lâu',
+              'Cổ cứng và đau lan xuống vai vào cuối ngày.',
+            ),
+            benefit('check', 'Khó ngủ, ngủ không sâu giấc', 'Thức giấc giữa đêm và mệt khi dậy.'),
+            benefit(
+              'check',
+              'Đau lưng khi trở trời',
+              'Đau âm ỉ vùng thắt lưng, cúi người thấy khó.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'steps',
+        label: 'Một lần khám',
+        sample: {
+          heading: 'Một lần khám gồm những gì',
+          items: [
+            benefit(
+              'check',
+              'Bắt mạch và hỏi bệnh',
+              'Lương y hỏi triệu chứng, thói quen và thuốc đang dùng.',
+            ),
+            benefit(
+              'check',
+              'Hướng điều trị và chi phí',
+              'Bạn biết trước số buổi và chi phí dự kiến.',
+            ),
+            benefit(
+              'check',
+              'Châm cứu, xoa bóp hoặc thuốc',
+              'Điều trị tại phòng khám hoặc mang thuốc về sắc.',
+            ),
+            benefit('check', 'Hẹn tái khám', 'Phòng khám nhắn nhắc lịch tái khám qua Zalo.'),
+          ],
+        },
+      },
+      {
+        type: 'stats',
+        variant: 'big',
+        label: 'Số liệu cỡ lớn · có nguồn',
+        sample: {
+          heading: 'Phòng khám qua những con số',
+          items: [
+            sourced('năm lương y [Họ tên] hành nghề', 'Theo chứng chỉ hành nghề số [số]'),
+            sourced('lượt khám năm [năm]', 'Theo sổ khám bệnh của phòng khám'),
+          ],
+        },
+      },
+      {
+        type: 'testimonials',
+        variant: 'story',
+        label: 'Câu chuyện bệnh nhân',
+        sample: {
+          heading: 'Bệnh nhân kể lại',
+          items: [
+            realTestimonial('một bệnh nhân châm cứu', 'Bệnh nhân điều trị [số] buổi'),
+            realTestimonial('một bệnh nhân lâu năm', 'Bệnh nhân từ năm [năm]'),
+          ],
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq(
+              'Châm cứu có đau không?',
+              'Phần lớn người bệnh thấy hơi tê hoặc nặng ở chỗ châm. Lương y điều chỉnh ngay khi bạn thấy khó chịu.',
+            ),
+            faq(
+              'Cần mang theo gì khi đi khám?',
+              'Kết quả khám, phim chụp và thuốc đang dùng, để lương y xem trước khi kê đơn.',
+            ),
+            faq(
+              'Phòng khám có nhận bảo hiểm y tế không?',
+              '[Có hoặc không] nhận bảo hiểm y tế. Chi phí mỗi lần điều trị được báo trước.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'quick_contact',
+        variant: 'sticky_bar',
+        label: 'Thanh Gọi / Zalo dính đáy',
+        sample: {
+          heading: 'Đặt lịch khám',
+          text: 'Gọi hoặc nhắn Zalo để chọn giờ khám, phòng khám trả lời trong giờ làm việc.',
+          call: { label: 'Gọi đặt lịch', link: { kind: 'phone', phone: '' } },
+          zalo: { label: 'Nhắn Zalo', link: { kind: 'zalo', phone: '' } },
+        },
+      },
+      legalFooter('Chân trang · giấy phép và người chịu trách nhiệm', true),
+    ],
+  },
+  {
+    id: 'noi-that-go-bac-au',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Nội thất gỗ đóng theo đơn',
+    description: 'Tiêu đề chữ lớn, bộ sưu tập dạng bento, các bước đặt đóng và form nhận báo giá.',
+    details:
+      'Cho xưởng hay cửa hàng nội thất gỗ: một câu mở đầu cỡ lớn, các món trong bộ sưu tập, đặt một món đồ gồm những bước nào, câu chuyện khách hàng, câu hỏi về gỗ và bảo hành, và form nhận báo giá.',
+    goal: 'product',
+    industry: 'interior_construction',
+    style: 'minimal',
+    motion: 'smooth',
+    themePresetId: 'nordic',
+    designStyle: 'nordic',
+    sections: [
+      navbar('Nhận báo giá', 'Thanh điều hướng · nút nhận báo giá'),
+      {
+        type: 'hero',
+        variant: 'statement',
+        label: 'Hero chữ lớn · xưởng gỗ',
+        sample: {
+          eyebrow: 'Gỗ sồi và tần bì · đóng tại xưởng [địa điểm]',
+          heading: 'Bàn, ghế và kệ gỗ đóng theo kích thước nhà bạn',
+          subheading:
+            'Mỗi món làm theo đơn trong khoảng [số] tuần, giao và lắp tận nơi tại [khu vực].',
+          primaryCta: cta('Nhận báo giá'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'bento',
+        label: 'Ô bento · bộ sưu tập',
+        sample: {
+          heading: 'Bộ sưu tập',
+          items: [
+            benefit('star', 'Bàn ăn [tên mẫu]', 'Từ [giá], dài 1,4 đến 2,2 m, cho 4 đến 8 người.'),
+            benefit('leaf', 'Ghế [tên mẫu]', 'Từ [giá], lưng cong ôm người.'),
+            benefit('heart', 'Kệ sách [tên mẫu]', 'Từ [giá], ghép thêm tầng khi cần.'),
+            benefit('smile', 'Giường [tên mẫu]', 'Từ [giá], khung gỗ không cần dát giường.'),
+            benefit('sparkles', 'Tủ đầu giường', 'Từ [giá], một ngăn kéo và một hộc mở.'),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'steps',
+        label: 'Đặt một món đồ',
+        sample: {
+          heading: 'Đặt một món đồ',
+          items: [
+            benefit(
+              'check',
+              'Chọn mẫu và kích thước',
+              'Gửi kích thước chỗ đặt, xưởng gợi ý mẫu vừa.',
+            ),
+            benefit('check', 'Duyệt bản vẽ và giá', 'Bạn nhận bản vẽ, màu gỗ mẫu và báo giá.'),
+            benefit('check', 'Xưởng đóng', 'Khoảng [số] tuần, xưởng gửi ảnh khi làm xong.'),
+            benefit('check', 'Giao và lắp', 'Giao và lắp tận nơi, thanh toán phần còn lại.'),
+          ],
+        },
+      },
+      {
+        type: 'testimonials',
+        variant: 'story',
+        label: 'Câu chuyện khách hàng',
+        sample: {
+          heading: 'Khách hàng kể lại',
+          items: [
+            realTestimonial('một khách đặt bàn ăn', 'Khách đặt bàn ăn [tên mẫu]'),
+            realTestimonial('một khách đặt kệ sách', 'Khách đặt kệ sách'),
+          ],
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq(
+              'Gỗ có bị cong vênh không?',
+              'Gỗ được sấy tới độ ẩm khoảng [số]% trước khi đóng. Đặt xa nguồn nóng và lau bằng khăn ẩm để gỗ ổn định.',
+            ),
+            faq(
+              'Bảo hành bao lâu?',
+              '[Số] tháng cho mối ghép và phụ kiện, ghi trên phiếu giao hàng.',
+            ),
+            faq(
+              'Có đóng theo mẫu riêng không?',
+              'Có. Gửi ảnh và kích thước, xưởng báo có làm được không và giá dự kiến.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form nhận báo giá',
+        sample: {
+          heading: 'Nhận báo giá',
+          description:
+            'Để lại tên, số điện thoại và món bạn cần, xưởng gọi lại báo giá trong [số] ngày.',
+          showMessage: true,
+          submitLabel: 'Nhận báo giá',
+          successTitle: 'Đã nhận yêu cầu báo giá',
+          successMessage: 'Xưởng sẽ gọi lại hỏi kích thước và gửi báo giá cho bạn.',
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'studio-yoga-lop-thu',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Studio yoga · lớp thử',
+    description:
+      'Các lớp và giờ tập, số cỡ lớn có nguồn, câu chuyện học viên và form đăng ký lớp thử.',
+    details:
+      'Cho studio yoga hay pilates: các lớp và giờ tập, vài con số có nguồn, câu chuyện học viên, câu hỏi cho người mới và form đăng ký lớp thử.',
+    goal: 'lead',
+    industry: 'fitness',
+    style: 'calm',
+    motion: 'lively',
+    themePresetId: 'nordic',
+    designStyle: 'nordic',
+    sections: [
+      navbar('Đăng ký lớp thử', 'Thanh điều hướng · nút lớp thử'),
+      {
+        type: 'hero',
+        variant: 'split',
+        label: 'Hero · lớp nhỏ và lớp thử',
+        sample: {
+          eyebrow: 'Lớp [số] người · [Quận]',
+          heading: 'Yoga sáng và tối, lớp nhỏ để giáo viên chỉnh từng tư thế',
+          subheading:
+            'Buổi thử đầu tiên không mất phí. Thảm, gạch và dây tập có sẵn tại studio, bạn chỉ cần mang nước.',
+          primaryCta: cta('Đăng ký lớp thử'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'grid',
+        label: 'Các lớp',
+        sample: {
+          heading: 'Các lớp trong tuần',
+          items: [
+            benefit('leaf', 'Hatha cơ bản', 'Sáng thứ [thứ] và thứ [thứ], [giờ]. Hợp người mới.'),
+            benefit(
+              'heart',
+              'Vinyasa',
+              'Tối thứ [thứ] và thứ [thứ], [giờ]. Chuỗi động tác liền mạch.',
+            ),
+            benefit(
+              'clock',
+              'Yoga phục hồi',
+              'Chủ nhật, [giờ]. Kéo giãn chậm sau một tuần làm việc.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'stats',
+        variant: 'big',
+        label: 'Số liệu cỡ lớn · có nguồn',
+        sample: {
+          heading: 'Studio qua những con số',
+          items: [
+            sourced('lớp mỗi tuần', 'Theo lịch lớp tháng [tháng]'),
+            sourced('học viên tối đa mỗi lớp', 'Theo số thảm của phòng tập'),
+            sourced('năm giảng dạy của [Họ tên]', 'Theo chứng chỉ giảng dạy năm [năm]'),
+          ],
+        },
+      },
+      {
+        type: 'testimonials',
+        variant: 'story',
+        label: 'Câu chuyện học viên',
+        sample: {
+          heading: 'Học viên kể lại',
+          items: [
+            realTestimonial('một học viên mới tập', 'Học viên lớp Hatha cơ bản'),
+            realTestimonial('một học viên lâu năm', 'Học viên từ năm [năm]'),
+          ],
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq(
+              'Chưa tập bao giờ có theo được không?',
+              'Được. Lớp Hatha cơ bản đi chậm, giáo viên chỉ cách dùng gạch và dây để tập vừa sức.',
+            ),
+            faq('Gói tập tính thế nào?', 'Gói [số] buổi giá [số tiền], dùng trong [số] tuần.'),
+            faq(
+              'Đang có vấn đề về lưng có tập được không?',
+              'Báo giáo viên trước buổi tập. Với chấn thương đang điều trị, bạn nên hỏi bác sĩ trước.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form đăng ký lớp thử',
+        sample: {
+          heading: 'Đăng ký lớp thử',
+          description: 'Để lại tên và số điện thoại, studio gọi lại xếp buổi thử hợp lịch của bạn.',
+          submitLabel: 'Đăng ký',
+          successTitle: 'Đã nhận đăng ký lớp thử',
+          successMessage: 'Studio sẽ gọi lại để hẹn buổi thử.',
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'khoa-hoc-online-cho-mo',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Khóa học online · danh sách chờ',
+    description:
+      'Tiêu đề chữ lớn, "Bạn đang gặp…?", ô bento, số có nguồn và form vào danh sách chờ.',
+    details:
+      'Cho khóa học online sắp mở: ngày mở đăng ký trên thanh đầu trang, một câu mở đầu cỡ lớn, những điều người học đang gặp, khóa học có gì, vài con số có nguồn, câu chuyện học viên và form vào danh sách chờ.',
+    goal: 'waitlist',
+    industry: 'education',
+    style: 'bold',
+    motion: 'lively',
+    themePresetId: 'manifesto',
+    designStyle: 'america',
+    sections: [
+      navbarOffer(
+        'Vào danh sách chờ',
+        'Thanh mở đăng ký · nút danh sách chờ',
+        'Mở đăng ký đợt [số] ngày [ngày] · người trong danh sách chờ được báo trước',
+      ),
+      {
+        type: 'hero',
+        variant: 'statement',
+        label: 'Hero chữ lớn · khóa học',
+        sample: {
+          eyebrow: 'Khóa học online · [số] tuần',
+          heading: 'Học [kỹ năng] qua [số] dự án thật, mỗi tuần một buổi trực tiếp',
+          subheading:
+            'Vào danh sách chờ để nhận lịch học, học phí và ưu đãi đăng ký sớm trước khi mở bán.',
+          primaryCta: cta('Vào danh sách chờ'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'problems',
+        label: 'Bạn đang gặp…? · khi tự học',
+        sample: {
+          heading: 'Bạn đang gặp những điều này?',
+          items: [
+            benefit(
+              'check',
+              'Xem nhiều video mà chưa làm xong dự án nào',
+              'Học tới đâu quên tới đó.',
+            ),
+            benefit(
+              'check',
+              'Không biết bắt đầu từ đâu',
+              'Mỗi nguồn dạy một kiểu, càng đọc càng rối.',
+            ),
+            benefit('check', 'Học một mình, không ai sửa bài', 'Không biết mình làm đúng hay sai.'),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'bento',
+        label: 'Ô bento · khóa học có gì',
+        sample: {
+          heading: 'Khóa học có gì',
+          items: [
+            benefit('star', '[Số] dự án thật', 'Mỗi dự án có hướng dẫn và bài mẫu để so.'),
+            benefit('clock', 'Buổi trực tiếp mỗi tuần', 'Hỏi đáp và chữa bài cùng giảng viên.'),
+            benefit('heart', 'Nhóm học viên', 'Trao đổi bài và hỏi nhau mỗi ngày.'),
+            benefit(
+              'sparkles',
+              'Xem lại trong [số] tháng',
+              'Mọi bài giảng và buổi trực tiếp đều được ghi lại.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'stats',
+        variant: 'big',
+        label: 'Số liệu cỡ lớn · có nguồn',
+        sample: {
+          heading: 'Các khóa trước qua những con số',
+          items: [
+            sourced('học viên các khóa trước', 'Theo danh sách học viên từ năm [năm]'),
+            sourced('dự án học viên đã nộp', 'Theo hệ thống nộp bài của khóa học'),
+          ],
+        },
+      },
+      {
+        type: 'testimonials',
+        variant: 'story',
+        label: 'Câu chuyện học viên',
+        sample: {
+          heading: 'Học viên kể lại',
+          items: [
+            realTestimonial('một học viên khóa trước', 'Học viên đợt [số]'),
+            realTestimonial('một học viên vừa đi làm vừa học', 'Học viên đợt [số]'),
+            realTestimonial('một học viên chuyển ngành', 'Học viên đợt [số]'),
+          ],
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq(
+              'Khi nào mở đăng ký?',
+              'Ngày [ngày]. Người trong danh sách chờ nhận email trước [số] ngày.',
+            ),
+            faq('Học phí bao nhiêu?', '[Số tiền] cho cả khóa. Người đăng ký sớm được giảm [số]%.'),
+            faq(
+              'Không theo kịp lịch học thì sao?',
+              'Mọi buổi đều được ghi lại. Bạn nộp bài trễ tới [số] tuần vẫn được chữa.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form danh sách chờ',
+        sample: {
+          heading: 'Vào danh sách chờ',
+          description: 'Để lại tên, số điện thoại và email để nhận lịch mở đăng ký và học phí.',
+          showEmail: true,
+          submitLabel: 'Vào danh sách chờ',
+          successTitle: 'Bạn đã ở trong danh sách chờ',
+          successMessage: 'Chúng tôi sẽ gửi email trước ngày mở đăng ký.',
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'sua-nha-tron-goi',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Sửa nhà trọn gói · báo giá',
+    description:
+      'Tiêu đề chữ lớn, số cỡ lớn có nguồn, các bước thi công, dải khảo sát và form báo giá.',
+    details:
+      'Cho đội sửa nhà, sơn và chống thấm: một câu mở đầu cỡ lớn, vài con số có nguồn, từ khảo sát tới bàn giao, cảm nhận khách, dải đặt lịch khảo sát, câu hỏi về báo giá và form nhận báo giá. Chân trang có thông tin pháp lý.',
+    goal: 'lead',
+    industry: 'home_services',
+    style: 'bold',
+    motion: 'smooth',
+    themePresetId: 'manifesto',
+    designStyle: 'america',
+    sections: [
+      navbar('Nhận báo giá', 'Thanh điều hướng · nút nhận báo giá'),
+      {
+        type: 'hero',
+        variant: 'statement',
+        label: 'Hero chữ lớn · cách làm việc',
+        sample: {
+          eyebrow: 'Sửa nhà, sơn lại, chống thấm · [Khu vực]',
+          heading: 'Báo giá từng hạng mục trước khi khởi công, ảnh tiến độ gửi mỗi ngày',
+          subheading:
+            'Kỹ sư khảo sát tận nơi và gửi báo giá trong [số] ngày. Hợp đồng ghi rõ hạng mục, vật tư và ngày bàn giao.',
+          primaryCta: cta('Nhận báo giá'),
+        },
+      },
+      {
+        type: 'stats',
+        variant: 'big',
+        label: 'Số liệu cỡ lớn · có nguồn',
+        sample: {
+          heading: 'Đội thợ qua những con số',
+          items: [
+            sourced('công trình đã bàn giao', 'Theo hợp đồng từ năm [năm]'),
+            sourced('năm làm nghề', 'Tính từ khi thành lập năm [năm]'),
+            sourced('thợ trong đội', 'Theo danh sách nhân sự tháng [tháng]'),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'steps',
+        label: 'Từ khảo sát tới bàn giao',
+        sample: {
+          heading: 'Từ khảo sát tới bàn giao',
+          items: [
+            benefit('check', 'Khảo sát', 'Kỹ sư đến xem, đo đạc và chụp ảnh hiện trạng.'),
+            benefit(
+              'check',
+              'Báo giá và hợp đồng',
+              'Báo giá từng hạng mục, ký hợp đồng có ngày bàn giao.',
+            ),
+            benefit('check', 'Thi công', 'Ảnh tiến độ gửi qua Zalo vào cuối mỗi ngày.'),
+            benefit(
+              'check',
+              'Nghiệm thu và bảo hành',
+              'Cùng bạn kiểm tra từng hạng mục, bảo hành [số] tháng.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'testimonials',
+        variant: 'cards',
+        label: 'Cảm nhận khách hàng',
+        sample: {
+          heading: 'Khách hàng nói gì',
+          items: [
+            realTestimonial('một khách sơn lại nhà', 'Khách sơn nhà phố'),
+            realTestimonial('một khách chống thấm', 'Khách chống thấm sân thượng'),
+            realTestimonial('một khách sửa bếp', 'Khách sửa bếp'),
+          ],
+        },
+      },
+      {
+        type: 'cta_band',
+        variant: 'band',
+        label: 'Dải kêu gọi · khảo sát tận nơi',
+        sample: {
+          heading: 'Khảo sát tận nơi trong [khu vực], không mất phí',
+          text: 'Hẹn giờ kỹ sư đến, báo giá gửi cho bạn trong [số] ngày.',
+          cta: cta('Đặt lịch khảo sát'),
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq(
+              'Giá có thay đổi khi đang làm không?',
+              'Chỉ khi bạn đổi hạng mục hay vật tư. Phần phát sinh được báo giá và bạn đồng ý trước khi làm.',
+            ),
+            faq(
+              'Có cần dọn đồ trước không?',
+              'Đội thợ che phủ và dời đồ trong khu vực làm giúp bạn.',
+            ),
+            faq(
+              'Bảo hành thế nào?',
+              '[Số] tháng cho phần thi công, ghi trong biên bản nghiệm thu.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form nhận báo giá',
+        sample: {
+          heading: 'Nhận báo giá sửa nhà',
+          description:
+            'Để lại tên, số điện thoại và việc cần làm, chúng tôi gọi lại hẹn lịch khảo sát.',
+          showMessage: true,
+          submitLabel: 'Nhận báo giá',
+          successTitle: 'Đã nhận yêu cầu của bạn',
+          successMessage: 'Chúng tôi sẽ gọi lại để hẹn lịch khảo sát.',
+        },
+      },
+      legalFooter('Chân trang · địa chỉ và thông tin pháp lý', false),
+    ],
+  },
+  {
+    id: 'tour-le-hoi-mua-he',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Tour lễ hội mùa hè',
+    description: 'Thanh ưu đãi nhóm, giá đã gồm, lịch trình, dải còn chỗ và form giữ chỗ.',
+    details:
+      'Cho công ty du lịch bán tour theo mùa lễ hội: ưu đãi nhóm trên đầu trang, giá tour đã gồm những gì, lịch trình từng ngày, cảm nhận khách, dải nhắc số chỗ còn lại, điều kiện hủy đổi và form giữ chỗ.',
+    goal: 'promo',
+    industry: 'travel',
+    style: 'bold',
+    motion: 'playful',
+    themePresetId: 'sunlit',
+    designStyle: 'latin_mideast',
+    sections: [
+      navbarOffer(
+        'Giữ chỗ',
+        'Thanh ưu đãi nhóm · nút giữ chỗ',
+        'Nhóm từ [số] người giảm [số]% · đến hết [ngày]',
+      ),
+      {
+        type: 'hero',
+        variant: 'split',
+        label: 'Hero · lễ hội và ngày khởi hành',
+        sample: {
+          eyebrow: '[Số] ngày [số] đêm · khởi hành [ngày]',
+          heading: 'Lễ hội [tên lễ hội] ở [điểm đến]: nhạc đường phố, ẩm thực và đêm pháo hoa',
+          subheading:
+            'Đi cùng hướng dẫn viên nói tiếng Việt, khách sạn gần khu lễ hội. Vé vào các đêm chính đã gồm trong giá.',
+          primaryCta: cta('Giữ chỗ'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'grid',
+        label: 'Giá đã gồm',
+        sample: {
+          heading: 'Giá tour đã gồm',
+          items: [
+            benefit('star', 'Vé máy bay khứ hồi', 'Hành lý ký gửi [số] kg mỗi khách.'),
+            benefit(
+              'heart',
+              'Khách sạn [số] sao',
+              'Phòng 2 người, cách khu lễ hội [số] phút đi bộ.',
+            ),
+            benefit('sparkles', 'Vé lễ hội', 'Vé vào [số] đêm chính và chỗ xem pháo hoa.'),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'steps',
+        label: 'Lịch trình',
+        sample: {
+          heading: 'Lịch trình',
+          items: [
+            benefit('check', 'Ngày 1 · Đến nơi', 'Nhận phòng, ăn tối và dạo khu phố cổ.'),
+            benefit('check', 'Ngày 2 · Lễ hội', 'Diễu hành buổi chiều, nhạc đường phố buổi tối.'),
+            benefit(
+              'check',
+              'Ngày 3 · Đêm pháo hoa',
+              'Ăn tối trên phố ẩm thực, xem pháo hoa từ chỗ đã giữ.',
+            ),
+            benefit('check', 'Ngày 4 · Trở về', 'Mua quà ở chợ địa phương rồi ra sân bay.'),
+          ],
+        },
+      },
+      {
+        type: 'testimonials',
+        variant: 'cards',
+        label: 'Cảm nhận khách hàng',
+        sample: {
+          heading: 'Khách đã đi nói gì',
+          items: [
+            realTestimonial('một khách đi cùng gia đình', 'Đoàn tháng [tháng] năm [năm]'),
+            realTestimonial('một khách đi cùng bạn bè', 'Đoàn tháng [tháng] năm [năm]'),
+            realTestimonial('một khách đi một mình', 'Đoàn tháng [tháng] năm [năm]'),
+          ],
+        },
+      },
+      {
+        type: 'cta_band',
+        variant: 'band',
+        label: 'Dải kêu gọi · còn chỗ',
+        sample: {
+          heading: 'Còn [số] chỗ cho đoàn khởi hành [ngày]',
+          text: 'Đặt cọc [số tiền] mỗi khách để giữ chỗ, phần còn lại thanh toán trước [số] ngày.',
+          cta: cta('Giữ chỗ ngay'),
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Điều kiện hủy đổi',
+        sample: {
+          heading: 'Câu hỏi trước khi đặt',
+          items: [
+            faq(
+              'Có cần xin visa không?',
+              '[Có hoặc không]. Nếu cần, chúng tôi hướng dẫn hồ sơ và nộp giúp bạn.',
+            ),
+            faq(
+              'Đổi ngày khởi hành được không?',
+              'Được, nếu báo trước [số] ngày và đoàn khác còn chỗ.',
+            ),
+            faq('Hủy tour thì sao?', 'Hủy trước [số] ngày được hoàn [tỷ lệ] tiền cọc.'),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form giữ chỗ',
+        sample: {
+          heading: 'Giữ chỗ tour lễ hội',
+          description:
+            'Để lại tên, số điện thoại và số khách, chúng tôi gọi lại hướng dẫn đặt cọc.',
+          showMessage: true,
+          submitLabel: 'Giữ chỗ',
+          successTitle: 'Đã nhận yêu cầu giữ chỗ',
+          successMessage: 'Chúng tôi sẽ gọi lại để xác nhận số chỗ và hướng dẫn đặt cọc.',
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'tiem-banh-ca-phe',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Tiệm bánh và cà phê',
+    description:
+      'Thanh giờ ra lò, thực đơn dạng bento, câu chuyện khách và thanh Gọi/Zalo dính đáy.',
+    details:
+      'Cho tiệm bánh, quán cà phê nhỏ: giờ ra lò trên thanh đầu trang, thực đơn trong các ô bento, câu chuyện của khách quen, câu hỏi về đặt bánh và giao hàng, và nút Gọi, Zalo luôn ở đáy màn hình điện thoại.',
+    goal: 'product',
+    industry: 'food_beverage',
+    style: 'calm',
+    motion: 'playful',
+    themePresetId: 'sunlit',
+    designStyle: 'latin_mideast',
+    sections: [
+      navbarOffer(
+        'Đặt bánh',
+        'Thanh giờ ra lò · nút đặt bánh',
+        'Bánh mới ra lò lúc [giờ] mỗi sáng',
+      ),
+      {
+        type: 'hero',
+        variant: 'split',
+        label: 'Hero · tiệm và giờ mở cửa',
+        sample: {
+          eyebrow: 'Mở cửa [giờ]–[giờ] · [địa chỉ]',
+          heading: 'Bánh nướng mỗi sáng, cà phê rang ngay tại tiệm',
+          subheading:
+            'Bánh mì men tự nhiên, bánh quế và bánh ngọt thay theo ngày. Bánh sinh nhật đặt trước [số] ngày.',
+          primaryCta: cta('Đặt bánh'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'bento',
+        label: 'Ô bento · thực đơn',
+        sample: {
+          heading: 'Hôm nay có gì',
+          items: [
+            benefit('star', 'Bánh mì men tự nhiên', '[Giá] một ổ, ra lò lúc [giờ] mỗi sáng.'),
+            benefit('heart', 'Bánh quế', '[Giá] một cái, nướng khi bạn gọi.'),
+            benefit('sparkles', 'Bánh ngọt theo ngày', 'Từ [giá], đổi món mỗi ngày.'),
+            benefit('leaf', 'Cà phê rang tại tiệm', 'Từ [giá] một ly, hạt rang mỗi tuần.'),
+          ],
+        },
+      },
+      {
+        type: 'testimonials',
+        variant: 'story',
+        label: 'Câu chuyện khách quen',
+        sample: {
+          heading: 'Khách quen kể lại',
+          items: [
+            realTestimonial('một khách ghé mỗi sáng', 'Khách quen từ năm [năm]'),
+            realTestimonial('một khách đặt bánh sinh nhật', 'Khách đặt bánh sinh nhật'),
+          ],
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq(
+              'Có nhận đặt bánh sinh nhật không?',
+              'Có. Đặt trước [số] ngày, cọc [số tiền], nhận tại tiệm hoặc giao tận nơi.',
+            ),
+            faq('Có giao bánh không?', 'Giao trong bán kính [số] km, phí giao [số tiền].'),
+            faq(
+              'Có chỗ ngồi làm việc không?',
+              'Có [số] bàn và ổ cắm điện, wifi không giới hạn thời gian.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'quick_contact',
+        variant: 'sticky_bar',
+        label: 'Thanh Gọi / Zalo dính đáy',
+        sample: {
+          heading: 'Đặt bánh hoặc hỏi món',
+          text: 'Gọi hoặc nhắn Zalo, tiệm trả lời từ [giờ] đến [giờ].',
+          call: { label: 'Gọi tiệm', link: { kind: 'phone', phone: '' } },
+          zalo: { label: 'Nhắn Zalo', link: { kind: 'zalo', phone: '' } },
         },
       },
       footer,

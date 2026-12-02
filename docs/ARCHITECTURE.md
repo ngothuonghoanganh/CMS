@@ -3728,10 +3728,10 @@ MP2 đi trước MP3: giấy phép miễn phí đủ để làm và kiểm thử
 | TP0 | ADR-037, bổ sung ADR-006, 030, 032                                                                                              | —          | Xong       |
 | TP1 | Chữ mẫu dùng được cho 12 mẫu (phiên bản 3), bỏ Trước & sau ở mẫu thẩm mỹ, nút dải CTA dẫn tới liên hệ, kiểm tra `claim_review`  | 17, 18, 05 | Xong       |
 | TP2 | Bốn ngành mới, 7 mẫu mới chỉ dùng section đã có                                                                                 | 17, 18     | Xong       |
-| TP3 | Theme preset v2 (hình khối, kiểu chữ), 11 preset mới có font tiếng Việt (ADR-038)                                               | 11, 17     | Chưa làm   |
-| TP4 | Mẫu có theme và phong cách, lọc "Phong cách", áp theme của mẫu cho site khi tạo trang hay áp mẫu                                | 17, 18, 03 | Chưa làm   |
-| TP5 | Variant phong cách: hero chữ lớn, bento, "Bạn đang gặp…?", số lớn, câu chuyện, thanh ưu đãi, thanh dính đáy, chân trang pháp lý | 04, 03     | Chưa làm   |
-| TP6 | 12 mẫu phong cách quốc gia                                                                                                      | 17, 18     | Chưa làm   |
+| TP3 | Theme preset v2 (hình khối, kiểu chữ), 11 preset mới có font tiếng Việt (ADR-038)                                               | 11, 17     | Xong       |
+| TP4 | Mẫu có theme và phong cách, lọc "Phong cách", áp theme của mẫu cho site khi tạo trang hay áp mẫu                                | 17, 18, 03 | Xong       |
+| TP5 | Variant phong cách: hero chữ lớn, bento, "Bạn đang gặp…?", số lớn, câu chuyện, thanh ưu đãi, thanh dính đáy, chân trang pháp lý | 04, 03     | Xong       |
+| TP6 | 12 mẫu phong cách quốc gia                                                                                                      | 17, 18     | Xong       |
 | TP7 | Section `offer`, `pricing`, `team`, `credentials`, `location`, `gallery` (Mốc 2)                                                | 04, 03     | Chưa làm   |
 | TP8 | Ảnh mẫu minh họa (Mốc 2)                                                                                                        | 03, 05     | Chưa làm   |
 | TP9 | 12 mẫu đợt B (Mốc 2)                                                                                                            | 17, 18     | Chưa làm   |
