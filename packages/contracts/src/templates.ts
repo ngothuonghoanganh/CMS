@@ -35,6 +35,11 @@ export const templateIndustries = [
   'real_estate',
   'food_beverage',
   'fitness',
+  // Added by the template library v2 (ADR-037).
+  'interior_construction',
+  'automotive',
+  'home_services',
+  'travel',
 ] as const;
 export const templateIndustrySchema = z.enum(templateIndustries);
 export type TemplateIndustry = z.infer<typeof templateIndustrySchema>;
@@ -46,6 +51,10 @@ export const templateIndustryLabels: Record<TemplateIndustry, string> = {
   real_estate: 'Bất động sản',
   food_beverage: 'Nhà hàng & F&B',
   fitness: 'Thể hình',
+  interior_construction: 'Nội thất & xây dựng',
+  automotive: 'Ô tô & xe',
+  home_services: 'Dịch vụ tại nhà',
+  travel: 'Du lịch & lưu trú',
 };
 
 /** Every marketplace item id starts with it; no system template id does (ADR-036). */

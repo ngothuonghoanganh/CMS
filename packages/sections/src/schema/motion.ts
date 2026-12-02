@@ -157,6 +157,10 @@ export const MOTION_FITS: Readonly<Record<TemplateIndustry, readonly MotionStyle
   real_estate: ['luxe', 'smooth'],
   food_beverage: ['playful', 'lively'],
   fitness: ['lively', 'playful'],
+  interior_construction: ['luxe', 'smooth'],
+  automotive: ['lively', 'smooth'],
+  home_services: ['subtle', 'smooth'],
+  travel: ['smooth', 'playful'],
 };
 
 /** Steps of a process enter one by one, at least this far apart, while their connector draws. */

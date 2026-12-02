@@ -80,8 +80,8 @@ function visibleTexts(section: SectionInstance): string[] {
 }
 
 describe('the system catalog', () => {
-  it('has 12 templates with stable, unique ids and names', () => {
-    expect(systemTemplates).toHaveLength(12);
+  it('has 19 templates with stable, unique ids and names', () => {
+    expect(systemTemplates).toHaveLength(19);
     expect(new Set(ids).size).toBe(ids.length);
     expect(new Set(systemTemplates.map((template) => template.name)).size).toBe(ids.length);
     for (const template of systemTemplates) {
@@ -102,14 +102,11 @@ describe('the system catalog', () => {
     }
   });
 
-  it('covers every goal, and every industry of board 17 twice', () => {
+  it('covers every goal and every industry of the filter (ADR-037)', () => {
     expect(new Set(systemTemplates.map((template) => template.goal))).toEqual(new Set(pageGoalIds));
-    for (const industry of templateIndustries) {
-      expect(
-        systemTemplates.filter((template) => template.industry === industry),
-        industry,
-      ).toHaveLength(2);
-    }
+    expect(new Set(systemTemplates.map((template) => template.industry))).toEqual(
+      new Set(templateIndustries),
+    );
   });
 
   it('finds a template by its id only', () => {

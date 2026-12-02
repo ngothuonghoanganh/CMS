@@ -35,7 +35,7 @@ describe('system template ids', () => {
 });
 
 describe('industries', () => {
-  it('are the six of the filter of board 17', () => {
+  it('are the six of the filter of board 17, then the four of ADR-037', () => {
     expect(templateIndustries.map((industry) => templateIndustryLabels[industry])).toEqual([
       'Nha khoa & y tế',
       'Spa & làm đẹp',
@@ -43,6 +43,10 @@ describe('industries', () => {
       'Bất động sản',
       'Nhà hàng & F&B',
       'Thể hình',
+      'Nội thất & xây dựng',
+      'Ô tô & xe',
+      'Dịch vụ tại nhà',
+      'Du lịch & lưu trú',
     ]);
   });
 });
