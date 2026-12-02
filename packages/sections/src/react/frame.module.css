@@ -164,3 +164,19 @@
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+/*
+ * "Thanh dính đáy" (ADR-038): on a phone the call and Zalo buttons stay at the bottom of the
+ * screen while the visitor reads. On the admin canvas each section sits in its own wrapper, so
+ * there it stays in place.
+ */
+@container plp-page (width < 768px) {
+  .section[data-section-type='quick_contact'][data-variant='sticky_bar'] {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--plp-border);
+    box-shadow: 0 -6px 18px rgb(0 0 0 / 0.08);
+  }
+}

@@ -29,6 +29,7 @@ import benefitsStyles from './sections/Benefits.module.css';
 import heroStyles from './sections/Hero.module.css';
 import logosStyles from './sections/Logos.module.css';
 import quickContactStyles from './sections/QuickContact.module.css';
+import statsStyles from './sections/Stats.module.css';
 
 const ASSET_ID = 'a1'.repeat(12);
 const PAGE_ID = 'b2'.repeat(12);
@@ -1087,5 +1088,111 @@ describe('stats', () => {
     expect(render(fresh, liveCtx())).not.toContain('data-m-count');
     // On the canvas, an empty figure shows the field name to fill in.
     expect(render(fresh, editCtx())).toContain('data-placeholder="Con số"');
+  });
+});
+
+describe('style variants (ADR-038)', () => {
+  it('draws "Chữ cỡ lớn" as a large heading without any image', () => {
+    const statement = section('hero', 'statement');
+    const markup = render(statement, liveCtx());
+    expect(markup).toContain(cls(heroStyles.statement));
+    expect(markup).toContain(cls(heroStyles.heading));
+    expect(markup).not.toContain('<img');
+    expect(render(statement, editCtx())).not.toContain('Chưa chọn ảnh');
+  });
+
+  it('puts the first benefit in the large accent card of the bento', () => {
+    const markup = render(section('benefits', 'bento'), liveCtx());
+    expect(count(markup, `class="${cls(benefitsStyles.bentoCard)}"`)).toBe(3);
+    expect(count(markup, '<svg')).toBe(3);
+    expect(markup).not.toContain('<img');
+  });
+
+  it('asks "Bạn đang gặp…?" with a question mark per problem, never an icon', () => {
+    const problems = section('benefits', 'problems');
+    const markup = render(problems, liveCtx());
+    expect(markup).toContain('>Bạn đang gặp những điều này?</h2>');
+    expect(
+      count(markup, `<span class="${cls(benefitsStyles.problemMark)}" aria-hidden="true">?</span>`),
+    ).toBe(3);
+    expect(markup).not.toContain('<svg');
+    expect(count(render(problems, editCtx()), 'aria-label="Điều khách đang gặp"')).toBe(3);
+  });
+
+  it('shows where a large figure comes from, and only in "Số cỡ lớn"', () => {
+    const big = withContent(
+      withContent(section('stats', 'big'), 'items.0.value', '8.000+'),
+      'items.0.source',
+      'Sổ hẹn của phòng khám, năm 2026',
+    );
+    const markup = render(big, liveCtx());
+    expect(markup).toContain(cls(statsStyles.big));
+    expect(count(markup, 'Sổ hẹn của phòng khám, năm 2026')).toBe(1);
+    // A figure without a source shows none; on the canvas every source can be filled in.
+    expect(count(markup, cls(statsStyles.source))).toBe(1);
+    expect(count(render(big, editCtx()), 'data-placeholder="Nguồn của con số"')).toBe(3);
+    // The row of figures keeps the source in the content but never draws it.
+    const row = render({ ...big, variant: 'row' }, liveCtx());
+    expect(row).not.toContain('Sổ hẹn của phòng khám');
+  });
+
+  it('holds the place of a figure not filled in yet with a dash on previews', () => {
+    const markup = render(section('stats', 'big'), liveCtx());
+    expect(count(markup, '>—</span>')).toBe(3);
+    expect(markup).not.toContain('data-m-count');
+  });
+
+  it('numbers the stories of "Câu chuyện" and keeps them quotes with their author', () => {
+    const markup = render(section('testimonials', 'story'), liveCtx());
+    expect(markup).toContain('<ol');
+    for (const number of ['01', '02', '03']) {
+      expect(markup).toContain(`aria-hidden="true">${number}</span>`);
+    }
+    expect(count(markup, '<blockquote')).toBe(3);
+    expect(count(markup, '<cite')).toBe(3);
+    expect(markup).not.toContain('<img');
+    expect(
+      getSectionDefinition('testimonials').variants.find((v) => v.id === 'story')?.listMax,
+    ).toEqual({ items: 3 });
+  });
+
+  it('shows the offer line above the bar only in "Thanh ưu đãi"', () => {
+    const offer = withContent(
+      section('navbar', 'announcement'),
+      'announcement',
+      'Giảm 20% tháng 12',
+    );
+    const markup = render(offer, liveCtx());
+    expect(markup.indexOf('Giảm 20% tháng 12')).toBeLessThan(markup.indexOf('Smile Care'));
+    expect(markup).toMatch(/<header[^>]*data-variant="announcement"/);
+    expect(render({ ...offer, variant: 'logo-cta' }, liveCtx())).not.toContain('Giảm 20%');
+  });
+
+  it('marks the sticky contact bar for the frame, keeping both buttons', () => {
+    let sticky = section('quick_contact', 'sticky_bar');
+    sticky = withContent(sticky, 'call.link', { kind: 'phone', phone: '0901 234 567' });
+    sticky = withContent(sticky, 'zalo.link', { kind: 'zalo', phone: '0901 234 567' });
+    const markup = render(sticky, liveCtx());
+    expect(markup).toMatch(/data-section-type="quick_contact" data-variant="sticky_bar"/);
+    expect(markup).toContain(cls(quickContactStyles.sticky));
+    expect(markup).toContain('href="tel:0901234567"');
+    expect(markup).toContain('href="https://zalo.me/0901234567"');
+  });
+
+  it('lists the legal details of "Có thông tin pháp lý", leaving out the empty ones', () => {
+    let legal = section('footer', 'legal');
+    legal = withContent(legal, 'legalName', 'Công ty TNHH Nha khoa Smile Care');
+    legal = withContent(legal, 'taxCode', '0312345678');
+    legal = withContent(legal, 'responsible', 'BS. Nguyễn Văn A');
+    const markup = render(legal, liveCtx());
+    expect(markup).toContain('Công ty TNHH Nha khoa Smile Care');
+    expect(markup).toContain('Mã số doanh nghiệp: </span>');
+    expect(markup).toContain('0312345678');
+    expect(markup).toContain('Người chịu trách nhiệm chuyên môn: </span>');
+    expect(markup).not.toContain('Giấy phép: ');
+    expect(render(legal, editCtx())).toContain(
+      'data-placeholder="Số giấy phép, nơi cấp, ngày cấp"',
+    );
+    expect(render({ ...legal, variant: 'basic' }, liveCtx())).not.toContain('0312345678');
   });
 });

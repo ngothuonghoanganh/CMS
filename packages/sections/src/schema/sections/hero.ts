@@ -35,6 +35,14 @@ export const heroSection = defineSection<HeroContent>({
       hiddenFields: ['image', 'secondaryCta'],
     },
     {
+      id: 'statement',
+      label: 'Chữ cỡ lớn',
+      description: 'Một câu tuyên bố cỡ lớn chiếm màn đầu, không ảnh.',
+      hasMedia: false,
+      motion: { accents: ['lines'] },
+      hiddenFields: ['image'],
+    },
+    {
       id: 'background',
       label: 'Ảnh nền',
       description: 'Ảnh lớn phía sau, chữ đặt trên lớp phủ đủ tương phản.',

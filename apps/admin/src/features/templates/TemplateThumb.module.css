@@ -195,3 +195,71 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
+
+/* Wave B variants (ADR-038). */
+.announce {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--thumb-accent);
+}
+
+.titleBig {
+  display: block;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--thumb-ink);
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 14px;
+  gap: 5px;
+}
+
+.bentoMain {
+  grid-column: span 2;
+  grid-row: span 2;
+  border-radius: 4px;
+  background: var(--thumb-accent);
+}
+
+.problems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.problem {
+  display: flex;
+  align-items: center;
+  height: 14px;
+  padding-inline: 5px;
+  border-radius: 3px;
+  background: var(--thumb-surface);
+  box-shadow: inset 2px 0 0 var(--thumb-accent);
+}
+
+.bigStat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 2px;
+  border-top: 1px solid var(--thumb-border);
+}
+
+.storyRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.number {
+  display: block;
+  flex: none;
+  width: 10px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--thumb-accent);
+}

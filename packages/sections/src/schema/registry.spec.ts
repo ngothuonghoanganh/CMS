@@ -434,6 +434,24 @@ describe('section registry', () => {
 });
 
 describe('parseComposition', () => {
+  it('parses content saved before the fields of ADR-038 to exactly what it was', () => {
+    // A sold marketplace version is hashed as parsed (ADR-036): a field that filled a default
+    // into older content would change its hash and stop the licences granted for it.
+    const before = page(['navbar', 'stats', 'footer']);
+    const json = JSON.stringify(before);
+    for (const key of [
+      'announcement',
+      'source',
+      'legalName',
+      'taxCode',
+      'license',
+      'responsible',
+    ]) {
+      expect(json).not.toContain(`"${key}"`);
+    }
+    expect(parseComposition(before)).toEqual({ success: true, composition: before, issues: [] });
+  });
+
   it('returns the composition as validated, frame and all', () => {
     const hero = createSectionInstance('hero', 'split', id(1));
     const section = {

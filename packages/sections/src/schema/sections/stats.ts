@@ -6,6 +6,7 @@ import { defineSection } from '../define.js';
 const STATS_MIN = 2;
 const STATS_MAX = 4;
 const VALUE_MAX = 12;
+const SOURCE_MAX = 80;
 
 /**
  * One figure and what it counts. The figure is a fact only the business knows: it starts empty,
@@ -14,6 +15,12 @@ const VALUE_MAX = 12;
 const statItemSchema = z.object({
   value: textSchema(VALUE_MAX),
   label: textSchema(60),
+  /**
+   * Where the figure comes from, shown by "Số cỡ lớn" (ADR-038). Optional rather than defaulted:
+   * a stored composition parses to exactly what it was, so a sold marketplace version keeps its
+   * hash (ADR-036).
+   */
+  source: textSchema(SOURCE_MAX).optional(),
 });
 
 export const statsContentSchema = z.object({
@@ -37,6 +44,14 @@ export const statsSection = defineSection<StatsContent>({
       id: 'row',
       label: 'Số liệu nổi bật',
       description: 'Các con số lớn xếp thành hàng, hai cột trên điện thoại.',
+      hasMedia: false,
+      motion: { grid: true, accents: ['lines', 'count'] },
+      hiddenFields: ['items.source'],
+    },
+    {
+      id: 'big',
+      label: 'Số cỡ lớn',
+      description: 'Mỗi số một dòng, cỡ lớn, kèm nguồn của con số.',
       hasMedia: false,
       motion: { grid: true, accents: ['lines', 'count'] },
     },
@@ -73,6 +88,14 @@ export const statsSection = defineSection<StatsContent>({
           maxLength: 60,
           multiline: false,
           required: true,
+        },
+        {
+          kind: 'text',
+          key: 'source',
+          label: 'Nguồn',
+          help: 'Con số lấy từ đâu, ví dụ: sổ hẹn của phòng khám, năm 2026.',
+          maxLength: SOURCE_MAX,
+          multiline: false,
         },
       ],
       newItem: () => stat('điều con số này nói'),

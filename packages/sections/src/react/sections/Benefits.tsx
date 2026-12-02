@@ -49,6 +49,7 @@ function BenefitIconSvg({ icon }: { icon: BenefitIcon }) {
 export function BenefitsSection({ section, content, ctx, leading }: SectionProps<BenefitsContent>) {
   const alternate = section.variant === 'alternate';
   const steps = section.variant === 'steps';
+  const problems = section.variant === 'problems';
   const header = (
     <div className={styles.header}>
       <Text
@@ -84,7 +85,7 @@ export function BenefitsSection({ section, content, ctx, leading }: SectionProps
         value={title}
         as="h3"
         className={styles.title}
-        placeholder={steps ? 'Tiêu đề bước' : 'Tiêu đề lợi ích'}
+        placeholder={steps ? 'Tiêu đề bước' : problems ? 'Điều khách đang gặp' : 'Tiêu đề lợi ích'}
       />
       <Text
         ctx={ctx}
@@ -150,6 +151,42 @@ export function BenefitsSection({ section, content, ctx, leading }: SectionProps
             </li>
           ))}
         </ol>
+      </div>
+    );
+  }
+
+  if (problems) {
+    // "Bạn đang gặp…?" (ADR-038): a question mark beside each problem; icon and image hidden.
+    return (
+      <div className={styles.root}>
+        {header}
+        <ul className={styles.problems}>
+          {content.items.map((item, index) => (
+            <li key={index} className={styles.problem} {...MOTION_TEXT}>
+              <span className={styles.problemMark} aria-hidden="true">
+                ?
+              </span>
+              <div className={styles.cardText}>{itemText(index, item.title, item.description)}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  if (section.variant === 'bento') {
+    // "Ô bento" (ADR-038): the first card is the large one, in the accent color.
+    return (
+      <div className={styles.root}>
+        {header}
+        <ul className={styles.bento}>
+          {content.items.map((item, index) => (
+            <li key={index} className={styles.bentoCard} {...MOTION_TEXT}>
+              <BenefitIconSvg icon={item.icon} />
+              <div className={styles.cardText}>{itemText(index, item.title, item.description)}</div>
+            </li>
+          ))}
+        </ul>
       </div>
     );
   }

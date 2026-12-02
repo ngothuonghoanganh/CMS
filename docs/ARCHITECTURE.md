@@ -3520,7 +3520,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
     - Bản đã xuất bản giữ theme đã chụp trong release (ADR-005) tới lần xuất bản sau.
     - Template của workspace và của Marketplace không có theme gợi ý, vẫn vẽ bằng theme của site.
     - Trong editor, "Áp dụng mẫu" giữ theme của site: canvas đang mở, nên theme đổi ở Cài đặt site hoặc từ màn 18.
-  - **Variant mới (Mốc 1).** Field mới đều có giá trị mặc định, nên nội dung đã lưu vẫn hợp lệ.
+  - **Variant mới (Mốc 1).** Field mới là tùy chọn, không điền giá trị mặc định: nội dung đã lưu vẫn hợp lệ và parse ra đúng như cũ, nên hash của phiên bản Marketplace đã bán (ADR-036) không đổi. Component đọc field vắng như chuỗi rỗng.
     - `hero: statement`: tiêu đề cỡ lớn, không ảnh.
     - `benefits: bento`: ô lớn nhỏ xen nhau.
     - `benefits: problems`: khối "Bạn đang gặp…?", mỗi mục là một vấn đề của khách.

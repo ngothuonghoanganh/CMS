@@ -41,6 +41,24 @@
   }
 }
 
+/* "Thanh dính đáy" on a phone: the two buttons side by side, the words left to wider pages. */
+@container plp-page (width < 768px) {
+  .sticky .heading,
+  .sticky .text {
+    display: none;
+  }
+
+  .sticky .actions {
+    flex-direction: row;
+    margin-top: 0;
+  }
+
+  .sticky .button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
 @container plp-page (width >= 768px) {
   .heading {
     font-size: 28px;
