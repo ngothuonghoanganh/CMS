@@ -142,6 +142,9 @@ describe('marketplace templates (ADR-036)', () => {
       hasForm: true,
       sections: [],
       siteIds: null,
+      // A marketplace template has no theme or style of its own (ADR-038).
+      themePresetId: null,
+      designStyle: null,
       marketplace: { owned: false, price: 399_000 },
     };
     expect(templateSummarySchema.parse(card)).toEqual(card);
