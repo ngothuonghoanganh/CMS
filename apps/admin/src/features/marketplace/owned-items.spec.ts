@@ -30,6 +30,7 @@ describe('board 32 rows', () => {
       version: 1,
       name: 'Khai trương',
       hasForm: true,
+      themePresetId: null,
     });
   });
 

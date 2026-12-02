@@ -216,6 +216,9 @@ export class TemplatesService {
       industry: template.industry,
       hasForm: version.hasForm,
       sections: version.sections,
+      // Drawn with the site's theme; a style is the system catalog's (ADR-038).
+      themePresetId: null,
+      designStyle: null,
       siteIds: visibleSiteIds(template.scope, scope.siteIds),
       marketplace: null,
     };

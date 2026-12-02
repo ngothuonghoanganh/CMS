@@ -8,6 +8,7 @@ import {
   type Membership,
   type Site,
   type TemplateDetail,
+  templateDesignStyleLabels,
   templateIndustryLabels,
   templateUsableIn,
 } from '@plp/contracts';
@@ -59,10 +60,10 @@ export interface TemplateDetailScreenProps {
 }
 
 /**
- * One template (board 18, ADR-030): its page on a computer or a phone in the chosen site's theme,
- * its sections, what that site still needs before a page from it goes live, and "Tạo trang từ
- * mẫu" and "Áp dụng vào trang đang sửa…". An earlier version of a workspace template, or an
- * archived one, is shown without them.
+ * One template (board 18, ADR-030): its page on a computer or a phone in its own theme (ADR-038),
+ * a workspace or marketplace template in the chosen site's; its sections, what that site still
+ * needs before a page from it goes live, and "Tạo trang từ mẫu" and "Áp dụng vào trang đang
+ * sửa…". An earlier version of a workspace template, or an archived one, is shown without them.
  */
 export function TemplateDetailScreen({
   workspace,
@@ -85,7 +86,8 @@ export function TemplateDetailScreen({
   // An earlier version is shown, never made into a page; an archived template neither.
   const earlier = template.version !== template.currentVersion;
   const usable = !earlier && !template.archived;
-  const theme = themePresets[site?.themePresetId ?? DEFAULT_THEME_PRESET];
+  // A system template is drawn with its own theme (ADR-038), the others with the site's.
+  const theme = themePresets[template.themePresetId ?? site?.themePresetId ?? DEFAULT_THEME_PRESET];
   const items = readinessItems({
     hasForm: template.hasForm,
     composition: template.composition,
@@ -114,6 +116,11 @@ export function TemplateDetailScreen({
             {template.goal === null ? null : <Badge size="sm">{goalLabel(template.goal)}</Badge>}
             {template.industry === null ? null : (
               <Badge size="sm">{templateIndustryLabels[template.industry]}</Badge>
+            )}
+            {template.designStyle === null ? null : (
+              <Badge size="sm" tone="info">
+                Phong cách {templateDesignStyleLabels[template.designStyle]}
+              </Badge>
             )}
           </div>
           <h1 className={styles.title}>{template.name}</h1>
@@ -250,7 +257,9 @@ export function TemplateDetailScreen({
               <dt>Theme</dt>
               {/* A narrow card breaks after the theme's name, never inside "đạt AA". */}
               <dd>
-                {theme.label} · <span className={styles.nowrap}>4 color scheme đạt AA</span>
+                {theme.label}
+                {template.themePresetId === null ? '' : ' (của mẫu)'} ·{' '}
+                <span className={styles.nowrap}>4 color scheme đạt AA</span>
               </dd>
               <dt>Đã dùng</dt>
               <dd>

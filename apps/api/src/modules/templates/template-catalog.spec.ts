@@ -43,6 +43,9 @@ describe('the system catalog as the API serves it', () => {
       industry: 'dental_health',
       hasForm: true,
       updatedAt: '2026-12-02T00:00:00.000Z',
+      // Its own theme and style (ADR-038).
+      themePresetId: 'mint',
+      designStyle: 'vietnam',
     });
     expect(summary.sections).toHaveLength(8);
     expect(toTemplateSummary(systemTemplateOrNotFound('nha-hang-thuc-don')).hasForm).toBe(false);

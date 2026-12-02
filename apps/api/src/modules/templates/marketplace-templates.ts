@@ -48,6 +48,9 @@ export function marketplaceTemplateSummary(
     industry: item.industry,
     hasForm: compositionHasForm(version.composition),
     sections: compositionOutline(version.composition),
+    // Drawn with the site's theme; a style is the system catalog's (ADR-038).
+    themePresetId: null,
+    designStyle: null,
     siteIds: null,
     marketplace: { owned, price: item.price },
   };

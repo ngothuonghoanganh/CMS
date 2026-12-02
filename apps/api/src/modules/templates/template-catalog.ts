@@ -96,6 +96,8 @@ export function toTemplateSummary(template: SystemTemplate): TemplateSummary {
     industry: template.industry,
     hasForm: templateHasForm(template),
     sections: templateSections(template),
+    themePresetId: template.themePresetId,
+    designStyle: template.designStyle,
     // A system template may be used in every site.
     siteIds: null,
     marketplace: null,

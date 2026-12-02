@@ -6,8 +6,10 @@ import {
   type PageStyle,
   type SectionInstance,
   type SectionType,
+  type TemplateDesignStyle,
   type TemplateIndustry,
   type TemplateSection,
+  type ThemePresetId,
 } from '@plp/contracts';
 import { pageStyleSchemes } from './blueprints.js';
 import { setAtPath } from './paths.js';
@@ -34,6 +36,13 @@ export interface SystemTemplate {
   industry: TemplateIndustry;
   /** The color rhythm of its sections, within the theme of the site it is used in (ADR-004). */
   style: PageStyle;
+  /**
+   * The theme the library draws it with and offers to the site (ADR-038). The site keeps its own
+   * unless the owner or an admin takes this one.
+   */
+  themePresetId: ThemePresetId;
+  /** "Phong cách" (ADR-038). */
+  designStyle: TemplateDesignStyle;
   /** The motion style of pages made from it, one that suits its industry (ADR-032). */
   motion: MotionStyle;
   sections: readonly SampleSection[];
@@ -101,6 +110,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'dental_health',
     style: 'calm',
     motion: 'smooth',
+    themePresetId: 'mint',
+    designStyle: 'vietnam',
     sections: [
       navbar('Đặt lịch', 'Thanh điều hướng · nút đặt lịch'),
       {
@@ -222,6 +233,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'dental_health',
     style: 'minimal',
     motion: 'subtle',
+    themePresetId: 'mint',
+    designStyle: 'vietnam',
     sections: [
       navbar('Liên hệ', 'Thanh điều hướng · nút liên hệ'),
       {
@@ -342,6 +355,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'spa_beauty',
     style: 'calm',
     motion: 'luxe',
+    themePresetId: 'sunset',
+    designStyle: 'vietnam',
     sections: [
       navbar('Đặt lịch', 'Thanh điều hướng · nút đặt lịch'),
       {
@@ -465,6 +480,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'spa_beauty',
     style: 'bold',
     motion: 'subtle',
+    themePresetId: 'sunset',
+    designStyle: 'vietnam',
     sections: [
       navbar('Nhận ưu đãi', 'Thanh điều hướng · nút nhận ưu đãi'),
       {
@@ -555,6 +572,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'education',
     style: 'calm',
     motion: 'lively',
+    themePresetId: 'indigo',
+    designStyle: 'vietnam',
     sections: [
       navbar('Học thử', 'Thanh điều hướng · nút học thử'),
       {
@@ -687,6 +706,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'education',
     style: 'bold',
     motion: 'smooth',
+    themePresetId: 'indigo',
+    designStyle: 'vietnam',
     sections: [
       navbar('Đăng ký', 'Thanh điều hướng · nút đăng ký'),
       {
@@ -792,6 +813,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'real_estate',
     style: 'bold',
     motion: 'luxe',
+    themePresetId: 'indigo',
+    designStyle: 'vietnam',
     sections: [
       navbar('Đăng ký', 'Thanh điều hướng · nút đăng ký'),
       {
@@ -911,6 +934,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'real_estate',
     style: 'minimal',
     motion: 'smooth',
+    themePresetId: 'indigo',
+    designStyle: 'vietnam',
     sections: [
       navbar('Đăng ký sớm', 'Thanh điều hướng · nút đăng ký'),
       {
@@ -970,6 +995,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'food_beverage',
     style: 'calm',
     motion: 'playful',
+    themePresetId: 'sunset',
+    designStyle: 'vietnam',
     sections: [
       navbar('Đặt bàn', 'Thanh điều hướng · nút đặt bàn'),
       {
@@ -1068,6 +1095,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'food_beverage',
     style: 'bold',
     motion: 'lively',
+    themePresetId: 'sunset',
+    designStyle: 'vietnam',
     sections: [
       navbar('Đăng ký', 'Thanh điều hướng · nút đăng ký'),
       {
@@ -1145,6 +1174,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'fitness',
     style: 'bold',
     motion: 'lively',
+    themePresetId: 'indigo',
+    designStyle: 'vietnam',
     sections: [
       navbar('Giữ chỗ', 'Thanh điều hướng · nút giữ chỗ'),
       {
@@ -1232,6 +1263,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'fitness',
     style: 'minimal',
     motion: 'playful',
+    themePresetId: 'mint',
+    designStyle: 'vietnam',
     sections: [
       navbar('Liên hệ', 'Thanh điều hướng · nút liên hệ'),
       {
@@ -1330,6 +1363,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'home_services',
     style: 'bold',
     motion: 'subtle',
+    themePresetId: 'mint',
+    designStyle: 'vietnam',
     sections: [
       navbar('Gọi thợ', 'Thanh điều hướng · nút gọi thợ'),
       {
@@ -1463,6 +1498,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'interior_construction',
     style: 'minimal',
     motion: 'luxe',
+    themePresetId: 'indigo',
+    designStyle: 'vietnam',
     sections: [
       navbar('Nhận báo giá', 'Thanh điều hướng · nút nhận báo giá'),
       {
@@ -1590,6 +1627,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'automotive',
     style: 'bold',
     motion: 'lively',
+    themePresetId: 'indigo',
+    designStyle: 'vietnam',
     sections: [
       navbar('Đăng ký lái thử', 'Thanh điều hướng · nút đăng ký'),
       {
@@ -1702,6 +1741,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'education',
     style: 'calm',
     motion: 'lively',
+    themePresetId: 'sunset',
+    designStyle: 'vietnam',
     sections: [
       navbar('Giữ chỗ', 'Thanh điều hướng · nút giữ chỗ'),
       {
@@ -1800,6 +1841,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'education',
     style: 'minimal',
     motion: 'smooth',
+    themePresetId: 'mint',
+    designStyle: 'vietnam',
     sections: [
       navbar('Nhận vé', 'Thanh điều hướng · nút nhận vé'),
       {
@@ -1903,6 +1946,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'real_estate',
     style: 'calm',
     motion: 'luxe',
+    themePresetId: 'indigo',
+    designStyle: 'vietnam',
     sections: [
       navbar('Nhận bảng giá', 'Thanh điều hướng · nút nhận bảng giá'),
       {
@@ -2024,6 +2069,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
     industry: 'travel',
     style: 'bold',
     motion: 'playful',
+    themePresetId: 'sunset',
+    designStyle: 'vietnam',
     sections: [
       navbar('Giữ chỗ', 'Thanh điều hướng · nút giữ chỗ'),
       {

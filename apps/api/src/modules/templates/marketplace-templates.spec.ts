@@ -91,6 +91,9 @@ describe('a marketplace item as a library card', () => {
       industry: item.industry,
       hasForm: true,
       sections: compositionOutline(version.composition),
+      // Drawn with the site's theme, without a style (ADR-038).
+      themePresetId: null,
+      designStyle: null,
       siteIds: null,
       marketplace: { owned: true, price: 150_000 },
     });

@@ -13,6 +13,7 @@ import {
   templateMeta,
   templateTags,
   visibleTemplates,
+  withDesignStyle,
   withGoal,
   withIndustry,
 } from './library-filters';
@@ -204,6 +205,7 @@ describe('filters', () => {
 describe('chips', () => {
   it('lists every choice and removes exactly that one', () => {
     const filters = {
+      designStyles: [],
       goals: ['event' as const],
       industries: ['real_estate' as const],
       withForm: true,
@@ -293,5 +295,40 @@ describe('marketplace cards (ADR-036)', () => {
     });
     expect(filterChips(filters).map((chip) => chip.label)).toEqual(['Ẩn mẫu trả phí']);
     expect(filterChips(filters)[0]?.without).toEqual(NO_FILTERS);
+  });
+});
+
+describe('style (ADR-038)', () => {
+  const japanese = {
+    ...summaryFixture('spa-dat-lich'),
+    id: 'spa-kieu-nhat',
+    name: 'Spa kiểu Nhật',
+    designStyle: 'japan' as const,
+  };
+  const library = [...templateSummaries, japanese, workspaceSummaryFixture()];
+
+  it('counts each style, leaves out templates without one, and filters by it', () => {
+    const groups = filterGroups(library, ALL);
+    expect(groups.designStyles.map(({ label, count }) => [label, count])).toEqual([
+      ['Việt Nam', templateSummaries.length],
+      ['Nhật Bản', 1],
+      ['Hàn Quốc', 0],
+      ['Trung Hoa', 0],
+      ['Bắc Âu', 0],
+      ['Mỹ', 0],
+      ['Mỹ Latinh & Trung Đông', 0],
+    ]);
+    const filters = withDesignStyle(NO_FILTERS, 'japan', true);
+    expect(visibleTemplates(library, { ...ALL, filters }).map((item) => item.name)).toEqual([
+      'Spa kiểu Nhật',
+    ]);
+    expect(filterChips(filters).map((chip) => chip.label)).toEqual(['Nhật Bản']);
+    expect(filterChips(filters)[0]?.without).toEqual(NO_FILTERS);
+  });
+
+  it('is found by the search and named among the tags', () => {
+    expect(matchesQuery(japanese, 'nhat ban')).toBe(true);
+    expect(templateTags(japanese)).toBe('Thu lead tư vấn · Spa & làm đẹp · Nhật Bản');
+    expect(templateTags(workspaceSummaryFixture())).not.toContain('Việt Nam');
   });
 });

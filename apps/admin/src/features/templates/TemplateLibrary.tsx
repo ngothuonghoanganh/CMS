@@ -7,6 +7,7 @@ import {
   holdersOf,
   type Membership,
   type Site,
+  templateDesignStyleLabels,
   type TemplateSummary,
   templateUsableIn,
 } from '@plp/contracts';
@@ -56,6 +57,7 @@ import {
   visibleTemplates,
   WITH_FORM_LABEL,
   withGoal,
+  withDesignStyle,
   withIndustry,
 } from './library-filters';
 import { TemplateThumb } from './TemplateThumb';
@@ -124,7 +126,8 @@ function TemplateCard({
         <div className={styles.thumbArea}>
           <TemplateThumb
             sections={template.sections}
-            themePresetId={themePresetId}
+            // A system template is drawn with its own theme (ADR-038), the others with the site's.
+            themePresetId={template.themePresetId ?? themePresetId}
             label={`Bản xem thu nhỏ: ${template.name}`}
             className={styles.thumb}
           />
@@ -135,6 +138,12 @@ function TemplateCard({
               {chip.label}
             </Badge>
             {template.hasForm ? <Badge size="sm">Có form</Badge> : null}
+            {/* The styles of ADR-038 say where they come from; the Vietnamese ones need not. */}
+            {template.designStyle === null || template.designStyle === 'vietnam' ? null : (
+              <Badge size="sm" tone="info">
+                {templateDesignStyleLabels[template.designStyle]}
+              </Badge>
+            )}
           </div>
           <h2 id={headingId} className={styles.cardTitle}>
             {template.name}
@@ -176,8 +185,9 @@ function TemplateCard({
 
 /**
  * "Templates" (board 17, ADR-030): the library of the workspace, by source, with a search that
- * ignores accents and filters by goal, industry and form. "Tạo trang cho" picks the site a page
- * would be made in: the thumbnails take its theme, and "Dùng mẫu" creates the draft there.
+ * ignores accents and filters by style (ADR-038), goal, industry and form. "Tạo trang cho" picks
+ * the site a page would be made in: the thumbnails of templates without a theme of their own take
+ * its theme, and "Dùng mẫu" creates the draft there.
  */
 export function TemplateLibrary({
   workspace,
@@ -321,6 +331,24 @@ export function TemplateLibrary({
 
       <div className={styles.layout}>
         <aside aria-label="Bộ lọc" className={styles.filters}>
+          <fieldset className={styles.group}>
+            <legend className={styles.legend}>PHONG CÁCH</legend>
+            {groups.designStyles.map((option) => (
+              <Checkbox
+                key={option.value}
+                className={styles.option}
+                checked={option.checked}
+                onChange={(event) => {
+                  setFilters(withDesignStyle(filters, option.value, event.target.checked));
+                }}
+                label={
+                  <span className={styles.optionLabel}>
+                    <span>{option.label}</span> <FilterCount count={option.count} />
+                  </span>
+                }
+              />
+            ))}
+          </fieldset>
           <fieldset className={styles.group}>
             <legend className={styles.legend}>MỤC TIÊU</legend>
             {groups.goals.map((option) => (

@@ -114,7 +114,8 @@ describe('TemplateDetailScreen', () => {
       .map((term) => [term.textContent, term.nextElementSibling?.textContent]);
     expect(facts).toEqual([
       ['Phiên bản', 'v3 · cập nhật 02/12/2026'],
-      ['Theme', 'Bạc hà · 4 color scheme đạt AA'],
+      // The template's own theme (ADR-038).
+      ['Theme', 'Bạc hà (của mẫu) · 4 color scheme đạt AA'],
       ['Đã dùng', '3 trang trong workspace'],
     ]);
   });
@@ -221,6 +222,45 @@ describe('TemplateDetailScreen', () => {
           template: { source: 'system', templateId: 'nha-khoa-uu-dai', version: 3 },
         },
       },
+    });
+    expect(router.push).toHaveBeenCalledWith(`/sites/${SITE_ID}/pages/${PAGE_ID}/edit`);
+  });
+
+  it('applies a template with a theme of its own and gives it to the site when kept (ADR-038)', async () => {
+    const user = userEvent.setup();
+    const live = pageFixture({ id: PAGE_ID });
+    const detail = pageDetail(sampleComposition());
+    apiMock.mockImplementation((endpoint) => {
+      if (endpoint === endpoints.listPages) {
+        return Promise.resolve(pageListFixture([live]));
+      }
+      if (endpoint === endpoints.getPage || endpoint === endpoints.applyTemplate) {
+        return Promise.resolve(detail);
+      }
+      if (endpoint === endpoints.updateSite) {
+        return Promise.resolve({ ...smile, themePresetId: 'washi' });
+      }
+      return Promise.reject(new Error('unexpected call'));
+    });
+    renderDetail({ template: detailFixture('nha-khoa-uu-dai', { themePresetId: 'washi' }) });
+    // Board 18 draws the template with its own theme.
+    const theme = screen.getAllByRole('term').find((term) => term.textContent === 'Theme');
+    expect(theme?.nextElementSibling).toHaveTextContent(
+      'Giấy dó (của mẫu) · 4 color scheme đạt AA',
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Áp dụng vào trang đang sửa…' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Áp dụng mẫu vào trang đang sửa' });
+    const choice = within(dialog).getByRole('checkbox', {
+      name: 'Dùng màu và chữ của mẫu cho cả site: “Giấy dó” thay cho “Bạc hà”',
+    });
+    expect(choice).toBeChecked();
+    await within(dialog).findByText(/section hiện có trong bản nháp được thay/);
+    await user.click(within(dialog).getByRole('button', { name: 'Thay bản nháp và mở editor' }));
+
+    expect(lastCallTo(apiMock, endpoints.updateSite)).toEqual({
+      args: [SITE_ID],
+      options: { body: { themePresetId: 'washi' } },
     });
     expect(router.push).toHaveBeenCalledWith(`/sites/${SITE_ID}/pages/${PAGE_ID}/edit`);
   });
