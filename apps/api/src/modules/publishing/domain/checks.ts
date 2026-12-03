@@ -19,6 +19,7 @@ import {
   type AnySectionDefinition,
   collectLeaves,
   formatDeadline,
+  getAtPath,
   getSectionDefinition,
   isCtaUsed,
   isOfferExpired,
@@ -228,13 +229,28 @@ function sectionTarget(section: SectionInstance, fieldPath: string | null): Chec
   return { kind: 'section', sectionId: section.id, fieldPath };
 }
 
+/**
+ * A field required while its sibling holds a value (a rating needs its source, ADR-038). The
+ * sibling sits beside it: in the same list item, or at the top of the content.
+ */
+function requiredBySibling(context: SectionContext, leaf: LeafOccurrence): boolean {
+  const sibling = leaf.field.requiredWith;
+  if (sibling === undefined) {
+    return false;
+  }
+  const parts = leaf.path.split('.');
+  const path = [...parts.slice(0, -1), sibling].join('.');
+  const value = getAtPath(context.section.content, path);
+  return typeof value === 'string' ? value.trim() !== '' : value !== null && value !== undefined;
+}
+
 /** A required text, date or number with nothing in it: empty text, no day, no number. */
 function checkRequiredLeaf(
   findings: Findings,
   context: SectionContext,
   leaf: LeafOccurrence,
 ): void {
-  if (!leaf.field.required) {
+  if (!leaf.field.required && !requiredBySibling(context, leaf)) {
     return;
   }
   const filled =
