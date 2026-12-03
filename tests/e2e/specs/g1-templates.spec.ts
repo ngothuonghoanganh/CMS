@@ -43,9 +43,11 @@ test.describe('G1 · System templates', () => {
     // The search ignores accents; the filters narrow it down with chips.
     const results = page.getByRole('region', { name: 'Kết quả' });
     await page.getByRole('searchbox', { name: 'Tìm template' }).fill('nha khoa');
+    // "Phòng khám Đông y" (ADR-038) is found by its industry, "Nha khoa & y tế".
     await expect(results.getByRole('heading', { level: 2 })).toHaveText([
       TEMPLATE,
       'Giới thiệu phòng khám',
+      'Phòng khám Đông y',
     ]);
     await page
       .getByRole('complementary', { name: 'Bộ lọc' })

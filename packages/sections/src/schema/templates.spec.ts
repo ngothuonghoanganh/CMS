@@ -5,7 +5,9 @@ import {
   pageGoalIds,
   type SectionInstance,
   systemTemplateIdSchema,
+  templateDesignStyles,
   templateIndustries,
+  type ThemePresetId,
 } from '@plp/contracts';
 import { describe, expect, it } from 'vitest';
 import { pageStyleSchemes } from './blueprints.js';
@@ -80,8 +82,8 @@ function visibleTexts(section: SectionInstance): string[] {
 }
 
 describe('the system catalog', () => {
-  it('has 19 templates with stable, unique ids and names', () => {
-    expect(systemTemplates).toHaveLength(19);
+  it('has 31 templates with stable, unique ids and names', () => {
+    expect(systemTemplates).toHaveLength(31);
     expect(new Set(ids).size).toBe(ids.length);
     expect(new Set(systemTemplates.map((template) => template.name)).size).toBe(ids.length);
     for (const template of systemTemplates) {
@@ -257,5 +259,61 @@ describe('the board’s template', () => {
     ]);
     expect(template.goal).toBe('lead');
     expect(template.industry).toBe('dental_health');
+  });
+});
+
+describe('design styles (ADR-038)', () => {
+  const THEME_OF = {
+    vietnam: null,
+    japan: 'washi',
+    korea: 'blush',
+    china: 'lucky_red',
+    nordic: 'nordic',
+    america: 'manifesto',
+    latin_mideast: 'sunlit',
+  } as const satisfies Record<(typeof templateDesignStyles)[number], ThemePresetId | null>;
+
+  it('gives each national style two templates, drawn with its own theme', () => {
+    for (const style of templateDesignStyles) {
+      const ofStyle = systemTemplates.filter((template) => template.designStyle === style);
+      const theme = THEME_OF[style];
+      if (theme === null) {
+        // The 19 templates of wave A (ADR-037) keep the themes they were drawn with.
+        expect(ofStyle, style).toHaveLength(19);
+        continue;
+      }
+      expect(
+        ofStyle.map((template) => template.themePresetId),
+        style,
+      ).toEqual([theme, theme]);
+    }
+  });
+
+  it('shows every variant of milestone 1 in at least one template', () => {
+    const used = new Set(
+      systemTemplates.flatMap((template) =>
+        template.sections.map((section) => `${section.type}:${section.variant}`),
+      ),
+    );
+    for (const variant of [
+      'hero:statement',
+      'benefits:bento',
+      'benefits:problems',
+      'stats:big',
+      'testimonials:story',
+      'navbar:announcement',
+      'quick_contact:sticky_bar',
+      'footer:legal',
+    ]) {
+      expect(used, variant).toContain(variant);
+    }
+  });
+
+  it('names who answers for a clinic in its legal footer', () => {
+    const footer = only(build('phong-kham-dong-y').sections, 'footer');
+    expect(footer.variant).toBe('legal');
+    for (const path of ['legalName', 'taxCode', 'license', 'responsible']) {
+      expect(getAtPath(footer.content, path), path).toMatch(/^\[.+\]$/);
+    }
   });
 });

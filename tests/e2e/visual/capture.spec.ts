@@ -53,6 +53,22 @@ test.beforeEach(async ({ context }) => {
   await context.addCookies(session);
 });
 
+/** Two templates of each design style but Việt Nam (ADR-038), in the catalog's order. */
+const STYLE_TEMPLATES = [
+  'nha-hang-nhat-omakase',
+  'homestay-kieu-nhat',
+  'cham-soc-da-kieu-han',
+  'lop-tieng-han-khai-giang',
+  'tiem-dimsum-khai-truong',
+  'phong-kham-dong-y',
+  'noi-that-go-bac-au',
+  'studio-yoga-lop-thu',
+  'khoa-hoc-online-cho-mo',
+  'sua-nha-tron-goi',
+  'tour-le-hoi-mua-he',
+  'tiem-banh-ca-phe',
+];
+
 async function capture(page: Page, board: string): Promise<void> {
   await animationsSettled(page);
   await page.screenshot({ path: `${CAPTURES}${board}.png`, fullPage: true });
@@ -457,6 +473,26 @@ test.describe('Design capture', () => {
       await expect(page.getByRole('region', { name: /^Bản xem trước/ })).toBeVisible();
       await capture(page, `TemplateDetail-${id}`);
     }
+    // The design styles of ADR-038: the library narrowed to one, then each style's templates.
+    await page.goto(`${workspace}/templates?site=${board.site.id}`);
+    await page
+      .getByRole('group', { name: 'PHONG CÁCH' })
+      .getByRole('checkbox', { name: /Nhật Bản/ })
+      .check();
+    await expect(page.getByRole('article')).toHaveCount(2);
+    await capture(page, 'TemplateLibrary-japan');
+    for (const id of STYLE_TEMPLATES) {
+      await page.goto(`${workspace}/templates/${id}?site=${board.site.id}`);
+      await expect(page.getByRole('region', { name: /^Bản xem trước/ })).toBeVisible();
+      await capture(page, `TemplateDetail-${id}`);
+    }
+    // On a phone, the call and Zalo bar of "Thanh dính đáy" stays at the bottom of the screen.
+    await page.goto(`${workspace}/templates/tiem-dimsum-khai-truong?site=${board.site.id}`);
+    await page.getByRole('button', { name: 'Điện thoại' }).click();
+    await expect(
+      page.getByRole('region', { name: /^Bản xem trước trên điện thoại/ }),
+    ).toBeVisible();
+    await capture(page, 'TemplateDetail-tiem-dimsum-khai-truong-mobile');
   });
 
   test('19 WorkspaceTemplates', async ({ page }) => {
