@@ -96,7 +96,7 @@ Mọi agent và contributor đọc `AGENTS.md` rồi đọc tài liệu này tr�
 
 **Ngoài phạm vi MVP B và Phase 1–4:**
 
-- Google Sheets, Meta Conversions API, Zalo OA; "Form + bản đồ", section Bảng giá, "Section đã lưu".
+- Google Sheets, Meta Conversions API, Zalo OA; "Form + bản đồ", "Section đã lưu". Section Bảng giá mở lại ở Mốc 2 của ADR-038.
 - Form có trường tùy ý, captcha của bên thứ ba, banner cookie, tạo trang chính sách từ mẫu.
 - Nhà cung cấp bên ngoài bán mẫu trên marketplace (màn 33): tài khoản nhà cung cấp, kiểm duyệt, chia doanh thu, chi trả (ADR-036). Mua thêm lượt (add-on), mã giảm giá.
 - Hóa đơn điện tử hợp lệ theo luật: cần nhà cung cấp hóa đơn điện tử (§6). Bản đầu có biên nhận thanh toán.
@@ -176,7 +176,8 @@ Mọi agent và contributor đọc `AGENTS.md` rồi đọc tài liệu này tr�
    - Màn 07: tùy chỉnh riêng mạng xã hội.
    - Màn 08: "Thêm tên miền".
    - Màn 02: "Duyệt thư viện mẫu", AI.
-   - **MVP B mở lại:** ba mục sidebar, lead 7 ngày và mục checklist "Chọn nơi nhận lead" ở màn 01, nhóm Form ở màn 04, lỗi nơi nhận lead ở màn 05. Vẫn ẩn: nhóm Bảng giá và "Form + bản đồ" ở màn 04, "Section đã lưu", và các nơi nhận Google Sheets, Meta ở màn 10.
+   - **MVP B mở lại:** ba mục sidebar, lead 7 ngày và mục checklist "Chọn nơi nhận lead" ở màn 01, nhóm Form ở màn 04, lỗi nơi nhận lead ở màn 05. Vẫn ẩn: "Form + bản đồ" ở màn 04, "Section đã lưu", và các nơi nhận Google Sheets, Meta ở màn 10.
+   - **ADR-038 Mốc 2 mở lại** nhóm "Ưu đãi & bảng giá" ở màn 04 (lát TP7a). `location` chỉ có link Google Maps, không nhúng bản đồ, nên không phải "Form + bản đồ".
 10. **Theme preset:** mỗi preset có 4 color scheme (Sáng, Nhạt/"Bạc hà", Thương hiệu, Tối), tất cả qua test AA. Site có logo và ảnh chia sẻ mặc định.
 
 ---
@@ -526,7 +527,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
   | Gọi / Zalo nhanh | section `quick_contact`, variant `buttons`     | Form & liên hệ    | Tiêu đề, mô tả ngắn, nút gọi (link `phone`) và nút Zalo (link `zalo`), ít nhất một nút                                                              |
   - Logo đơn sắc bằng CSS (`filter: grayscale`), không xử lý ảnh. Mọi màu chữ vẫn qua kiểm tra AA của theme.
   - Ảnh của Trước & sau và Logo đối tác đi qua kiểm tra như mọi ảnh: thiếu ảnh bắt buộc là lỗi chặn, thiếu mô tả là cảnh báo (ADR-006).
-  - Vẫn ẩn (§2.1, quy tắc 9): nhóm Bảng giá, "Form + bản đồ", "Section đã lưu".
+  - Vẫn ẩn (§2.1, quy tắc 9): "Form + bản đồ", "Section đã lưu". Nhóm Bảng giá mở lại ở Mốc 2 của ADR-038.
   - **Chân trang có link chính sách:** release có `leadCapture` (trang có form, ADR-017) thì chân trang luôn hiện "Chính sách quyền riêng tư" trỏ tới `leadCapture.policyUrl`, sau các link người dùng tự thêm và không lặp nếu trùng URL. Canvas dùng cài đặt hiện tại của site, như form. Trang không có form không có link tự động.
   - **Chi tiết khi làm (lát E5):**
     - Variant có `listMax`, cưỡng chế như `listMin` (`too_big`). Variant không chứa nổi số mục hiện có thì bị vô hiệu kèm lý do; không bao giờ bỏ mục.
@@ -3553,6 +3554,11 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
   - **`location`: địa điểm.** Variant `map_hours` (một địa điểm), `branches` (tối đa 8 chi nhánh).
     - Mỗi địa điểm: tên, địa chỉ (bắt buộc), giờ mở cửa, điện thoại, link bản đồ, ảnh mặt tiền.
     - Link bản đồ chỉ nhận `https` của Google Maps (`google.com/maps`, `maps.google.com`, `maps.app.goo.gl`, `goo.gl/maps`). Nút "Chỉ đường" mở link ở tab mới. Không iframe, không script của bên thứ ba.
+  - **Chi tiết khi làm (TP7a, 2026-12-03):**
+    - Hạn chót ẩn ở `offer:card` và `offer:slots`; số suất chỉ hiện ở `slots`. Các field trả góp chỉ hiện ở `pricing:installment`; "nổi bật" ẩn ở `list`. `required` của field nên chỉ có hiệu lực ở variant hiện field đó.
+    - "Chỉ đường" là field `cta` chỉ nhận link `url`, thêm `urlRule: 'google_maps'` (schema `mapsLinkSchema` ở contracts) và `defaultLabel`: dán link Google Maps vào nút chưa có chữ thì nút tự có chữ "Chỉ đường".
+    - `RenderContext.now` là thời điểm vẽ trang. Renderer đặt nó cho mỗi request (trang live là `private, no-store`); canvas dùng lúc mở editor. Thiếu `now` thì ưu đãi được vẽ như còn hạn.
+    - AI không viết giá trị và điều kiện của ưu đãi, quà tặng, giá, đơn vị, điều khoản trả góp, chú thích bảng giá, và mọi thông tin của địa điểm (ADR-031).
   - **`gallery`: thư viện ảnh.** Variant `grid`, `carousel` (cuộn ngang bằng CSS scroll-snap, dùng được bằng bàn phím, không JavaScript), `bento`.
     - Ảnh (3–12): mỗi ảnh có mô tả riêng (alt cho đúng lần dùng đó) và chú thích tùy chọn.
   - **Mỗi section mới** có component chung cho admin và renderer, chỉ dùng biến theme và color scheme đã kiểm AA. Mỗi section có ảnh thu nhỏ ở "Thêm section" và trong `TemplateThumb`, và qua mọi test `render.spec.tsx` như section cũ.
@@ -3779,7 +3785,7 @@ MP2 đi trước MP3: giấy phép miễn phí đủ để làm và kiểm thử
 | TP4  | Mẫu có theme và phong cách, lọc "Phong cách", áp theme của mẫu cho site khi tạo trang hay áp mẫu                                | 17, 18, 03 | Xong       |
 | TP5  | Variant phong cách: hero chữ lớn, bento, "Bạn đang gặp…?", số lớn, câu chuyện, thanh ưu đãi, thanh dính đáy, chân trang pháp lý | 04, 03     | Xong       |
 | TP6  | 12 mẫu phong cách quốc gia                                                                                                      | 17, 18     | Xong       |
-| TP7a | Section `offer`, `pricing`, `location`, field `date` và `number`, kiểm tra `offer_expired`, đếm ngược ở renderer (Mốc 2)        | 04, 03, 09 | Chưa làm   |
+| TP7a | Section `offer`, `pricing`, `location`, field `date` và `number`, kiểm tra `offer_expired`, đếm ngược ở renderer (Mốc 2)        | 04, 03, 09 | Xong       |
 | TP7b | Section `team`, `credentials`, `gallery` (Mốc 2)                                                                                | 04, 03     | Chưa làm   |
 | TP8  | Ảnh mẫu minh họa (Mốc 2)                                                                                                        | 03, 05     | Chưa làm   |
 | TP9  | 12 mẫu đợt B (Mốc 2)                                                                                                            | 17, 18     | Chưa làm   |
