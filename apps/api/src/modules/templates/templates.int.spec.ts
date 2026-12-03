@@ -78,7 +78,7 @@ describe('template library', () => {
     return pageCountResponseSchema.parse(response.body).count;
   }
 
-  it('lists the 12 system templates to every member, whatever their role', async () => {
+  it('lists the system templates to every member, whatever their role', async () => {
     const viewer = await addMember(t, workspaceId, 'viewer', [kitchen.id]);
     for (const client of [owner, viewer.client]) {
       const response = await client.get(`/workspaces/${workspaceId}/templates`).expect(200);
@@ -93,6 +93,9 @@ describe('template library', () => {
         goal: 'lead',
         industry: 'dental_health',
         hasForm: true,
+        // Drawn with its own theme, in its style (ADR-038).
+        themePresetId: 'mint',
+        designStyle: 'vietnam',
       });
       // Then the marketplace items on sale, none held yet, in the catalog's order (ADR-036).
       expect(

@@ -25,6 +25,8 @@ export function dialogTemplateOf(
     version: item.version,
     name: item.name,
     hasForm: item.hasForm,
+    // A marketplace item is drawn with the site's theme (ADR-038).
+    themePresetId: null,
   };
 }
 

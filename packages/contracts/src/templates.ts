@@ -5,7 +5,7 @@ import { idSchema, isoDateTimeSchema, userRefSchema } from './common.js';
 import { compositionSchema, sectionTypeSchema } from './composition.js';
 import { pageGoalSchema } from './goals.js';
 import { publicImageSchema } from './public.js';
-import { colorSchemeIdSchema } from './themes.js';
+import { colorSchemeIdSchema, themePresetIdSchema } from './themes.js';
 
 /**
  * Where a template comes from (ADR-030): the system templates live in code, the workspace's own
@@ -55,6 +55,33 @@ export const templateIndustryLabels: Record<TemplateIndustry, string> = {
   automotive: 'Ô tô & xe',
   home_services: 'Dịch vụ tại nhà',
   travel: 'Du lịch & lưu trú',
+};
+
+/**
+ * "Phong cách" of a system template (ADR-038): the design culture it draws on, a choice for an
+ * agency to try rather than a rule about any country's customers. The templates of ADR-037 are
+ * `vietnam`.
+ */
+export const templateDesignStyles = [
+  'vietnam',
+  'japan',
+  'korea',
+  'china',
+  'nordic',
+  'america',
+  'latin_mideast',
+] as const;
+export const templateDesignStyleSchema = z.enum(templateDesignStyles);
+export type TemplateDesignStyle = z.infer<typeof templateDesignStyleSchema>;
+
+export const templateDesignStyleLabels: Record<TemplateDesignStyle, string> = {
+  vietnam: 'Việt Nam',
+  japan: 'Nhật Bản',
+  korea: 'Hàn Quốc',
+  china: 'Trung Hoa',
+  nordic: 'Bắc Âu',
+  america: 'Mỹ',
+  latin_mideast: 'Mỹ Latinh & Trung Đông',
 };
 
 /** Every marketplace item id starts with it; no system template id does (ADR-036). */
@@ -191,6 +218,13 @@ export const templateSummarySchema = z.object({
   /** The template has the lead form: "Có form", and the site needs its consent and recipients. */
   hasForm: z.boolean(),
   sections: z.array(templateSectionSchema),
+  /**
+   * The theme a system template is drawn with, offered to the site when a page is made from it
+   * (ADR-038); null for the workspace's and the marketplace's, drawn with the site's theme.
+   */
+  themePresetId: themePresetIdSchema.nullable(),
+  /** "Phong cách" of a system template (ADR-038); null for the other sources. */
+  designStyle: templateDesignStyleSchema.nullable(),
   /**
    * The sites a workspace template may be used in (`templateUsableIn`); null for every site of the
    * workspace, and for the system and marketplace templates (a licence covers every site).

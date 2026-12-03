@@ -2186,7 +2186,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
 - **Chi tiết khi làm (lát G1):**
   - **Mẫu hệ thống** (`systemTemplates` trong `@plp/sections/schema`):
     - `id` kebab-case luôn có dấu gạch ngang (`systemTemplateIdSchema`), nên không bao giờ đọc như ObjectId: một đoạn đường dẫn gọi được cả mẫu hệ thống lẫn template của workspace (G2). `version` bắt đầu từ 1; `updatedOn` là ngày của phiên bản.
-    - Ngành nằm trong contracts (`templateIndustries`, 6 ngành của bộ lọc màn 17), mục tiêu là `pageGoalIds`. Mỗi ngành 2 mẫu, mục tiêu nào cũng có mẫu. Sửa ngày 2026-12-02 (ADR-037): 10 ngành, mỗi ngành ít nhất một mẫu. Từ ADR-038, mẫu hệ thống có thêm `themePresetId` (theme gợi ý) và `style` (phong cách).
+    - Ngành nằm trong contracts (`templateIndustries`, 6 ngành của bộ lọc màn 17), mục tiêu là `pageGoalIds`. Mỗi ngành 2 mẫu, mục tiêu nào cũng có mẫu. Sửa ngày 2026-12-02 (ADR-037): 10 ngành, mỗi ngành ít nhất một mẫu. Từ ADR-038, mẫu hệ thống có thêm `themePresetId` (theme gợi ý) và `designStyle` (phong cách).
     - Mỗi mẫu có một nhịp màu (`PageStyle` của S6) thay cho color scheme ghi tay. Ảnh thu nhỏ và preview vẽ bằng theme của site chọn ở "Tạo trang cho" (ADR-004); không có site thì theme mặc định.
     - Nút của thanh điều hướng và nút chính của Hero dẫn tới form của trang, không có form thì tới "Gọi / Zalo nhanh", như blueprint (ADR-016).
     - Helper chữ mẫu (`benefit`, `faq`, `testimonial`, `SampleSection`) tách ra `sample-sections.ts`, dùng chung với blueprint, không export khỏi package.
@@ -3508,7 +3508,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
 
     Mọi cặp màu của 4 color scheme vẫn đạt WCAG AA như ADR-007 (`themes.spec.ts`).
 
-  - **Phong cách** là thuộc tính mới của mẫu hệ thống: `templateStyles` = `vietnam` (Việt Nam), `japan` (Nhật Bản), `korea` (Hàn Quốc), `china` (Trung Hoa), `nordic` (Bắc Âu), `america` (Mỹ), `latin_mideast` (Mỹ Latinh & Trung Đông).
+  - **Phong cách** là thuộc tính mới của mẫu hệ thống, `designStyle` trong `templateDesignStyles` = `vietnam` (Việt Nam), `japan` (Nhật Bản), `korea` (Hàn Quốc), `china` (Trung Hoa), `nordic` (Bắc Âu), `america` (Mỹ), `latin_mideast` (Mỹ Latinh & Trung Đông).
     - 19 mẫu của ADR-037 là `vietnam`.
     - Màn 17 có thêm nhóm lọc "Phong cách".
     - Mỗi phong cách là một chọn lựa để agency thử, không phải luật "khách nước X thích kiểu Y".
@@ -3519,6 +3519,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
     - Khi tạo hoặc áp xong, admin gọi `PATCH /sites/:siteId` đã có. Vai trò khác chỉ thấy ghi chú rằng Chủ sở hữu hoặc Quản trị đổi được theme.
     - Bản đã xuất bản giữ theme đã chụp trong release (ADR-005) tới lần xuất bản sau.
     - Template của workspace và của Marketplace không có theme gợi ý, vẫn vẽ bằng theme của site.
+    - Trong editor, "Áp dụng mẫu" giữ theme của site: canvas đang mở, nên theme đổi ở Cài đặt site hoặc từ màn 18.
   - **Variant mới (Mốc 1).** Field mới đều có giá trị mặc định, nên nội dung đã lưu vẫn hợp lệ.
     - `hero: statement`: tiêu đề cỡ lớn, không ảnh.
     - `benefits: bento`: ô lớn nhỏ xen nhau.
@@ -3540,7 +3541,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
   - Hỏi xác nhận vì đổi theme chạm cả các trang khác của site.
 - **Consequences:**
   - `ThemePreset` thêm `shape` và `type`; mọi section đọc biến CSS mới.
-  - `templateSummarySchema` thêm `themePresetId` và `style`, đều nullable cho template của workspace và Marketplace.
+  - `templateSummarySchema` thêm `themePresetId` và `designStyle`, đều null cho template của workspace và Marketplace.
   - Admin và renderer tải thêm 11 font. Font không preload nên trang chỉ tải font của theme mình dùng.
   - Thư viện có 31 mẫu hệ thống sau Mốc 1, khoảng 43 mẫu sau Mốc 2.
 

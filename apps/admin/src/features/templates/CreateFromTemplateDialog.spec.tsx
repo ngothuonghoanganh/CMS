@@ -1,4 +1,9 @@
-import { type Access, endpoints, type TemplateSiteReadiness } from '@plp/contracts';
+import {
+  type Access,
+  endpoints,
+  type TemplateSiteReadiness,
+  type TemplateSummary,
+} from '@plp/contracts';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -40,12 +45,19 @@ const NOT_READY = readinessFixture({
   consentGaps: ['privacy', 'consent'],
 });
 
-/** Slugs are free; each site answers its readiness; creating returns the new page. */
+/**
+ * Slugs are free; each site answers its readiness; creating returns the new page; changing the
+ * site's theme answers as `updateSite` says.
+ */
 function serve(
   readiness: Record<string, TemplateSiteReadiness>,
   create: () => Promise<unknown> = () => Promise.resolve({ page: { id: NEW_PAGE_ID } }),
+  updateSite: () => Promise<unknown> = () => Promise.resolve(smile),
 ) {
   apiMock.mockImplementation((endpoint, _args, options) => {
+    if (endpoint === endpoints.updateSite) {
+      return updateSite();
+    }
     if (endpoint === endpoints.slugAvailability) {
       const { slug } = (options as { query: { slug: string } }).query;
       return Promise.resolve({ slug, available: true, reason: null, message: null });
@@ -62,12 +74,17 @@ function serve(
 }
 
 function renderDialog(
-  options: { role?: Access; siteId?: string; onTemplateChanged?: () => void } = {},
+  options: {
+    role?: Access;
+    siteId?: string;
+    onTemplateChanged?: () => void;
+    template?: TemplateSummary;
+  } = {},
 ) {
   return renderWithProviders(
     <CreateFromTemplateDialog
       workspaceId={WORKSPACE_ID}
-      template={summaryFixture('nha-khoa-uu-dai')}
+      template={options.template ?? summaryFixture('nha-khoa-uu-dai')}
       sites={[smile, kitchen]}
       initialSiteId={options.siteId ?? SITE_ID}
       role={options.role ?? 'owner'}
@@ -285,5 +302,88 @@ describe('CreateFromTemplateDialog', () => {
     await user.click(within(alert).getByRole('button', { name: 'Xem phiên bản mới' }));
     expect(onTemplateChanged).toHaveBeenCalledOnce();
     expect(router.push).not.toHaveBeenCalled();
+  });
+
+  describe('the template’s own theme (ADR-038)', () => {
+    // A template drawn with "Giấy dó" while the site uses "Bạc hà".
+    const washi = { ...summaryFixture('nha-khoa-uu-dai'), themePresetId: 'washi' as const };
+    const LABEL = 'Dùng màu và chữ của mẫu cho cả site: “Giấy dó” thay cho “Bạc hà”';
+
+    it('is offered to the owner, on by default, and set on the site once the draft is made', async () => {
+      const user = userEvent.setup();
+      serve({ [SITE_ID]: readinessFixture() });
+      renderDialog({ template: washi });
+      const choice = screen.getByRole('checkbox', { name: LABEL });
+      expect(choice).toBeChecked();
+      expect(choice).toHaveAccessibleDescription(
+        'Các trang khác của site đổi theo khi bạn xuất bản lại; trang đang live giữ giao diện cũ tới lúc đó.',
+      );
+      await screen.findByText('Đường dẫn này dùng được.');
+      await user.click(screen.getByRole('button', { name: 'Tạo bản nháp và mở editor' }));
+
+      await waitFor(() => {
+        expect(router.push).toHaveBeenCalledWith(`/sites/${SITE_ID}/pages/${NEW_PAGE_ID}/edit`);
+      });
+      const order = apiMock.mock.calls
+        .map(([endpoint]) => endpoint)
+        .filter(
+          (endpoint) => endpoint === endpoints.createPage || endpoint === endpoints.updateSite,
+        );
+      expect(order).toEqual([endpoints.createPage, endpoints.updateSite]);
+      expect(lastCallTo(apiMock, endpoints.updateSite)).toEqual({
+        args: [SITE_ID],
+        options: { body: { themePresetId: 'washi' } },
+      });
+    });
+
+    it('keeps the site’s theme when the owner turns it off', async () => {
+      const user = userEvent.setup();
+      serve({ [SITE_ID]: readinessFixture() });
+      renderDialog({ template: washi });
+      await user.click(screen.getByRole('checkbox', { name: LABEL }));
+      await screen.findByText('Đường dẫn này dùng được.');
+      await user.click(screen.getByRole('button', { name: 'Tạo bản nháp và mở editor' }));
+      await waitFor(() => {
+        expect(router.push).toHaveBeenCalledOnce();
+      });
+      expect(apiMock.mock.calls.some(([endpoint]) => endpoint === endpoints.updateSite)).toBe(
+        false,
+      );
+    });
+
+    it('is not offered when the site already uses it, nor to who cannot change site settings', () => {
+      serve({ [SITE_ID]: readinessFixture() });
+      const { unmount } = renderDialog({ template: summaryFixture('nha-khoa-uu-dai') });
+      expect(screen.queryByRole('checkbox')).toBeNull();
+      unmount();
+
+      renderDialog({ template: washi, role: 'editor' });
+      expect(screen.queryByRole('checkbox')).toBeNull();
+      expect(
+        screen.getByText(
+          'Mẫu được thiết kế với theme “Giấy dó”, site đang dùng “Bạc hà”. Chủ sở hữu và Quản trị có thể đổi theme của site trong Cài đặt site.',
+        ),
+      ).toBeInTheDocument();
+    });
+
+    it('keeps the draft when only the theme failed, and opens it from there', async () => {
+      const user = userEvent.setup();
+      serve({ [SITE_ID]: readinessFixture() }, undefined, () =>
+        Promise.reject(
+          apiError(403, 'forbidden', 'Chỉ Chủ sở hữu và Quản trị được thực hiện thao tác này'),
+        ),
+      );
+      renderDialog({ template: washi });
+      await screen.findByText('Đường dẫn này dùng được.');
+      await user.click(screen.getByRole('button', { name: 'Tạo bản nháp và mở editor' }));
+
+      const alert = await screen.findByRole('alert');
+      expect(alert).toHaveTextContent('Đã tạo bản nháp nhưng chưa đổi được theme của site');
+      expect(router.push).not.toHaveBeenCalled();
+      // A second click would make a second page.
+      expect(screen.getByRole('button', { name: 'Tạo bản nháp và mở editor' })).toBeDisabled();
+      await user.click(within(alert).getByRole('button', { name: 'Mở bản nháp' }));
+      expect(router.push).toHaveBeenCalledWith(`/sites/${SITE_ID}/pages/${NEW_PAGE_ID}/edit`);
+    });
   });
 });

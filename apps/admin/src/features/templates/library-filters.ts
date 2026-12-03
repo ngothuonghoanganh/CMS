@@ -2,6 +2,9 @@ import {
   foldVietnamese,
   type PageGoal,
   pageGoalIds,
+  type TemplateDesignStyle,
+  templateDesignStyleLabels,
+  templateDesignStyles,
   type TemplateIndustry,
   templateIndustries,
   templateIndustryLabels,
@@ -14,7 +17,8 @@ import { goalDefinitions } from '@plp/sections/schema';
 
 /*
  * The library of board 17 as pure functions: tabs by source, a search that ignores accents, and
- * filters by goal, industry and "Có form thu lead", with their counts and removable chips.
+ * filters by style (ADR-038), goal, industry and "Có form thu lead", with their counts and
+ * removable chips.
  */
 
 /**
@@ -86,17 +90,28 @@ export function templateMeta(
     .join(' · ');
 }
 
-/** Goal and industry of a template, "Thu lead · Nha khoa & y tế", as far as they are set. */
-export function templateTags(template: Pick<TemplateSummary, 'goal' | 'industry'>): string {
+/**
+ * Goal, industry and style of a template, "Thu lead · Nha khoa & y tế · Nhật Bản", as far as they
+ * are set.
+ */
+export function templateTags(
+  template: Pick<TemplateSummary, 'goal' | 'industry'> &
+    Partial<Pick<TemplateSummary, 'designStyle'>>,
+): string {
   return [
     template.goal === null ? null : goalLabel(template.goal),
     template.industry === null ? null : templateIndustryLabels[template.industry],
+    template.designStyle === undefined || template.designStyle === null
+      ? null
+      : templateDesignStyleLabels[template.designStyle],
   ]
     .filter((part) => part !== null)
     .join(' · ');
 }
 
 export interface LibraryFilters {
+  /** "Phong cách" (ADR-038). */
+  designStyles: readonly TemplateDesignStyle[];
   goals: readonly PageGoal[];
   industries: readonly TemplateIndustry[];
   /** "Có form thu lead". */
@@ -106,6 +121,7 @@ export interface LibraryFilters {
 }
 
 export const NO_FILTERS: LibraryFilters = {
+  designStyles: [],
   goals: [],
   industries: [],
   withForm: false,
@@ -114,6 +130,7 @@ export const NO_FILTERS: LibraryFilters = {
 
 export function hasFilters(filters: LibraryFilters): boolean {
   return (
+    filters.designStyles.length > 0 ||
     filters.goals.length > 0 ||
     filters.industries.length > 0 ||
     filters.withForm ||
@@ -156,12 +173,13 @@ function wordsOf(text: string): string[] {
 
 /**
  * The search, without accents or case: "nha khoa" finds "Nha khoa & y tế", "uu dai nha khoa"
- * finds "Ưu đãi dịch vụ nha khoa". Each word is a whole word of the name, description, industry
- * or goal, so "nha" does not find "cảm nhận"; the last one may be a beginning, as it is still
- * being typed ("nha kh").
+ * finds "Ưu đãi dịch vụ nha khoa". Each word is a whole word of the name, description, industry,
+ * goal or style, so "nha" does not find "cảm nhận"; the last one may be a beginning, as it is
+ * still being typed ("nha kh").
  */
 export function matchesQuery(
-  template: Pick<TemplateSummary, 'name' | 'description' | 'goal' | 'industry'>,
+  template: Pick<TemplateSummary, 'name' | 'description' | 'goal' | 'industry'> &
+    Partial<Pick<TemplateSummary, 'designStyle'>>,
   query: string,
 ): boolean {
   const words = wordsOf(query);
@@ -175,10 +193,10 @@ export function matchesQuery(
   );
 }
 
-type FilterGroup = 'goals' | 'industries' | 'withForm' | 'hidePaid';
+type FilterGroup = 'designStyles' | 'goals' | 'industries' | 'withForm' | 'hidePaid';
 
 /**
- * Whether a template passes the filters: any checked goal, any checked industry, and a form when
+ * Whether a template passes the filters: any checked style, goal and industry, and a form when
  * asked. `except` leaves one group out, for that group's own counts.
  */
 function matchesFilters(
@@ -186,8 +204,11 @@ function matchesFilters(
   filters: LibraryFilters,
   except?: FilterGroup,
 ): boolean {
-  const { goal, industry } = template;
+  const { goal, industry, designStyle } = template;
   return (
+    (except === 'designStyles' ||
+      filters.designStyles.length === 0 ||
+      (designStyle !== null && filters.designStyles.includes(designStyle))) &&
     (except === 'goals' ||
       filters.goals.length === 0 ||
       (goal !== null && filters.goals.includes(goal))) &&
@@ -241,6 +262,7 @@ export interface FilterOption<V extends string> {
 }
 
 export interface FilterGroups {
+  designStyles: FilterOption<TemplateDesignStyle>[];
   goals: FilterOption<PageGoal>[];
   industries: FilterOption<TemplateIndustry>[];
   withForm: { count: number; checked: boolean };
@@ -262,6 +284,12 @@ export function filterGroups(
   const countWhere = (except: FilterGroup, test: (template: TemplateSummary) => boolean) =>
     pool.filter((template) => matchesFilters(template, filters, except) && test(template)).length;
   return {
+    designStyles: templateDesignStyles.map((designStyle) => ({
+      value: designStyle,
+      label: templateDesignStyleLabels[designStyle],
+      count: countWhere('designStyles', (template) => template.designStyle === designStyle),
+      checked: filters.designStyles.includes(designStyle),
+    })),
     goals: pageGoalIds.map((goal) => ({
       value: goal,
       label: goalLabel(goal),
@@ -290,6 +318,14 @@ function toggled<V>(values: readonly V[], value: V, on: boolean): V[] {
   return on ? [...without, value] : without;
 }
 
+export function withDesignStyle(
+  filters: LibraryFilters,
+  designStyle: TemplateDesignStyle,
+  on: boolean,
+): LibraryFilters {
+  return { ...filters, designStyles: toggled(filters.designStyles, designStyle, on) };
+}
+
 export function withGoal(filters: LibraryFilters, goal: PageGoal, on: boolean): LibraryFilters {
   return { ...filters, goals: toggled(filters.goals, goal, on) };
 }
@@ -316,6 +352,11 @@ export interface FilterChip {
 /** "Đang lọc:" chips, in the order the options were checked within each group. */
 export function filterChips(filters: LibraryFilters): FilterChip[] {
   return [
+    ...filters.designStyles.map((designStyle) => ({
+      key: `style:${designStyle}`,
+      label: templateDesignStyleLabels[designStyle],
+      without: withDesignStyle(filters, designStyle, false),
+    })),
     ...filters.goals.map((goal) => ({
       key: `goal:${goal}`,
       label: goalLabel(goal),
@@ -365,6 +406,7 @@ export function emptyMessage({
     search === '' &&
     !filters.withForm &&
     !filters.hidePaid &&
+    filters.designStyles.length === 0 &&
     filters.goals.length === 1 &&
     filters.industries.length === 1 &&
     goal !== undefined &&

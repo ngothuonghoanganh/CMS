@@ -2,6 +2,7 @@
 
 import {
   type Access,
+  can,
   endpoints,
   pageStatusLabels,
   type Site,
@@ -19,13 +20,19 @@ import { pageHref } from '../shell/navigation';
 import { problemMessage, reportUnexpected } from '../shell/problem-message';
 import { applySummary } from './apply-summary';
 import { pageDetailQuery, sitePagesQuery, templateQueryKeys } from './queries';
+import {
+  applySiteTheme,
+  TemplateThemeChoice,
+  ThemeNotApplied,
+  themeOffer,
+} from './TemplateThemeChoice';
 import { archivedHint } from './workspace-templates';
 import styles from './ApplyTemplateDialog.module.css';
 
 /** The template applied: what the request names, and what the dialog says of it. */
 export type ApplyTemplate = Pick<
   TemplateSummary,
-  'id' | 'source' | 'version' | 'name' | 'sections'
+  'id' | 'source' | 'version' | 'name' | 'sections' | 'themePresetId'
 >;
 
 function applyingKey(templateId: string) {
@@ -71,18 +78,33 @@ function ApplyTemplateForm({
   });
 
   const ref: TemplateRef = templateRefOf(template);
+  // "Dùng màu và chữ của mẫu cho cả site" starts on (ADR-038).
+  const [takeTheme, setTakeTheme] = useState(true);
+  const site = sites.find((item) => item.id === siteId);
+  const offer = themeOffer(template.themePresetId, site);
+  const newTheme = offer !== null && takeTheme && can(role, 'sites.manage') ? offer : null;
 
   const apply = useMutation({
     mutationKey: applyingKey(template.id),
-    mutationFn: ({ page, revision }: { page: string; revision: number }) =>
-      api(endpoints.applyTemplate, [siteId, page], {
+    mutationFn: async ({ page, revision }: { page: string; revision: number }) => {
+      const result = await api(endpoints.applyTemplate, [siteId, page], {
         body: { baseRevision: revision, template: ref },
-      }),
+      });
+      if (newTheme !== null) {
+        await applySiteTheme(siteId, newTheme, result.page.id);
+      }
+      return result;
+    },
     onSuccess: (result) => {
       void queryClient.invalidateQueries({ queryKey: siteQueryKeys.site(siteId) });
       router.push(pageHref(siteId, result.page.id, 'edit'));
     },
     onError: (error) => {
+      if (error instanceof ThemeNotApplied) {
+        // The draft was replaced: the callout opens it, and the site keeps its theme.
+        void queryClient.invalidateQueries({ queryKey: siteQueryKeys.site(siteId) });
+        return;
+      }
       if (error instanceof ApiError && error.code === 'revision_conflict') {
         // Saved elsewhere since it was read: read it again and let the user confirm again.
         void detail.refetch();
@@ -101,6 +123,7 @@ function ApplyTemplateForm({
   });
 
   const failure = apply.error;
+  const themeKept = failure instanceof ThemeNotApplied ? failure : null;
   const conflict = failure instanceof ApiError && failure.code === 'revision_conflict';
   const templateChanged = failure instanceof ApiError && failure.code === 'template_changed';
   const templateArchived = failure instanceof ApiError && failure.code === 'template_archived';
@@ -199,7 +222,36 @@ function ApplyTemplateForm({
         </>
       )}
 
-      {conflict ? (
+      {offer !== null && site !== undefined ? (
+        <TemplateThemeChoice
+          offer={offer}
+          site={site}
+          role={role}
+          checked={takeTheme}
+          onChange={setTakeTheme}
+        />
+      ) : null}
+
+      {themeKept !== null ? (
+        <Callout
+          tone="warning"
+          role="alert"
+          action={
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                router.push(pageHref(siteId, themeKept.pageId, 'edit'));
+              }}
+            >
+              Mở bản nháp
+            </Button>
+          }
+        >
+          Đã thay bản nháp nhưng chưa đổi được theme của site: {problemMessage(themeKept.cause)} Bạn
+          đổi được theme trong Cài đặt site.
+        </Callout>
+      ) : conflict ? (
         <Callout tone="warning" role="alert">
           {failure.problem.title}. Đã đọc lại bản nháp mới nhất; bấm lần nữa để thay.
         </Callout>
@@ -239,7 +291,12 @@ function ApplyTemplateForm({
           type="submit"
           loading={apply.isPending}
           disabled={
-            detail.data === undefined || detail.isFetching || templateChanged || templateArchived
+            detail.data === undefined ||
+            detail.isFetching ||
+            templateChanged ||
+            templateArchived ||
+            // The draft is already replaced once the theme alone failed.
+            themeKept !== null
           }
         >
           Thay bản nháp và mở editor
@@ -252,7 +309,8 @@ function ApplyTemplateForm({
 /**
  * "Áp dụng vào trang đang sửa…" (board 18, ADR-030): a page of the site, what stays and how to go
  * back, then one save of its draft at the revision read, and the editor opens on it. Only "Thay
- * toàn bộ section": the theme belongs to the site (ADR-004).
+ * toàn bộ section". The theme belongs to the site (ADR-004); who may change it is offered the
+ * template's (ADR-038).
  */
 export function ApplyTemplateDialog({ open, onOpenChange, ...form }: ApplyTemplateDialogProps) {
   const applying = useIsMutating({ mutationKey: applyingKey(form.template.id) }) > 0;
