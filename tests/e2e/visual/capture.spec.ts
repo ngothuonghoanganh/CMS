@@ -495,6 +495,23 @@ test.describe('Design capture', () => {
     await capture(page, 'TemplateDetail-tiem-dimsum-khai-truong-mobile');
   });
 
+  test('18 TemplateDetail with a navbar menu (ADR-039)', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    const workspace = `/workspaces/${board.site.workspaceId}`;
+    // "Logo · menu · nút", "Logo giữa" with ☰ and "Dải thông tin", each on a phone too.
+    for (const id of ['noi-that-bao-gia', 'nha-hang-nhat-omakase', 'goi-tho-trong-ngay']) {
+      await page.goto(`${workspace}/templates/${id}?site=${board.site.id}`);
+      const preview = page.getByRole('region', { name: /^Bản xem trước/ });
+      await expect(preview.getByRole('navigation', { name: 'Menu' }).first()).toBeVisible();
+      await capture(page, `TemplateDetail-${id}`);
+      await page.getByRole('button', { name: 'Điện thoại' }).click();
+      await expect(
+        page.getByRole('region', { name: /^Bản xem trước trên điện thoại/ }),
+      ).toBeVisible();
+      await capture(page, `TemplateDetail-${id}-mobile`);
+    }
+  });
+
   test('19 WorkspaceTemplates', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto(`/workspaces/${board.site.workspaceId}/templates?source=workspace`);
