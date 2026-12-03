@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#eceffd"/>
+  <rect y="620" width="1200" height="280" fill="#c9a47a"/>
+  <rect y="612" width="1200" height="14" fill="#a9845a"/>
+  <!-- window -->
+  <rect x="840" y="90" width="260" height="330" rx="16" fill="#ffffff"/>
+  <rect x="858" y="108" width="224" height="294" rx="8" fill="#c4dcf7"/>
+  <circle cx="1020" cy="170" r="36" fill="#ffe08a"/>
+  <rect x="964" y="108" width="10" height="294" fill="#ffffff"/>
+  <!-- shelf -->
+  <rect x="120" y="190" width="340" height="16" rx="6" fill="#a9845a"/>
+  <rect x="140" y="120" width="30" height="70" rx="4" fill="#6c63ff"/>
+  <rect x="174" y="132" width="26" height="58" rx="4" fill="#f2b84b"/>
+  <rect x="204" y="110" width="34" height="80" rx="4" fill="#ef6f6c"/>
+  <path d="M360 190 q0 -40 30 -50 q30 10 30 50z" fill="#5bb07a"/>
+  <!-- lamp -->
+  <path d="M220 610 h120" stroke="#3d3a5c" stroke-width="16" stroke-linecap="round"/>
+  <path d="M280 606 l-40 -180 l90 -60" stroke="#3d3a5c" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M300 340 l90 20 l-20 60 l-90 -30z" fill="#6c63ff"/>
+  <!-- laptop -->
+  <path d="M430 300 h420 q20 0 20 20 v260 h-460 v-260 q0 -20 20 -20z" fill="#3d3a5c"/>
+  <rect x="434" y="320" width="412" height="246" rx="6" fill="#ffffff"/>
+  <rect x="450" y="336" width="250" height="160" rx="8" fill="#d6dcfb"/>
+  <circle cx="575" cy="416" r="36" fill="#6c63ff"/>
+  <path d="M565 398 l28 18 l-28 18z" fill="#ffffff"/>
+  <rect x="716" y="336" width="114" height="74" rx="8" fill="#ffe0d6"/>
+  <rect x="716" y="422" width="114" height="74" rx="8" fill="#d9f2e3"/>
+  <rect x="450" y="512" width="250" height="14" rx="7" fill="#e6e8f5"/>
+  <rect x="450" y="512" width="120" height="14" rx="7" fill="#6c63ff"/>
+  <rect x="716" y="510" width="114" height="18" rx="9" fill="#e6e8f5"/>
+  <path d="M380 580 h520 l-30 30 h-460z" fill="#5a567e"/>
+  <!-- headphones -->
+  <path d="M920 600 v-50 a80 80 0 0 1 160 0 v50" stroke="#ef6f6c" stroke-width="16" fill="none"/>
+  <rect x="900" y="560" width="44" height="60" rx="14" fill="#ef6f6c"/>
+  <rect x="1056" y="560" width="44" height="60" rx="14" fill="#ef6f6c"/>
+  <!-- notebook and mug -->
+  <rect x="150" y="660" width="200" height="130" rx="10" transform="rotate(-8 250 725)" fill="#ffffff"/>
+  <path d="M180 690 h130 M180 720 h110 M180 750 h130" stroke="#c7cbe8" stroke-width="6" transform="rotate(-8 250 725)"/>
+  <rect x="520" y="660" width="80" height="90" rx="12" fill="#f2b84b"/>
+  <path d="M600 680 q36 0 30 34 q-6 20 -30 18" stroke="#f2b84b" stroke-width="12" fill="none"/>
+  <path d="M545 640 q-10 -20 6 -36 M575 640 q-10 -20 6 -36" stroke="#b5b9d6" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>

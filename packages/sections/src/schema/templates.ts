@@ -1,6 +1,7 @@
 import {
   type Composition,
   DEFAULT_PAGE_MOTION,
+  imageRefSchema,
   type MotionStyle,
   type PageGoal,
   type PageStyle,
@@ -13,7 +14,8 @@ import {
 } from '@plp/contracts';
 import { pageStyleSchemes } from './blueprints.js';
 import { setAtPath } from './paths.js';
-import { createSectionInstance, samplePathsOf } from './registry.js';
+import { collectLeaves, createSectionInstance, samplePathsOf } from './registry.js';
+import { sampleImage } from './sample-images.js';
 import { benefit, faq, type SampleSection, testimonial } from './sample-sections.js';
 
 /**
@@ -123,11 +125,14 @@ function legalFooter(label: string, medical: boolean): SampleSection {
 }
 
 const UPDATED_ON = '2026-12-02';
+/** The Hero of a template with a split layout got its sample image (TP8). */
+const SAMPLE_IMAGES_ON = '2026-12-03';
 
 /*
- * Every text is sample text the publish checks remind to replace, and no section has an image: the
- * frames stay empty until the user picks the site's own photos (ADR-030). Only section types and
- * variants of the registry are used; `templates.spec.ts` parses each template with it.
+ * Every text is sample text the publish checks remind to replace. A Hero with a split layout shows
+ * a sample image, an illustration PLP drew (ADR-038); every other image frame stays empty until the
+ * user picks the site's own photos (ADR-030). Only section types and variants of the registry are
+ * used; `templates.spec.ts` parses each template with it.
  *
  * The copy is usable as it stands (ADR-037): what only the business knows sits in square brackets,
  * no sentence tells the user what to write, nothing promises a result or claims to be the best,
@@ -136,8 +141,8 @@ const UPDATED_ON = '2026-12-02';
 export const systemTemplates: readonly SystemTemplate[] = [
   {
     id: 'nha-khoa-uu-dai',
-    version: 3,
-    updatedOn: UPDATED_ON,
+    version: 4,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Ưu đãi dịch vụ nha khoa',
     description: 'Hero ưu đãi, bác sĩ, cảm nhận khách, form đặt lịch tư vấn.',
     details:
@@ -160,6 +165,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Bác sĩ khám và kiểm tra màu răng trước khi làm, báo chi phí trước, mỗi buổi khoảng 60 phút. Áp dụng cho khách đặt lịch lần đầu tại [Tên phòng khám].',
           primaryCta: cta('Đặt lịch tư vấn'),
+          image: sampleImage('nha-khoa'),
         },
       },
       {
@@ -259,8 +265,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'phong-kham-gioi-thieu',
-    version: 3,
-    updatedOn: UPDATED_ON,
+    version: 4,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Giới thiệu phòng khám',
     description: 'Câu chuyện phòng khám, dịch vụ, quy trình khám và nút gọi, nhắn Zalo.',
     details:
@@ -283,6 +289,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Phòng khám nha khoa gia đình tại [Quận], mở cửa từ năm [năm]. Bác sĩ khám kỹ, giải thích dễ hiểu và báo chi phí trước mọi điều trị.',
           primaryCta: cta('Đặt lịch khám'),
+          image: sampleImage('nha-khoa'),
         },
       },
       {
@@ -598,8 +605,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'tieng-anh-hoc-thu',
-    version: 3,
-    updatedOn: UPDATED_ON,
+    version: 4,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Khóa học tiếng Anh trẻ em',
     description: 'Lộ trình học, giáo viên, cảm nhận phụ huynh và form đăng ký học thử.',
     details:
@@ -622,6 +629,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Giáo viên theo sát từng bạn và gửi nhận xét cho phụ huynh sau mỗi buổi. Học tại [địa chỉ] hoặc trực tuyến.',
           primaryCta: cta('Đăng ký học thử'),
+          image: sampleImage('lop-hoc'),
         },
       },
       {
@@ -732,8 +740,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'webinar-truc-tuyen',
-    version: 3,
-    updatedOn: UPDATED_ON,
+    version: 4,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Webinar trực tuyến',
     description: 'Diễn giả, nội dung buổi học, câu hỏi thường gặp và form đăng ký tham dự.',
     details:
@@ -756,6 +764,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Buổi chia sẻ 90 phút cho chủ cửa hàng tự làm marketing: chọn chủ đề, viết bài và lên lịch đăng. Miễn phí, có bản ghi cho người đăng ký.',
           primaryCta: cta('Đăng ký tham dự'),
+          image: sampleImage('hoc-truc-tuyen'),
         },
       },
       {
@@ -839,8 +848,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'bat-dong-san-mo-ban',
-    version: 3,
-    updatedOn: UPDATED_ON,
+    version: 4,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Sự kiện mở bán dự án',
     description: 'Thời gian sự kiện, tiện ích, chính sách bán hàng và form đăng ký tham dự.',
     details:
@@ -863,6 +872,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             '[Tên dự án] tại [Quận], bàn giao [quý/năm]. Đăng ký tham dự để xem nhà mẫu, nghe chính sách bán hàng và nhận bảng giá tại sự kiện.',
           primaryCta: cta('Đăng ký tham dự'),
+          image: sampleImage('can-ho'),
         },
       },
       {
@@ -1021,8 +1031,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'nha-hang-thuc-don',
-    version: 3,
-    updatedOn: UPDATED_ON,
+    version: 4,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Thực đơn mới & đặt bàn',
     description: 'Món mới theo mùa, combo, cảm nhận thực khách và nút gọi đặt bàn.',
     details:
@@ -1045,6 +1055,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Bếp nhà ở [Quận]: món theo mùa, combo cho nhóm và góc ngồi cho gia đình. Đặt bàn trước để có chỗ vào cuối tuần.',
           primaryCta: cta('Đặt bàn ngay'),
+          image: sampleImage('ban-an'),
         },
       },
       {
@@ -1200,8 +1211,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'phong-tap-khai-truong',
-    version: 3,
-    updatedOn: UPDATED_ON,
+    version: 4,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Ưu đãi khai trương phòng tập',
     description: 'Ưu đãi khai trương, lớp học, huấn luyện viên và form giữ chỗ.',
     details:
@@ -1224,6 +1235,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Dành cho [số] hội viên đăng ký đầu tiên tại cơ sở [Quận]. Giữ chỗ trên trang này, phòng tập gọi lại hẹn buổi tập đầu.',
           primaryCta: cta('Giữ chỗ ngay'),
+          image: sampleImage('phong-tap'),
         },
       },
       {
@@ -1289,8 +1301,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'phong-tap-ca-nhan',
-    version: 3,
-    updatedOn: UPDATED_ON,
+    version: 4,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Gói tập cá nhân với huấn luyện viên',
     description: 'Lợi ích tập 1 kèm 1, quy trình 3 bước, trước & sau và nút gọi, nhắn Zalo.',
     details:
@@ -1313,6 +1325,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Huấn luyện viên đo chỉ số, lên bài tập và gợi ý chế độ ăn theo thể trạng, rồi điều chỉnh mỗi tuần theo tiến độ của bạn.',
           primaryCta: cta('Nhận tư vấn'),
+          image: sampleImage('phong-tap'),
         },
       },
       {
@@ -1389,8 +1402,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'goi-tho-trong-ngay',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Gọi thợ trong ngày',
     description: 'Dịch vụ và giá tham khảo, quy trình thợ đến, số liệu thật và form gọi thợ.',
     details:
@@ -1413,6 +1426,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Thợ đến kiểm tra, báo giá từng hạng mục và chỉ làm khi bạn đồng ý. Phục vụ từ [giờ] đến [giờ] mỗi ngày, cả cuối tuần.',
           primaryCta: cta('Đặt lịch thợ đến'),
+          image: sampleImage('sua-chua'),
         },
       },
       {
@@ -1524,8 +1538,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'noi-that-bao-gia',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Nhận báo giá thiết kế nội thất',
     description: 'Phong cách thiết kế, quy trình 4 bước, dải kêu gọi và form nhận báo giá sơ bộ.',
     details:
@@ -1548,6 +1562,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Kiến trúc sư khảo sát tận nơi, gửi phương án 3D và bảng giá chi tiết trước khi thi công. Nhận làm căn hộ, nhà phố và văn phòng nhỏ.',
           primaryCta: cta('Nhận báo giá sơ bộ'),
+          image: sampleImage('phong-khach'),
         },
       },
       {
@@ -1653,8 +1668,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'o-to-lai-thu',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Đăng ký lái thử',
     description: 'Mẫu xe và lịch lái thử, điểm nổi bật, các bước tham gia và form giữ suất lái.',
     details:
@@ -1677,6 +1692,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Mỗi lượt 30 phút trên cung đường quanh [khu vực], có chuyên viên đi cùng giải thích tính năng. Mang theo giấy phép lái xe hạng [B].',
           primaryCta: cta('Giữ suất lái thử'),
+          image: sampleImage('o-to'),
         },
       },
       {
@@ -1867,8 +1883,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'hoi-thao-du-hoc',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Hội thảo du học',
     description: 'Thời gian, số liệu, quốc gia và trường tham dự, chương trình và form nhận vé.',
     details:
@@ -1891,6 +1907,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Hỏi trực tiếp về ngành học, học phí và học bổng năm [năm]. Mang theo bảng điểm để được tư vấn lộ trình riêng.',
           primaryCta: cta('Nhận vé tham dự'),
+          image: sampleImage('lop-hoc'),
         },
       },
       {
@@ -1972,8 +1989,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'can-ho-bang-gia',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Nhận bảng giá căn hộ',
     description: 'Loại căn và giá từ, tiện ích, chính sách thanh toán và form nhận bảng giá.',
     details:
@@ -1996,6 +2013,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Bảng giá từng căn, mặt bằng tầng và chính sách tháng [tháng] được gửi qua Zalo hoặc email trong giờ làm việc.',
           primaryCta: cta('Nhận bảng giá'),
+          image: sampleImage('can-ho'),
         },
       },
       {
@@ -2323,8 +2341,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'homestay-kieu-nhat',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Homestay kiểu Nhật · đặt phòng',
     description: 'Phòng tatami, một ngày ở homestay, số liệu có nguồn và form đặt phòng.',
     details:
@@ -2347,6 +2365,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Một căn nhà gỗ yên tĩnh ở [khu vực], hợp cho cặp đôi và gia đình nhỏ. Nhận phòng từ [giờ], trả phòng trước [giờ].',
           primaryCta: cta('Đặt phòng'),
+          image: sampleImage('homestay-nhat'),
         },
       },
       {
@@ -2572,8 +2591,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'lop-tieng-han-khai-giang',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Lớp tiếng Hàn khai giảng',
     description: 'Thanh khai giảng, ô bento về lớp học, số cỡ lớn có nguồn và form giữ chỗ.',
     details:
@@ -2596,6 +2615,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Lớp tối thứ [thứ] và thứ [thứ], cô [Họ tên] dạy cùng trợ giảng người Hàn. Học thử buổi đầu trước khi đóng học phí.',
           primaryCta: cta('Giữ chỗ lớp mới'),
+          image: sampleImage('lop-hoc'),
         },
       },
       {
@@ -2759,8 +2779,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'phong-kham-dong-y',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Phòng khám Đông y',
     description:
       'Những điều bệnh nhân đang gặp, một lần khám, số liệu có nguồn và thông tin pháp lý.',
@@ -2784,6 +2804,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Lương y [Họ tên] khám trực tiếp, giải thích tình trạng và hướng điều trị trước khi kê thuốc.',
           primaryCta: cta('Đặt lịch khám'),
+          image: sampleImage('dong-y'),
         },
       },
       {
@@ -3005,8 +3026,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'studio-yoga-lop-thu',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Studio yoga · lớp thử',
     description:
       'Các lớp và giờ tập, số cỡ lớn có nguồn, câu chuyện học viên và form đăng ký lớp thử.',
@@ -3030,6 +3051,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Buổi thử đầu tiên không mất phí. Thảm, gạch và dây tập có sẵn tại studio, bạn chỉ cần mang nước.',
           primaryCta: cta('Đăng ký lớp thử'),
+          image: sampleImage('phong-yoga'),
         },
       },
       {
@@ -3369,8 +3391,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'tour-le-hoi-mua-he',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Tour lễ hội mùa hè',
     description: 'Thanh ưu đãi nhóm, giá đã gồm, lịch trình, dải còn chỗ và form giữ chỗ.',
     details:
@@ -3397,6 +3419,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Đi cùng hướng dẫn viên nói tiếng Việt, khách sạn gần khu lễ hội. Vé vào các đêm chính đã gồm trong giá.',
           primaryCta: cta('Giữ chỗ'),
+          image: sampleImage('bai-bien'),
         },
       },
       {
@@ -3495,8 +3518,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'tiem-banh-ca-phe',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: SAMPLE_IMAGES_ON,
     name: 'Tiệm bánh và cà phê',
     description:
       'Thanh giờ ra lò, thực đơn dạng bento, câu chuyện khách và thanh Gọi/Zalo dính đáy.',
@@ -3524,6 +3547,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Bánh mì men tự nhiên, bánh quế và bánh ngọt thay theo ngày. Bánh sinh nhật đặt trước [số] ngày.',
           primaryCta: cta('Đặt bánh'),
+          image: sampleImage('banh-ca-phe'),
         },
       },
       {
@@ -3617,6 +3641,30 @@ function schemesOf(template: Pick<SystemTemplate, 'sections' | 'style'>) {
     template.style,
     template.sections.map((section) => section.type),
   );
+}
+
+/**
+ * The sample image each section shows, in page order: the asset id of its first image field
+ * holding one, null for a section without. The thumbnail of board 17 draws it in the section's
+ * band.
+ */
+export function templateSampleImageIds(
+  template: Pick<SystemTemplate, 'sections'>,
+): (string | null)[] {
+  return template.sections.map((entry) => {
+    const instance = createSectionInstance(entry.type, entry.variant, 'sample');
+    const section = { ...instance, content: { ...instance.content, ...entry.sample } };
+    const samples = samplePathsOf(section);
+    const image = collectLeaves(section).find(
+      (leaf) => leaf.field.kind === 'image' && samples.includes(leaf.path),
+    );
+    return image === undefined ? null : imageAssetId(image.value);
+  });
+}
+
+function imageAssetId(value: unknown): string | null {
+  const image = imageRefSchema.safeParse(value);
+  return image.success ? image.data.assetId : null;
 }
 
 /** The outline of board 18 and what the thumbnail of board 17 draws. */

@@ -3572,6 +3572,14 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
     - Mẫu hệ thống trỏ tới ảnh mẫu bằng khóa. Khi tạo trang hoặc áp mẫu, ảnh được chép (`AssetStorage.copy`, như template của workspace ở ADR-030) thành asset của chính site đó. Đường dẫn của ảnh nằm trong `samplePaths`.
     - Editor gắn nhãn "Ảnh mẫu" lên ảnh còn trong `samplePaths`. Thay ảnh thì nhãn mất. Cảnh báo `sample_content` ở màn 05 đếm cả ảnh mẫu.
     - Ảnh thu nhỏ ở màn 17 và bản xem trước ở màn 18 dùng URL public của ảnh mẫu.
+  - **Chi tiết khi làm (TP8, 2026-12-03):**
+    - 14 minh họa 1200 × 900 (không gian và đồ vật) ở `apps/api/sample-images/`. Danh mục khóa, mô tả ảnh và id ở `@plp/sections` (`sampleImages`). Mỗi ảnh có id asset cố định là ObjectId có timestamp 0, upload thật không bao giờ có id này. Mẫu ghi `image: sampleImage('nha-khoa')`.
+    - `pnpm --filter @plp/api samples` (chạy trong `build`, `dev` và global setup của integration test) dùng `sharp` vẽ WebP vào `apps/api/generated/sample-images/`, thư mục này không commit.
+    - Khi khởi động, API đặt ảnh nào storage chưa có vào `public/system/samples/{khóa}-{12 ký tự sha256}.webp`. Tên theo nội dung nên vẽ lại sẽ ra khóa mới, object không bao giờ đổi. `AssetStorage` có thêm `exists`.
+    - Hero `split` của 19 mẫu hệ thống có ảnh mẫu, phiên bản của các mẫu này tăng 1. Section khác vẫn để khung trống.
+    - `samplePaths` nhận cả đường dẫn của field ảnh. `samplePathsOf` đánh dấu ảnh mẫu. Sau khi chép vào site, dấu vẫn giữ tới khi người dùng chọn ảnh khác; sửa mô tả không mất dấu. `reviewPaths` vẫn chỉ nhận chữ.
+    - `sample_content` đếm ảnh mẫu đang hiện: "Còn 2 đoạn chữ mẫu và 1 ảnh mẫu chưa được thay…".
+    - `TemplateSection` có thêm `image` tùy chọn, là ảnh mẫu của section đó. Thumbnail màn 17 vẽ ảnh này vào dải Hero.
   - **12 mẫu đợt B (TP9).** Chữ theo chuẩn ADR-037, `designStyle` là `vietnam`, phiên bản 1.
     - Chỗ đề xuất có "form nhiều bước" hoặc "form chọn phiên bản" thì dùng `lead_form` có ô lời nhắn với gợi ý cụ thể. Chỗ có "hero ảnh nền" thì dùng `hero:background`.
 
@@ -3792,7 +3800,7 @@ MP2 đi trước MP3: giấy phép miễn phí đủ để làm và kiểm thử
 | TP6  | 12 mẫu phong cách quốc gia                                                                                                      | 17, 18     | Xong       |
 | TP7a | Section `offer`, `pricing`, `location`, field `date` và `number`, kiểm tra `offer_expired`, đếm ngược ở renderer (Mốc 2)        | 04, 03, 09 | Xong       |
 | TP7b | Section `team`, `credentials`, `gallery` (Mốc 2)                                                                                | 04, 03     | Xong       |
-| TP8  | Ảnh mẫu minh họa (Mốc 2)                                                                                                        | 03, 05     | Chưa làm   |
+| TP8  | Ảnh mẫu minh họa (Mốc 2)                                                                                                        | 03, 05     | Xong       |
 | TP9  | 12 mẫu đợt B (Mốc 2)                                                                                                            | 17, 18     | Chưa làm   |
 
 **Hoàn thành đợt A** khi một E2E chạy xanh toàn bộ chuỗi:

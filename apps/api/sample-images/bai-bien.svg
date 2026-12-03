@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fc8f0"/>
+      <stop offset="1" stop-color="#d8f0fb"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <circle cx="930" cy="170" r="80" fill="#ffd56a"/>
+  <ellipse cx="260" cy="150" rx="100" ry="30" fill="#ffffff"/>
+  <ellipse cx="330" cy="130" rx="70" ry="30" fill="#ffffff"/>
+  <!-- sea -->
+  <rect y="430" width="1200" height="200" fill="#2fa3c8"/>
+  <path d="M0 470 q60 -14 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" stroke="#7fd3ea" stroke-width="6" fill="none"/>
+  <path d="M0 540 q60 -14 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" stroke="#7fd3ea" stroke-width="6" fill="none"/>
+  <!-- boat -->
+  <path d="M700 470 h120 l-20 26 h-80z" fill="#d9483b"/><path d="M760 470 v-70 l40 60z" fill="#ffffff"/>
+  <!-- sand -->
+  <path d="M0 600 q300 -40 600 -10 q300 30 600 -10 V900 H0z" fill="#f3dca8"/>
+  <path d="M0 610 q300 -40 600 -10 q300 30 600 -10" stroke="#ffffff" stroke-width="10" fill="none" opacity="0.7"/>
+  <!-- palms -->
+  <path d="M150 860 q-10 -200 60 -420" stroke="#8a5a35" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <g fill="#3e9a63">
+    <path d="M210 440 q-90 -40 -170 20 q90 -10 170 -20z"/><path d="M210 440 q-40 -100 -140 -110 q70 50 140 110z"/>
+    <path d="M210 440 q60 -100 160 -90 q-80 30 -160 90z"/><path d="M210 440 q100 -10 160 60 q-90 -30 -160 -60z"/>
+  </g>
+  <path d="M1080 880 q10 -180 -50 -360" stroke="#8a5a35" stroke-width="22" fill="none" stroke-linecap="round"/>
+  <g fill="#4fae6c">
+    <path d="M1030 520 q-80 -40 -150 10 q80 -6 150 -10z"/><path d="M1030 520 q-30 -90 -120 -100 q60 44 120 100z"/>
+    <path d="M1030 520 q60 -90 150 -76 q-76 24 -150 76z"/><path d="M1030 520 q90 0 140 60 q-80 -30 -140 -60z"/>
+  </g>
+  <!-- umbrella and chair -->
+  <path d="M600 820 L640 560" stroke="#6e4a30" stroke-width="10"/>
+  <path d="M480 590 q160 -140 320 0z" fill="#ef6f3c"/>
+  <path d="M533 590 q107 -140 107 0 M640 590 q0 -140 107 0" fill="#ffffff" opacity="0.9"/>
+  <path d="M680 800 l80 -90 h120 l-60 90z" fill="#4f7cc4"/>
+  <path d="M700 800 l-10 40 M840 800 l10 40" stroke="#6e4a30" stroke-width="8"/>
+  <!-- ball and towel -->
+  <circle cx="400" cy="800" r="34" fill="#ffffff"/>
+  <path d="M370 790 q30 -30 60 0 M380 820 q20 -20 44 0" stroke="#d9483b" stroke-width="8" fill="none"/>
+  <path d="M880 830 h160 l20 40 h-200z" fill="#f2b84b"/>
+</svg>

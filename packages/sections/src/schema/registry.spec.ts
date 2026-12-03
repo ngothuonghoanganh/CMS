@@ -510,7 +510,7 @@ describe('parseComposition', () => {
     expect(parsedBenefits?.content).toEqual(benefits.content);
   });
 
-  it('keeps sample paths of text fields and button labels once, hidden ones included', () => {
+  it('keeps sample paths of text fields, button labels and images once, hidden ones included', () => {
     const quote = createSectionInstance('testimonials', 'quote', id(1));
     const centered = createSectionInstance('hero', 'centered', id(2));
     const parsed = parseComposition({
@@ -540,11 +540,11 @@ describe('parseComposition', () => {
     }
     expect(parsed.composition.sections.map((section) => section.samplePaths)).toEqual([
       ['heading', 'items.0.quote'],
-      ['heading', 'primaryCta.label', 'secondaryCta.label'],
+      ['heading', 'primaryCta.label', 'secondaryCta.label', 'image'],
     ]);
   });
 
-  it('keeps review paths of the AI like sample paths: text fields and button labels, once', () => {
+  it('keeps review paths of the AI for text fields and button labels only, once', () => {
     const hero = createSectionInstance('hero', 'split', id(1));
     expect(hero.reviewPaths).toEqual([]);
     const parsed = parseComposition({
@@ -552,7 +552,14 @@ describe('parseComposition', () => {
       sections: [
         {
           ...hero,
-          reviewPaths: ['subheading', 'subheading', 'primaryCta.label', 'image.alt', 'nope'],
+          reviewPaths: [
+            'subheading',
+            'subheading',
+            'primaryCta.label',
+            'image',
+            'image.alt',
+            'nope',
+          ],
         },
       ],
     });

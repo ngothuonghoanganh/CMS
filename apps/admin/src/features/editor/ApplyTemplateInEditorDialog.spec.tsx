@@ -79,7 +79,7 @@ describe('ApplyTemplateInEditorDialog ("Áp dụng mẫu…", ADR-030)', () => {
 
     await user.click(within(dialog).getByRole('button', { name: 'Áp dụng mẫu' }));
     expect(apiMock).toHaveBeenCalledWith(endpoints.templateComposition, [SITE_ID, PAGE_ID], {
-      body: { source: 'system', templateId: 'nha-khoa-uu-dai', version: 3 },
+      body: { source: 'system', templateId: 'nha-khoa-uu-dai', version: 4 },
     });
     await vi.waitFor(() => {
       expect(onOpenChange).toHaveBeenCalledWith(false);

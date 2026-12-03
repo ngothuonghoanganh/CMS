@@ -1,5 +1,6 @@
 import type {
   Composition,
+  PublicImage,
   TemplateChangedProblemContext,
   TemplateRef,
   TemplateSource,
@@ -12,6 +13,7 @@ import {
   type SystemTemplate,
   systemTemplates,
   templateHasForm,
+  templateSampleImageIds,
   templateSections,
 } from '@plp/sections/schema';
 import { AppError, notFound } from '../../shared/errors.js';
@@ -84,7 +86,23 @@ function updatedAtOf(template: SystemTemplate): string {
 
 const SYSTEM: TemplateSource = 'system';
 
-export function toTemplateSummary(template: SystemTemplate): TemplateSummary {
+/** Where a browser loads a sample image (`SampleImageLibrary.publicImage`). */
+export type SampleImageUrls = (assetId: string) => PublicImage | undefined;
+
+/** The outline, each section with the sample image it shows (ADR-038). */
+function sectionsWithImages(template: SystemTemplate, sampleImages: SampleImageUrls) {
+  const imageIds = templateSampleImageIds(template);
+  return templateSections(template).map((section, index) => {
+    const imageId = imageIds[index];
+    const image = imageId === null || imageId === undefined ? undefined : sampleImages(imageId);
+    return image === undefined ? section : { ...section, image };
+  });
+}
+
+export function toTemplateSummary(
+  template: SystemTemplate,
+  sampleImages: SampleImageUrls,
+): TemplateSummary {
   return {
     id: template.id,
     source: SYSTEM,
@@ -95,7 +113,7 @@ export function toTemplateSummary(template: SystemTemplate): TemplateSummary {
     goal: template.goal,
     industry: template.industry,
     hasForm: templateHasForm(template),
-    sections: templateSections(template),
+    sections: sectionsWithImages(template, sampleImages),
     themePresetId: template.themePresetId,
     designStyle: template.designStyle,
     // A system template may be used in every site.
@@ -105,6 +123,6 @@ export function toTemplateSummary(template: SystemTemplate): TemplateSummary {
 }
 
 /** The library: the system templates in the catalog's order. */
-export function systemTemplateSummaries(): TemplateSummary[] {
-  return systemTemplates.map(toTemplateSummary);
+export function systemTemplateSummaries(sampleImages: SampleImageUrls): TemplateSummary[] {
+  return systemTemplates.map((template) => toTemplateSummary(template, sampleImages));
 }

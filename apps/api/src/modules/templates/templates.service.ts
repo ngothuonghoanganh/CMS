@@ -23,8 +23,10 @@ import { SitesRepository } from '../sites/sites.repository.js';
 import { SITE_NOT_FOUND } from '../sites/sites.service.js';
 import { AccessService } from '../workspaces/access.service.js';
 import type { WorkspaceScope } from '../workspaces/workspace-scope.js';
+import { imageAssetIds } from './domain/template-content.js';
 import { templateVisibleTo, visibleSiteIds } from './domain/template-scope.js';
 import { marketplaceLibrary, marketplaceTemplateSummary } from './marketplace-templates.js';
+import { SampleImageLibrary } from './sample-image-library.js';
 import {
   previewSectionIds,
   systemTemplateOrNotFound,
@@ -59,7 +61,11 @@ export class TemplatesService {
     private readonly versions: TemplateVersionsRepository,
     private readonly assets: AssetsService,
     private readonly marketplace: MarketplaceLicences,
+    private readonly samples: SampleImageLibrary,
   ) {}
+
+  private readonly sampleImage = (assetId: string): PublicImage | undefined =>
+    this.samples.publicImage(assetId);
 
   /**
    * The system templates in the catalog's order, then the workspace templates the member sees and
@@ -83,7 +89,7 @@ export class TemplatesService {
     );
     return {
       items: [
-        ...systemTemplateSummaries(),
+        ...systemTemplateSummaries(this.sampleImage),
         ...own.map((template) =>
           this.workspaceSummary(scope, template, outlineOf(outlines, template)),
         ),
@@ -134,14 +140,20 @@ export class TemplatesService {
     if (version !== undefined && version !== template.version) {
       throw notFound(TEMPLATE_NOT_FOUND);
     }
+    const composition = templateComposition(template, previewSectionIds());
     return {
-      ...toTemplateSummary(template),
+      ...toTemplateSummary(template, this.sampleImage),
       details: template.details,
       currentVersion: template.version,
       archived: false,
-      composition: templateComposition(template, previewSectionIds()),
-      // Its image frames are empty (ADR-030).
-      images: {},
+      composition,
+      // Its sample images (ADR-038); every other image frame is empty (ADR-030).
+      images: Object.fromEntries(
+        imageAssetIds(composition).flatMap((assetId) => {
+          const image = this.sampleImage(assetId);
+          return image === undefined ? [] : [[assetId, image]];
+        }),
+      ),
     };
   }
 

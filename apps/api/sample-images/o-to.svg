@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#e8ecf1"/>
+  <!-- showroom windows -->
+  <rect x="0" y="80" width="1200" height="460" fill="#cdd8e4"/>
+  <g fill="#e6eef6">
+    <rect x="40" y="110" width="250" height="400"/><rect x="330" y="110" width="250" height="400"/>
+    <rect x="620" y="110" width="250" height="400"/><rect x="910" y="110" width="250" height="400"/>
+  </g>
+  <path d="M60 480 l120 -340 M380 480 l90 -260 M680 480 l110 -330 M960 480 l80 -230" stroke="#ffffff" stroke-width="22" opacity="0.6"/>
+  <rect y="540" width="1200" height="360" fill="#9aa5b4"/>
+  <rect y="532" width="1200" height="12" fill="#7d8796"/>
+  <!-- reflection -->
+  <ellipse cx="600" cy="770" rx="470" ry="36" fill="#7d8796"/>
+  <!-- car body -->
+  <path d="M150 700 q-10 -60 40 -80 l160 -40 l120 -100 q30 -24 80 -24 h220 q50 0 90 30 l110 90 l110 20 q60 14 64 70 v34 q0 20 -20 20 H170 q-20 0 -20 -20z" fill="#d93a3a"/>
+  <path d="M480 470 q24 -18 62 -18 h90 v120 H370z" fill="#bfe0f5"/>
+  <path d="M650 452 h70 q40 0 70 24 l90 76 H650z" fill="#bfe0f5"/>
+  <path d="M640 452 v128" stroke="#b02a2a" stroke-width="12"/>
+  <path d="M170 650 h900" stroke="#b02a2a" stroke-width="6" opacity="0.7"/>
+  <rect x="600" y="610" width="40" height="10" rx="5" fill="#8f1f1f"/>
+  <rect x="800" y="610" width="40" height="10" rx="5" fill="#8f1f1f"/>
+  <!-- lights -->
+  <path d="M1020 640 h56 q8 0 8 10 v16 h-64z" fill="#ffe28a"/>
+  <rect x="160" y="640" width="40" height="24" rx="6" fill="#ff8a6a"/>
+  <!-- wheels -->
+  <circle cx="330" cy="720" r="78" fill="#2a2d33"/><circle cx="330" cy="720" r="40" fill="#c9ced6"/><circle cx="330" cy="720" r="12" fill="#2a2d33"/>
+  <circle cx="900" cy="720" r="78" fill="#2a2d33"/><circle cx="900" cy="720" r="40" fill="#c9ced6"/><circle cx="900" cy="720" r="12" fill="#2a2d33"/>
+  <!-- plants -->
+  <rect x="40" y="620" width="70" height="80" rx="10" fill="#ffffff"/>
+  <path d="M75 620 q-40 -60 -20 -110 q30 40 20 110z M75 620 q30 -70 60 -80 q0 60 -60 80z" fill="#4f9e5a"/>
+  <rect x="1100" y="620" width="70" height="80" rx="10" fill="#ffffff"/>
+  <path d="M1135 620 q-40 -60 -20 -110 q30 40 20 110z M1135 620 q30 -70 60 -80 q0 60 -60 80z" fill="#4f9e5a"/>
+</svg>

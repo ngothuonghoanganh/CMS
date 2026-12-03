@@ -15,6 +15,7 @@ import type {
 } from './define.js';
 import { storedPageMotion, storedSectionMotion } from './motion-storage.js';
 import { getAtPath } from './paths.js';
+import { isSampleAssetId } from './sample-images.js';
 import { beforeAfterSection } from './sections/before-after.js';
 import { benefitsSection } from './sections/benefits.js';
 import { credentialsSection } from './sections/credentials.js';
@@ -141,9 +142,11 @@ export function collectLeaves(
 }
 
 /**
- * Paths whose value is sample text: every non-empty text field and button label, including the
- * fields the variant hides. A later variant switch shows them again still holding the sample, so
- * they stay marked; checks and the panel only look at the fields the current variant shows.
+ * Paths whose value is sample content: every non-empty text field and button label, and every
+ * image showing a sample image (ADR-038), including the fields the variant hides. A later variant
+ * switch shows them again still holding the sample, so they stay marked; checks and the panel only
+ * look at the fields the current variant shows. A page made from a template keeps the marks of its
+ * images once they are the site's own copies, until the user picks another image.
  */
 export function samplePathsOf(
   section: Pick<SectionInstance, 'type' | 'variant' | 'content'>,
@@ -151,6 +154,9 @@ export function samplePathsOf(
   const paths: string[] = [];
   for (const leaf of collectLeaves(section, { includeHidden: true })) {
     if (leaf.field.kind === 'text' && typeof leaf.value === 'string' && leaf.value.trim() !== '') {
+      paths.push(leaf.path);
+    }
+    if (leaf.field.kind === 'image' && isSampleAssetId(imageAssetIdOf(leaf.value))) {
       paths.push(leaf.path);
     }
     if (leaf.field.kind === 'cta') {
@@ -277,23 +283,38 @@ export function createSectionInstance(
   };
 }
 
+/** The asset id an image field's value holds, null for none or a value that is no image. */
+function imageAssetIdOf(value: unknown): string | null {
+  if (typeof value !== 'object' || value === null || !('assetId' in value)) {
+    return null;
+  }
+  return typeof value.assetId === 'string' ? value.assetId : null;
+}
+
 /**
- * Paths a section may mark as sample text or as text to review: its text fields and button labels,
- * including the fields the variant hides and every list item that exists (the candidates of
- * `samplePathsOf`).
+ * Paths a section may mark: as text to review, its text fields and button labels; as sample
+ * content, those and its images. Both include the fields the variant hides and every list item
+ * that exists (the candidates of `samplePathsOf`).
  */
-function samplePathCandidates(
-  section: Pick<SectionInstance, 'type' | 'variant' | 'content'>,
-): Set<string> {
-  const paths = new Set<string>();
+function samplePathCandidates(section: Pick<SectionInstance, 'type' | 'variant' | 'content'>): {
+  texts: Set<string>;
+  samples: Set<string>;
+} {
+  const texts = new Set<string>();
+  const samples = new Set<string>();
   for (const leaf of collectLeaves(section, { includeHidden: true })) {
     if (leaf.field.kind === 'text') {
-      paths.add(leaf.path);
+      texts.add(leaf.path);
     } else if (leaf.field.kind === 'cta') {
-      paths.add(`${leaf.path}.label`);
+      texts.add(`${leaf.path}.label`);
+    } else if (leaf.field.kind === 'image') {
+      samples.add(leaf.path);
     }
   }
-  return paths;
+  for (const path of texts) {
+    samples.add(path);
+  }
+  return { texts, samples };
 }
 
 export type CompositionParseResult =
@@ -399,9 +420,10 @@ function checkSections(
 /**
  * Validates every section against its own definition and returns the composition as validated:
  * each content as its section schema parsed it, so keys no schema knows (in the content, a button,
- * a link) are dropped, sample and review paths that name no text field are dropped too, and motion
- * that changes nothing is left out (ADR-032). Store and publish this result, never the input.
- * Issues are those of `validateComposition`. The frame (`compositionSchema`) must already be valid.
+ * a link) are dropped, sample paths that name no text or image field and review paths that name
+ * no text field are dropped too, and motion that changes nothing is left out (ADR-032). Store and
+ * publish this result, never the input. Issues are those of `validateComposition`. The frame
+ * (`compositionSchema`) must already be valid.
  */
 export function parseComposition(composition: Composition): CompositionParseResult {
   const sections: SectionInstance[] = [];
@@ -417,8 +439,8 @@ export function parseComposition(composition: Composition): CompositionParseResu
       visibility: { desktop: section.visibility.desktop, mobile: section.visibility.mobile },
       mobileOrder: section.mobileOrder,
       content,
-      samplePaths: [...new Set(section.samplePaths)].filter((path) => known.has(path)),
-      reviewPaths: [...new Set(section.reviewPaths)].filter((path) => known.has(path)),
+      samplePaths: [...new Set(section.samplePaths)].filter((path) => known.samples.has(path)),
+      reviewPaths: [...new Set(section.reviewPaths)].filter((path) => known.texts.has(path)),
       ...(motion === undefined ? {} : { motion }),
     });
   });

@@ -25,9 +25,14 @@ function errorOf(run: () => unknown): AppError {
 
 const start = { kind: 'template', source: 'system', templateId: 'nha-khoa-uu-dai' } as const;
 
+/** Sample images as the storage would serve them. */
+function sampleUrls(assetId: string) {
+  return { url: `https://cdn.example.com/${assetId}.webp`, width: 1200, height: 900 };
+}
+
 describe('the system catalog as the API serves it', () => {
   it('lists every system template, in the catalog’s order, as library cards', () => {
-    const items = systemTemplateSummaries();
+    const items = systemTemplateSummaries(sampleUrls);
     expect(items.map((item) => item.id)).toEqual(systemTemplates.map((template) => template.id));
     for (const item of items) {
       expect(templateSummarySchema.parse(item)).toEqual(item);
@@ -36,19 +41,30 @@ describe('the system catalog as the API serves it', () => {
   });
 
   it('says a template has a form, and dates its version at midnight UTC of its day', () => {
-    const summary = toTemplateSummary(systemTemplateOrNotFound('nha-khoa-uu-dai'));
+    const summary = toTemplateSummary(systemTemplateOrNotFound('nha-khoa-uu-dai'), sampleUrls);
     expect(summary).toMatchObject({
       name: 'Ưu đãi dịch vụ nha khoa',
       goal: 'lead',
       industry: 'dental_health',
       hasForm: true,
-      updatedAt: '2026-12-02T00:00:00.000Z',
+      updatedAt: '2026-12-03T00:00:00.000Z',
       // Its own theme and style (ADR-038).
       themePresetId: 'mint',
       designStyle: 'vietnam',
     });
     expect(summary.sections).toHaveLength(8);
-    expect(toTemplateSummary(systemTemplateOrNotFound('nha-hang-thuc-don')).hasForm).toBe(false);
+    expect(
+      toTemplateSummary(systemTemplateOrNotFound('nha-hang-thuc-don'), sampleUrls).hasForm,
+    ).toBe(false);
+  });
+
+  it('gives the band of a Hero with a sample image that image, and no other band one (ADR-038)', () => {
+    const split = toTemplateSummary(systemTemplateOrNotFound('nha-khoa-uu-dai'), sampleUrls);
+    const withImages = split.sections.filter((section) => section.image !== undefined);
+    expect(withImages.map((section) => section.type)).toEqual(['hero']);
+    expect(withImages[0]?.image?.url).toMatch(/^https:\/\/cdn\.example\.com\/0{8}/);
+    const centered = toTemplateSummary(systemTemplateOrNotFound('spa-dat-lich'), sampleUrls);
+    expect(centered.sections.some((section) => section.image !== undefined)).toBe(false);
   });
 
   it('answers 404 for an unknown template', () => {
@@ -62,19 +78,19 @@ describe('the system catalog as the API serves it', () => {
 
 describe('systemTemplateForRef', () => {
   it('returns the template at the version the user previewed', () => {
-    const template = systemTemplateForRef({ ...start, version: 3 });
+    const template = systemTemplateForRef({ ...start, version: 4 });
     expect(template.id).toBe('nha-khoa-uu-dai');
   });
 
   it('refuses any other version with the current one, rather than make it unseen', () => {
     // Version 1 is the one before motion styles (ADR-032), version 2 the one before usable copy
-    // (ADR-037).
-    for (const version of [1, 2, 99]) {
+    // (ADR-037), version 3 the one before sample images (ADR-038).
+    for (const version of [1, 2, 3, 99]) {
       expect(errorOf(() => systemTemplateForRef({ ...start, version }))).toMatchObject({
         status: 409,
         code: 'template_changed',
-        title: 'Mẫu “Ưu đãi dịch vụ nha khoa” đã có phiên bản mới (v3)',
-        context: { currentVersion: 3 },
+        title: 'Mẫu “Ưu đãi dịch vụ nha khoa” đã có phiên bản mới (v4)',
+        context: { currentVersion: 4 },
       });
     }
   });

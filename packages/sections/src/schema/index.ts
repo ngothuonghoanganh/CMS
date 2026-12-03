@@ -8,6 +8,7 @@ export * from './motion-storage.js';
 export * from './motion-suggestion.js';
 export * from './paths.js';
 export * from './registry.js';
+export * from './sample-images.js';
 export * from './seo.js';
 export * from './template-content.js';
 export * from './templates.js';

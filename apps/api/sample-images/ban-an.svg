@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#fbeee0"/>
+  <rect y="0" width="1200" height="430" fill="#3f6b5a"/>
+  <path d="M0 430 h1200" stroke="#2f5446" stroke-width="10"/>
+  <!-- pendant lamps -->
+  <g>
+    <path d="M300 0 V140 M600 0 V110 M900 0 V140" stroke="#20352d" stroke-width="5"/>
+    <path d="M250 140 h100 l-20 -40 h-60z" fill="#f2b84b"/><ellipse cx="300" cy="140" rx="50" ry="8" fill="#ffe7a3"/>
+    <path d="M550 110 h100 l-20 -40 h-60z" fill="#f2b84b"/><ellipse cx="600" cy="110" rx="50" ry="8" fill="#ffe7a3"/>
+    <path d="M850 140 h100 l-20 -40 h-60z" fill="#f2b84b"/><ellipse cx="900" cy="140" rx="50" ry="8" fill="#ffe7a3"/>
+  </g>
+  <!-- wall shelf with plants -->
+  <rect x="90" y="300" width="220" height="12" rx="4" fill="#d9a56b"/>
+  <path d="M130 300 q0 -50 30 -60 q30 10 30 60z" fill="#8fd18a"/>
+  <rect x="220" y="260" width="40" height="40" rx="6" fill="#e07a3f"/>
+  <rect x="890" y="300" width="220" height="12" rx="4" fill="#d9a56b"/>
+  <rect x="920" y="250" width="30" height="50" rx="6" fill="#f6f1e7"/><rect x="960" y="264" width="30" height="36" rx="6" fill="#f2b84b"/>
+  <path d="M1040 300 q0 -50 30 -60 q30 10 30 60z" fill="#8fd18a"/>
+  <!-- table top (tilted view) -->
+  <path d="M60 520 h1080 l60 380 H0z" fill="#b5713f"/>
+  <path d="M60 520 h1080" stroke="#8e5430" stroke-width="10"/>
+  <!-- plates -->
+  <ellipse cx="330" cy="660" rx="160" ry="80" fill="#ffffff"/>
+  <ellipse cx="330" cy="660" rx="120" ry="58" fill="#f6efe4"/>
+  <path d="M250 660 q40 -40 80 -10 q40 -40 80 0 q-10 40 -80 40 q-70 0 -80 -30z" fill="#e8a33d"/>
+  <circle cx="300" cy="645" r="12" fill="#5bb07a"/><circle cx="350" cy="640" r="10" fill="#d9483b"/><circle cx="380" cy="660" r="9" fill="#5bb07a"/>
+  <ellipse cx="760" cy="650" rx="170" ry="84" fill="#ffffff"/>
+  <ellipse cx="760" cy="650" rx="128" ry="60" fill="#f6efe4"/>
+  <ellipse cx="740" cy="650" rx="70" ry="28" fill="#e0603a"/>
+  <path d="M700 640 q40 -16 80 0" stroke="#ffd9b0" stroke-width="6" fill="none"/>
+  <circle cx="830" cy="640" r="14" fill="#7cc690"/><circle cx="820" cy="664" r="12" fill="#7cc690"/>
+  <!-- bowl -->
+  <ellipse cx="560" cy="580" rx="80" ry="30" fill="#2f5d8a"/>
+  <path d="M480 580 q80 90 160 0z" fill="#3b73a8"/>
+  <ellipse cx="560" cy="580" rx="68" ry="22" fill="#f6efe4"/>
+  <!-- chopsticks -->
+  <path d="M560 760 l200 -50 M570 780 l200 -50" stroke="#5a3a22" stroke-width="8" stroke-linecap="round"/>
+  <!-- glasses -->
+  <path d="M1000 560 h60 l-8 110 h-44z" fill="#d8eef0" opacity="0.9"/>
+  <path d="M1004 600 h52 l-6 70 h-40z" fill="#f2b84b" opacity="0.8"/>
+  <path d="M110 570 h60 l-8 110 h-44z" fill="#d8eef0" opacity="0.9"/>
+</svg>

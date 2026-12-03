@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#efe7dc"/>
+  <rect y="690" width="1200" height="210" fill="#b48a62"/>
+  <rect y="684" width="1200" height="10" fill="#9a7250"/>
+  <!-- wall art -->
+  <rect x="380" y="110" width="200" height="250" rx="6" fill="#ffffff"/>
+  <rect x="396" y="126" width="168" height="218" fill="#e8b07c"/>
+  <circle cx="480" cy="210" r="50" fill="#d06a4a"/>
+  <path d="M396 344 q80 -90 168 -30 V344z" fill="#6b8f71"/>
+  <rect x="620" y="150" width="170" height="170" rx="6" fill="#ffffff"/>
+  <rect x="636" y="166" width="138" height="138" fill="#a9c4d6"/>
+  <path d="M636 304 l50 -70 l40 40 l48 -60 v90z" fill="#3f6b8a"/>
+  <!-- shelf -->
+  <rect x="900" y="160" width="220" height="530" rx="10" fill="#8a5f3e"/>
+  <rect x="916" y="176" width="188" height="150" fill="#a47652"/>
+  <rect x="916" y="342" width="188" height="150" fill="#a47652"/>
+  <rect x="916" y="508" width="188" height="166" fill="#a47652"/>
+  <rect x="930" y="250" width="24" height="76" fill="#e8b07c"/><rect x="958" y="262" width="20" height="64" fill="#6b8f71"/><rect x="982" y="240" width="26" height="86" fill="#3f6b8a"/>
+  <path d="M1050 326 q0 -50 20 -60 q20 10 20 60z" fill="#6b8f71"/>
+  <ellipse cx="1000" cy="476" rx="50" ry="16" fill="#d9cbb8"/><rect x="980" y="420" width="40" height="56" rx="12" fill="#d06a4a"/>
+  <!-- floor lamp -->
+  <path d="M170 690 v-430" stroke="#333" stroke-width="10"/>
+  <path d="M110 260 h120 l-24 -100 h-72z" fill="#f2d39b"/>
+  <ellipse cx="170" cy="690" rx="50" ry="10" fill="#333"/>
+  <!-- rug -->
+  <ellipse cx="620" cy="790" rx="420" ry="70" fill="#d06a4a" opacity="0.85"/>
+  <ellipse cx="620" cy="790" rx="360" ry="54" fill="none" stroke="#efe7dc" stroke-width="6" opacity="0.6"/>
+  <!-- sofa -->
+  <rect x="270" y="440" width="640" height="200" rx="40" fill="#3f6b8a"/>
+  <rect x="300" y="420" width="580" height="140" rx="30" fill="#4e7fa1"/>
+  <rect x="230" y="500" width="100" height="170" rx="30" fill="#3f6b8a"/>
+  <rect x="850" y="500" width="100" height="170" rx="30" fill="#3f6b8a"/>
+  <rect x="330" y="570" width="520" height="90" rx="24" fill="#5a8eb1"/>
+  <rect x="360" y="460" width="120" height="90" rx="20" fill="#e8b07c" transform="rotate(-8 420 505)"/>
+  <rect x="700" y="460" width="120" height="90" rx="20" fill="#f2d39b" transform="rotate(8 760 505)"/>
+  <rect x="300" y="670" width="16" height="30" fill="#2c4a60"/><rect x="864" y="670" width="16" height="30" fill="#2c4a60"/>
+  <!-- coffee table -->
+  <ellipse cx="620" cy="760" rx="170" ry="34" fill="#8a5f3e"/>
+  <rect x="540" y="770" width="12" height="60" fill="#6e4a30"/><rect x="690" y="770" width="12" height="60" fill="#6e4a30"/>
+  <rect x="560" y="730" width="80" height="16" rx="4" fill="#e8b07c"/>
+  <path d="M680 744 q0 -30 16 -36 q16 6 16 36z" fill="#6b8f71"/>
+</svg>

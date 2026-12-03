@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#e9f1f3"/>
+  <rect y="680" width="1200" height="220" fill="#b9c6cc"/>
+  <rect y="672" width="1200" height="12" fill="#97a7ae"/>
+  <!-- pegboard -->
+  <rect x="120" y="90" width="620" height="420" rx="14" fill="#d9a56b"/>
+  <g fill="#b98447">
+    <circle cx="170" cy="130" r="5"/><circle cx="230" cy="130" r="5"/><circle cx="290" cy="130" r="5"/><circle cx="350" cy="130" r="5"/><circle cx="410" cy="130" r="5"/><circle cx="470" cy="130" r="5"/><circle cx="530" cy="130" r="5"/><circle cx="590" cy="130" r="5"/><circle cx="650" cy="130" r="5"/><circle cx="700" cy="130" r="5"/>
+    <circle cx="170" cy="470" r="5"/><circle cx="230" cy="470" r="5"/><circle cx="290" cy="470" r="5"/><circle cx="350" cy="470" r="5"/><circle cx="410" cy="470" r="5"/><circle cx="470" cy="470" r="5"/><circle cx="530" cy="470" r="5"/><circle cx="590" cy="470" r="5"/><circle cx="650" cy="470" r="5"/><circle cx="700" cy="470" r="5"/>
+  </g>
+  <!-- wrench -->
+  <path d="M200 180 l120 220" stroke="#7f8c94" stroke-width="26" stroke-linecap="round"/>
+  <circle cx="196" cy="172" r="34" fill="#7f8c94"/><circle cx="196" cy="160" r="16" fill="#d9a56b"/>
+  <!-- screwdrivers -->
+  <rect x="380" y="170" width="34" height="100" rx="12" fill="#ef6f3c"/><rect x="392" y="270" width="10" height="140" fill="#9aa6ad"/>
+  <rect x="450" y="170" width="34" height="100" rx="12" fill="#2d7dd2"/><rect x="462" y="270" width="10" height="120" fill="#9aa6ad"/>
+  <!-- hammer -->
+  <rect x="560" y="200" width="22" height="240" rx="8" fill="#a86a3d"/>
+  <path d="M520 170 h110 q14 0 14 14 v26 q0 14 -14 14 h-110 q-20 -10 -20 -27 q0 -17 20 -27z" fill="#5d6a72"/>
+  <!-- saw outline -->
+  <path d="M640 380 h80 v-200 l-80 40z" fill="#c4ced3"/>
+  <!-- ladder -->
+  <path d="M860 140 l-70 540 M1000 140 l70 540" stroke="#f2b84b" stroke-width="22" stroke-linecap="round"/>
+  <g stroke="#f2b84b" stroke-width="16" stroke-linecap="round">
+    <path d="M848 230 h164 M836 330 h188 M822 430 h216 M808 530 h244 M796 620 h268"/>
+  </g>
+  <!-- toolbox -->
+  <rect x="160" y="560" width="360" height="160" rx="16" fill="#d9483b"/>
+  <rect x="160" y="600" width="360" height="16" fill="#b5362b"/>
+  <path d="M280 560 v-40 h120 v40" stroke="#5d6a72" stroke-width="16" fill="none"/>
+  <rect x="320" y="620" width="40" height="22" rx="4" fill="#f2b84b"/>
+  <!-- paint bucket -->
+  <path d="M600 600 h150 l-14 150 h-122z" fill="#2d7dd2"/>
+  <ellipse cx="675" cy="600" rx="75" ry="16" fill="#1f5e9e"/>
+  <path d="M606 600 q70 -90 138 0" stroke="#5d6a72" stroke-width="8" fill="none"/>
+  <rect x="610" y="650" width="130" height="40" fill="#ffffff" opacity="0.85"/>
+  <!-- brush -->
+  <rect x="900" y="700" width="120" height="30" rx="10" transform="rotate(-12 960 715)" fill="#a86a3d"/>
+  <rect x="1010" y="680" width="60" height="44" rx="6" transform="rotate(-12 1040 702)" fill="#2d7dd2"/>
+</svg>

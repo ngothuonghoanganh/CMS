@@ -80,8 +80,10 @@ test('Phase 2: system template → edit → publish → workspace template in an
 
   await expect(editor.heroCanvasHeading).toHaveText(SYSTEM_HERO_HEADING);
   await editor.setHeroHeading(EDITED);
-  // The template's image frame is empty: the photo is the site's own.
+  // The template's sample image (ADR-038) gives way to the site's own photo.
+  await expect(editor.heroPanel.getByText('Ảnh mẫu', { exact: true })).toBeVisible();
   await uploadImageInto(page, editor.heroPanel, PHOTO_ALT);
+  await expect(editor.heroPanel.getByText('Ảnh mẫu', { exact: true })).toBeHidden();
   const photo = editor.canvas.getByRole('img', { name: PHOTO_ALT });
   await expect(photo).toHaveAttribute(
     'src',

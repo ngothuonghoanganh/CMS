@@ -182,7 +182,7 @@ describe('CreateFromTemplateDialog', () => {
             kind: 'template',
             source: 'system',
             templateId: 'nha-khoa-uu-dai',
-            version: 3,
+            version: 4,
           },
         },
       },

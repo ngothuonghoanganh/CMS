@@ -1,4 +1,4 @@
-import type { TemplateSection, ThemePresetId } from '@plp/contracts';
+import type { PublicImage, TemplateSection, ThemePresetId } from '@plp/contracts';
 import { themePresets } from '@plp/sections/schema';
 import type { CSSProperties, ReactNode } from 'react';
 import styles from './TemplateThumb.module.css';
@@ -30,6 +30,18 @@ function Lines({ widths, center = false }: { widths: readonly string[]; center?:
 
 const pill = <span className={styles.pill} />;
 
+/** An image frame: the template's sample image when it has one (ADR-038), else a plain tile. */
+function Media({ image }: { image?: PublicImage | undefined }) {
+  return (
+    <span
+      className={styles.media}
+      style={
+        image === undefined ? undefined : { backgroundImage: `url(${JSON.stringify(image.url)})` }
+      }
+    />
+  );
+}
+
 function cards(count: number, child: ReactNode = null) {
   return (
     <span className={styles.cards}>
@@ -45,7 +57,7 @@ function cards(count: number, child: ReactNode = null) {
 }
 
 /** A schematic of one section, by its type and variant. */
-function bandContent({ type, variant }: TemplateSection): ReactNode {
+function bandContent({ type, variant, image }: TemplateSection): ReactNode {
   switch (type) {
     case 'navbar': {
       const bar = (
@@ -80,7 +92,7 @@ function bandContent({ type, variant }: TemplateSection): ReactNode {
             <Lines widths={['92%', '64%', '80%']} />
             {pill}
           </span>
-          <span className={styles.media} />
+          <Media image={image} />
         </span>
       ) : (
         <span className={`${styles.stack} ${styles.center}`}>

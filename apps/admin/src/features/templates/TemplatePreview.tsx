@@ -19,7 +19,7 @@ export interface TemplatePreviewProps {
   composition: Composition;
   /** The theme of the site the page would be made for: the page is drawn as it would look. */
   themePresetId: ThemePresetId;
-  /** The template's own images by asset id (ADR-030); none for a system template. */
+  /** The template's own images by asset id (ADR-030); a system template's sample images (ADR-038). */
   images: Readonly<Record<string, PublicImage>>;
   /** Shown where the page uses the site's name (navigation bar, footer). */
   siteName: string;
@@ -29,8 +29,8 @@ export interface TemplatePreviewProps {
 /**
  * A template's page drawn by the same `PageView` as the editor and the renderer, laid out at a
  * real device width and scaled to fit, like the editor's canvas (ADR-008). Nothing in it is
- * editable or leads anywhere: texts are plain and buttons are drawn. A system template's image
- * frames are empty; a workspace template shows its own copies of its images.
+ * editable or leads anywhere: texts are plain and buttons are drawn. A system template shows its
+ * sample images, other frames empty; a workspace template shows its own copies of its images.
  */
 export function TemplatePreview({
   name,

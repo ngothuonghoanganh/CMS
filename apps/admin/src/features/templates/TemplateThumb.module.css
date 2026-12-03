@@ -118,7 +118,7 @@
   display: block;
   aspect-ratio: 4 / 3;
   border-radius: 4px;
-  background: var(--thumb-border);
+  background: var(--thumb-border) center / cover no-repeat;
 }
 
 .cards {
