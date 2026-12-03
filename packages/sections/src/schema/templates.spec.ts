@@ -9,6 +9,7 @@ import {
 } from '@plp/contracts';
 import { describe, expect, it } from 'vitest';
 import { pageStyleSchemes } from './blueprints.js';
+import { riskyClaimsIn } from './claims.js';
 import { getAtPath } from './paths.js';
 import {
   collectLeaves,
@@ -56,6 +57,27 @@ function only(sections: readonly SectionInstance[], type: SectionInstance['type'
 }
 
 const ids = systemTemplates.map((template) => template.id);
+
+/** How the copy of earlier versions told the user what to write ("Một hai câu về…", "Ghi rõ…"). */
+const INSTRUCTION =
+  /^(Một hai câu|Một câu|Ghi rõ|Ghi |Nêu |Giải thích|Mô tả|Giới thiệu ngắn|Cho biết|Nói rõ|Tóm tắt|Tên )/u;
+
+/** Every text a visitor reads on the section, buttons included. */
+function visibleTexts(section: SectionInstance): string[] {
+  const texts: string[] = [];
+  for (const leaf of collectLeaves(section)) {
+    const text =
+      leaf.field.kind === 'text'
+        ? leaf.value
+        : leaf.field.kind === 'cta'
+          ? getAtPath(leaf.value, 'label')
+          : '';
+    if (typeof text === 'string' && text !== '') {
+      texts.push(text);
+    }
+  }
+  return texts;
+}
 
 describe('the system catalog', () => {
   it('has 12 templates with stable, unique ids and names', () => {
@@ -181,6 +203,45 @@ describe.each(ids)('template "%s"', (id) => {
     const link = { kind: 'section', sectionId: target.id };
     expect(getAtPath(only(sections, 'hero').content, 'primaryCta.link')).toEqual(link);
     expect(getAtPath(only(sections, 'navbar').content, 'cta.link')).toEqual(link);
+    // So does the button of a call-to-action band (ADR-037).
+    for (const band of sections.filter((section) => section.type === 'cta_band')) {
+      expect(getAtPath(band.content, 'cta.link')).toEqual(link);
+    }
+  });
+
+  it('writes copy a business can keep: no instruction, no restricted wording (ADR-037)', () => {
+    for (const section of build(id).sections) {
+      for (const text of visibleTexts(section)) {
+        expect(text, `${section.type}: ${text}`).not.toMatch(INSTRUCTION);
+        expect(riskyClaimsIn(text), `${section.type}: ${text}`).toEqual([]);
+      }
+    }
+  });
+
+  it('never puts words in a customer’s mouth: a testimonial waits for real ones', () => {
+    for (const section of build(id).sections.filter((item) => item.type === 'testimonials')) {
+      const items = getAtPath(section.content, 'items');
+      expect(Array.isArray(items) && items.length > 0).toBe(true);
+      for (const item of Array.isArray(items) ? items : []) {
+        expect(getAtPath(item, 'quote')).toMatch(
+          /^\[Cảm nhận thật của .+, đăng khi đã được đồng ý\]$/,
+        );
+        expect(getAtPath(item, 'name')).toMatch(/^\[.+\]$/);
+      }
+    }
+  });
+});
+
+describe('templates of medicine and beauty', () => {
+  it('show no before and after photos: the law restricts them there (ADR-037)', () => {
+    for (const template of systemTemplates) {
+      if (template.industry === 'dental_health' || template.industry === 'spa_beauty') {
+        expect(
+          template.sections.map((section) => section.type),
+          template.id,
+        ).not.toContain('before_after');
+      }
+    }
   });
 });
 

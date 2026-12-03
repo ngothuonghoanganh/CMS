@@ -40,6 +40,8 @@ export const warningCheckCodes = [
   'section_hidden_everywhere',
   /** Sentences the AI wrote that state figures, prices or claims (ADR-031). */
   'ai_review',
+  /** Visible copy with wording that advertising law restricts: superlatives, guarantees (ADR-037). */
+  'claim_review',
 ] as const;
 
 /**

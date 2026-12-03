@@ -3647,7 +3647,7 @@ MP2 đi trước MP3: giấy phép miễn phí đủ để làm và kiểm thử
 | Lát  | Nội dung                                                                                                                       | Màn        | Trạng thái |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------ | ---------- | ---------- |
 | TP0  | ADR-037, bổ sung ADR-006, 030, 032                                                                                             | —          | Xong       |
-| TP1  | Chữ mẫu dùng được cho 12 mẫu (phiên bản 3), bỏ Trước & sau ở mẫu thẩm mỹ, nút dải CTA dẫn tới liên hệ, kiểm tra `claim_review` | 17, 18, 05 | Chưa làm   |
+| TP1  | Chữ mẫu dùng được cho 12 mẫu (phiên bản 3), bỏ Trước & sau ở mẫu thẩm mỹ, nút dải CTA dẫn tới liên hệ, kiểm tra `claim_review` | 17, 18, 05 | Xong       |
 | TP2  | Bốn ngành mới, 7 mẫu mới chỉ dùng section đã có                                                                                | 17, 18     | Chưa làm   |
 | TP3+ | Section, variant, theme preset, ảnh mẫu và mẫu của đợt B, C: mỗi lát bổ sung ADR-037 trước                                     | —          | Chưa làm   |
 

@@ -24,6 +24,7 @@ import {
   type LeafOccurrence,
   leadFormSectionOf,
   listLabelsOf,
+  riskyClaimsIn,
   validateComposition,
 } from '@plp/sections/schema';
 import type { LeadCaptureGap } from './lead-capture.js';
@@ -396,6 +397,55 @@ function checkOneButton(
   );
 }
 
+/** At most this many phrases are quoted in the description; the rest are left to the reader. */
+const CLAIMS_QUOTED = 3;
+
+/**
+ * Visible copy with wording that advertising law restricts (ADR-037): one warning per section,
+ * pointing at the first field that has some. A warning only, since the business may hold the
+ * documents that allow a claim.
+ */
+function checkClaims(
+  findings: Findings,
+  context: SectionContext,
+  leaves: readonly LeafOccurrence[],
+): void {
+  const { section, definition } = context;
+  let firstPath: string | null = null;
+  const phrases: string[] = [];
+  for (const leaf of leaves) {
+    let text: string | null = null;
+    let path = leaf.path;
+    if (leaf.field.kind === 'text' && typeof leaf.value === 'string') {
+      text = leaf.value;
+    } else if (leaf.field.kind === 'cta') {
+      const parsed = ctaSchema.safeParse(leaf.value);
+      text = parsed.success ? parsed.data.label : null;
+      path = `${leaf.path}.label`;
+    }
+    const found = text === null ? [] : riskyClaimsIn(text);
+    if (found.length > 0) {
+      firstPath ??= path;
+      phrases.push(...found);
+    }
+  }
+  if (firstPath === null) {
+    return;
+  }
+  const quoted = [...new Set(phrases)]
+    .slice(0, CLAIMS_QUOTED)
+    .map((phrase) => `“${phrase}”`)
+    .join(', ');
+  findings.add(
+    'warning',
+    'claim_review',
+    sectionTarget(section, firstPath),
+    `Section “${definition.label}” có câu quảng cáo cần kiểm tra`,
+    `Có ${quoted}. Luật Quảng cáo cấm “nhất”, “số một” khi không có tài liệu chứng minh, và cấm hứa hẹn gây hiểu nhầm. Sửa lại, hoặc giữ nếu bạn có tài liệu chứng minh.`,
+    `section:${section.id}`,
+  );
+}
+
 function checkSection(findings: Findings, context: SectionContext): void {
   const { section, definition } = context;
   const leaves = collectLeaves(section);
@@ -441,6 +491,7 @@ function checkSection(findings: Findings, context: SectionContext): void {
       `section:${section.id}`,
     );
   }
+  checkClaims(findings, context, leaves);
   if (!section.visibility.desktop && !section.visibility.mobile) {
     findings.add(
       'warning',
