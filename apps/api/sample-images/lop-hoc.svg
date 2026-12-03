@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#fbf3e4"/>
+  <rect y="700" width="1200" height="200" fill="#d9b88f"/>
+  <rect y="692" width="1200" height="12" fill="#b8946a"/>
+  <!-- board -->
+  <rect x="180" y="90" width="700" height="400" rx="16" fill="#8a6a46"/>
+  <rect x="200" y="110" width="660" height="360" rx="8" fill="#2f5d50"/>
+  <g stroke="#e8f1ec" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.85">
+    <path d="M260 200 h180"/><path d="M260 250 h240"/><path d="M260 300 h140"/>
+    <circle cx="690" cy="230" r="70"/>
+    <path d="M620 400 l70 -80 l70 80z"/>
+    <path d="M280 400 q60 -60 120 0 t120 0"/>
+  </g>
+  <rect x="240" y="470" width="580" height="16" rx="6" fill="#a8845a"/>
+  <rect x="300" y="460" width="60" height="12" rx="4" fill="#ffffff"/>
+  <!-- clock -->
+  <circle cx="1010" cy="170" r="66" fill="#ffffff" stroke="#e07a3f" stroke-width="12"/>
+  <path d="M1010 170 V128 M1010 170 h30" stroke="#33415c" stroke-width="8" stroke-linecap="round"/>
+  <!-- desk -->
+  <rect x="300" y="600" width="560" height="30" rx="8" fill="#e07a3f"/>
+  <rect x="330" y="630" width="20" height="150" fill="#b85f2c"/>
+  <rect x="810" y="630" width="20" height="150" fill="#b85f2c"/>
+  <!-- books -->
+  <rect x="360" y="560" width="160" height="40" rx="6" fill="#4f7cc4"/>
+  <rect x="376" y="520" width="140" height="40" rx="6" fill="#f2b84b"/>
+  <rect x="368" y="486" width="130" height="34" rx="6" fill="#d95d5d"/>
+  <!-- open notebook -->
+  <path d="M560 596 l90 -20 l90 20 v4 h-180z" fill="#ffffff"/>
+  <path d="M650 576 v20" stroke="#c8c8c8" stroke-width="3"/>
+  <!-- pencil cup -->
+  <rect x="770" y="540" width="50" height="60" rx="8" fill="#4f7cc4"/>
+  <path d="M780 540 l-6 -50 M796 540 v-60 M810 540 l10 -46" stroke="#f2b84b" stroke-width="8" stroke-linecap="round"/>
+  <!-- globe -->
+  <circle cx="1010" cy="520" r="80" fill="#7cc4d9"/>
+  <path d="M960 480 q30 -20 50 10 q20 30 -10 50 q-30 10 -40 -20z M1040 540 q20 -10 30 10 q-10 30 -30 20z" fill="#7bb36a"/>
+  <path d="M1010 600 v40 M960 650 h100" stroke="#8a6a46" stroke-width="14" stroke-linecap="round"/>
+  <rect x="930" y="650" width="160" height="50" rx="10" fill="#b8946a"/>
+  <!-- plant -->
+  <rect x="90" y="600" width="90" height="100" rx="12" fill="#e07a3f"/>
+  <path d="M135 600 C90 540 60 520 60 470 C110 490 130 540 135 600z" fill="#5bb07a"/>
+  <path d="M135 600 C150 530 190 500 210 470 C206 540 170 580 135 600z" fill="#3e9a63"/>
+</svg>

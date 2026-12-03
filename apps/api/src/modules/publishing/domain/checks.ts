@@ -400,7 +400,26 @@ function checkImageLeaf(findings: Findings, context: SectionContext, leaf: LeafO
   }
 }
 
-/** Sample or review paths that belong to a field this variant shows. */
+/** Sample paths of images this variant shows: a template's sample images (ADR-038). */
+function visibleImagePaths(paths: readonly string[], leaves: readonly LeafOccurrence[]): string[] {
+  const visible = new Set(
+    leaves.filter((leaf) => leaf.field.kind === 'image').map((leaf) => leaf.path),
+  );
+  return paths.filter((path) => visible.has(path));
+}
+
+/** "Còn 2 đoạn chữ mẫu và 1 ảnh mẫu chưa được thay…": what sample content a section still holds. */
+function sampleDescription(texts: number, images: number): string {
+  if (images === 0) {
+    return `Còn ${texts} đoạn chữ mẫu chưa được thay bằng nội dung thật.`;
+  }
+  if (texts === 0) {
+    return `Còn ${images} ảnh mẫu chưa được thay bằng ảnh thật.`;
+  }
+  return `Còn ${texts} đoạn chữ mẫu và ${images} ảnh mẫu chưa được thay bằng nội dung thật.`;
+}
+
+/** Sample or review paths that belong to a text field or button label this variant shows. */
 function visibleTextPaths(paths: readonly string[], leaves: readonly LeafOccurrence[]): string[] {
   const visible = new Set<string>();
   for (const leaf of leaves) {
@@ -520,15 +539,18 @@ function checkSection(findings: Findings, context: SectionContext): void {
     }
   }
   checkOneButton(findings, context, leaves);
-  const samples = visibleTextPaths(section.samplePaths, leaves);
-  const firstSample = samples[0];
+  const sampleTexts = visibleTextPaths(section.samplePaths, leaves);
+  const sampleImages = visibleImagePaths(section.samplePaths, leaves);
+  const firstSample = section.samplePaths.find(
+    (path) => sampleTexts.includes(path) || sampleImages.includes(path),
+  );
   if (firstSample !== undefined) {
     findings.add(
       'warning',
       'sample_content',
       sectionTarget(section, firstSample),
       `Section “${definition.label}” còn nội dung mẫu`,
-      `Còn ${samples.length} đoạn chữ mẫu chưa được thay bằng nội dung thật.`,
+      sampleDescription(sampleTexts.length, sampleImages.length),
       `section:${section.id}`,
     );
   }

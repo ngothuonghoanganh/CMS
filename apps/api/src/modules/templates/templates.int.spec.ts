@@ -9,7 +9,7 @@ import {
   templateDetailSchema,
   templateListResponseSchema,
 } from '@plp/contracts';
-import { systemTemplates } from '@plp/sections/schema';
+import { findSystemTemplate, systemTemplates } from '@plp/sections/schema';
 import { Types } from 'mongoose';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -23,8 +23,8 @@ import { addMember, createSite } from '../../../test/resources.js';
 
 const TEMPLATE_ID = 'nha-khoa-uu-dai';
 const TEMPLATE_NAME = 'Ưu đãi dịch vụ nha khoa';
-/** Version 2 added the motion style (ADR-032). */
-const TEMPLATE_VERSION = 3;
+/** Its current version: the catalog's tests say what each version changed. */
+const TEMPLATE_VERSION = findSystemTemplate(TEMPLATE_ID)?.version ?? 0;
 
 function fromTemplate(
   templateId = TEMPLATE_ID,

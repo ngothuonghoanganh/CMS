@@ -19,6 +19,9 @@ playwright-report
 .serena/
 .playwright-mcp/
 
+# Sample images rendered from apps/api/sample-images by `pnpm --filter @plp/api samples` (ADR-038)
+apps/api/generated/
+
 # Screens captured by `pnpm --filter @plp/e2e visual:capture` (ARCHITECTURE §5)
 tests/e2e/visual-captures/
 

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3f0fb"/>
+      <stop offset="1" stop-color="#cfe3f5"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbe6" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fffbe6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#wall)"/>
+  <rect y="680" width="1200" height="220" fill="#e7ecf2"/>
+  <rect y="672" width="1200" height="14" fill="#c4d3e2"/>
+  <!-- window -->
+  <rect x="90" y="120" width="300" height="360" rx="18" fill="#ffffff"/>
+  <rect x="108" y="138" width="264" height="324" rx="10" fill="#bfe3f4"/>
+  <rect x="236" y="138" width="10" height="324" fill="#ffffff"/>
+  <rect x="108" y="296" width="264" height="10" fill="#ffffff"/>
+  <path d="M108 400 q70 -50 140 -10 q60 30 124 -20 V462 H108z" fill="#9fd1a8"/>
+  <!-- plant -->
+  <rect x="150" y="590" width="90" height="96" rx="12" fill="#f2f5f9"/>
+  <path d="M195 590 C150 520 120 500 112 450 C160 470 190 520 195 590z" fill="#5bb07a"/>
+  <path d="M195 590 C210 510 250 480 276 450 C270 520 240 560 195 590z" fill="#3e9a63"/>
+  <path d="M195 590 C190 530 196 480 200 430 C220 490 214 540 195 590z" fill="#7cc690"/>
+  <!-- lamp arm and light -->
+  <rect x="760" y="0" width="16" height="150" fill="#9fb3c8"/>
+  <path d="M768 150 L640 250" stroke="#9fb3c8" stroke-width="16" stroke-linecap="round"/>
+  <path d="M560 236 h170 l-30 52 h-110z" fill="#e9eef4"/>
+  <ellipse cx="645" cy="288" rx="55" ry="12" fill="#fff6c9"/>
+  <path d="M590 292 h110 l70 300 h-250z" fill="url(#light)"/>
+  <!-- chair base -->
+  <ellipse cx="640" cy="740" rx="200" ry="26" fill="#c4d3e2"/>
+  <rect x="610" y="600" width="60" height="140" rx="12" fill="#b6c6d8"/>
+  <!-- seat -->
+  <path d="M430 560 h340 q40 0 40 40 v14 q0 20 -20 20 H450 q-40 0 -40 -40 v-14 q0 -20 20 -20z" fill="#2aa59a"/>
+  <!-- leg rest -->
+  <path d="M790 572 q40 -4 80 40 l80 80 q14 16 -6 22 l-30 6 q-14 2 -24 -10 l-90 -92z" fill="#239187"/>
+  <!-- backrest -->
+  <path d="M430 590 l-90 -180 q-10 -30 20 -40 l24 -6 q26 -6 38 20 l92 196z" fill="#2aa59a"/>
+  <rect x="318" y="320" width="84" height="54" rx="22" transform="rotate(-24 360 347)" fill="#239187"/>
+  <!-- tray arm -->
+  <path d="M840 540 V430 h120" stroke="#9fb3c8" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <rect x="900" y="404" width="150" height="26" rx="8" fill="#e9eef4"/>
+  <rect x="920" y="392" width="40" height="12" rx="4" fill="#9fb3c8"/>
+  <rect x="972" y="392" width="56" height="12" rx="4" fill="#c4d3e2"/>
+  <!-- cabinet -->
+  <rect x="930" y="500" width="200" height="186" rx="12" fill="#ffffff"/>
+  <rect x="946" y="518" width="168" height="44" rx="6" fill="#eef3f8"/>
+  <rect x="946" y="572" width="168" height="44" rx="6" fill="#eef3f8"/>
+  <rect x="946" y="626" width="168" height="44" rx="6" fill="#eef3f8"/>
+  <rect x="1010" y="536" width="40" height="8" rx="4" fill="#9fb3c8"/>
+  <rect x="1010" y="590" width="40" height="8" rx="4" fill="#9fb3c8"/>
+  <rect x="1010" y="644" width="40" height="8" rx="4" fill="#9fb3c8"/>
+  <!-- tooth sign -->
+  <circle cx="1030" cy="230" r="80" fill="#ffffff"/>
+  <path d="M990 200 q20 -24 40 -8 q20 -16 40 8 q10 30 -6 54 q-8 40 -18 40 q-8 0 -10 -30 q-6 -14 -12 0 q-2 30 -10 30 q-10 0 -18 -40 q-16 -24 -6 -54z" fill="#2aa59a"/>
+</svg>

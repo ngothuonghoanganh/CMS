@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "dev": "nest start --watch",
+    "build": "tsc -p tsconfig.build.json && pnpm samples",
+    "dev": "pnpm samples && nest start --watch",
+    "samples": "node scripts/render-sample-images.mjs",
     "start": "node dist/main.js",
     "db:drop-test": "node scripts/drop-test-databases.mjs",
     "lint": "eslint .",

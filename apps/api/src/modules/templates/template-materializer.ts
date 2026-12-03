@@ -12,6 +12,7 @@ import { newSectionId } from '../pages/section-id.js';
 import type { WorkspaceScope } from '../workspaces/workspace-scope.js';
 import { templateUsableIn } from './domain/template-scope.js';
 import { marketplaceComposition, marketplaceTemplateForRef } from './marketplace-templates.js';
+import { SampleImageLibrary } from './sample-image-library.js';
 import { TemplateAssets } from './template-assets.js';
 import {
   systemTemplateForRef,
@@ -32,8 +33,9 @@ export interface MaterializedTemplate {
   /** Fresh section ids, parsed by the registry, naming only the site's own assets. */
   composition: Composition;
   /**
-   * The images copied into the site, to insert with the page's write; none for a system or a
-   * marketplace template, whose image frames are empty.
+   * The images copied into the site, to insert with the page's write: a workspace template's own,
+   * a system template's sample images (ADR-038); none for a marketplace template, whose image
+   * frames are empty.
    */
   assets: CreateAssetInput[];
 }
@@ -51,6 +53,7 @@ export class TemplateMaterializer {
     private readonly versions: TemplateVersionsRepository,
     private readonly assets: TemplateAssets,
     private readonly marketplace: MarketplaceLicences,
+    private readonly samples: SampleImageLibrary,
   ) {}
 
   /**
@@ -68,7 +71,7 @@ export class TemplateMaterializer {
   ): Promise<MaterializedTemplate> {
     switch (ref.source) {
       case 'system':
-        return this.systemTemplate(ref);
+        return this.systemTemplate(scope, siteId, ref);
       case 'marketplace':
         return this.marketplaceTemplate(scope, ref);
       case 'workspace':
@@ -76,9 +79,19 @@ export class TemplateMaterializer {
     }
   }
 
-  private systemTemplate(ref: TemplateRef): MaterializedTemplate {
-    // Fresh section ids for every page: two pages from one template never share one.
+  /**
+   * A system template at its current version, its sample images copied into the site. They stay
+   * marked as sample content until the user picks other images (ADR-038).
+   */
+  private async systemTemplate(
+    scope: WorkspaceScope,
+    siteId: ObjectId,
+    ref: TemplateRef,
+  ): Promise<MaterializedTemplate> {
     const template = systemTemplateForRef(ref);
+    // Fresh section ids for every page: two pages from one template never share one.
+    const composition = templateComposition(template, newSectionId);
+    const images = await this.assets.toSite(scope, siteId, composition, this.samples.records());
     return {
       name: template.name,
       version: template.version,
@@ -89,8 +102,8 @@ export class TemplateMaterializer {
         templateId: template.id,
         version: template.version,
       },
-      composition: templateComposition(template, newSectionId),
-      assets: [],
+      composition: images.composition,
+      assets: images.assets,
     };
   }
 

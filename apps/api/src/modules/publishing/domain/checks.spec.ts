@@ -380,6 +380,27 @@ describe('evaluateChecks: warnings', () => {
     expect(item.fingerprint).toBe(`sample_content:section:${hero.id}`);
   });
 
+  it('counts the sample images a section shows with its sample text (ADR-038)', () => {
+    const hero = heroSection({ id: 'hero00000001' });
+    const both = only(
+      run([{ ...hero, samplePaths: ['image', 'heading'] }]).warnings,
+      'sample_content',
+    );
+    expect(both.description).toBe(
+      'Còn 1 đoạn chữ mẫu và 1 ảnh mẫu chưa được thay bằng nội dung thật.',
+    );
+    expect(both.target).toEqual({ kind: 'section', sectionId: hero.id, fieldPath: 'image' });
+    const image = only(run([{ ...hero, samplePaths: ['image'] }]).warnings, 'sample_content');
+    expect(image.description).toBe('Còn 1 ảnh mẫu chưa được thay bằng ảnh thật.');
+    // A centered Hero hides its image: nothing left to replace.
+    const centered = heroSection({ id: 'hero00000002', variant: 'centered' });
+    expect(
+      run([{ ...centered, samplePaths: ['image'] }]).warnings.filter(
+        (item) => item.code === 'sample_content',
+      ),
+    ).toEqual([]);
+  });
+
   it('keeps the sample-content fingerprint when the count changes', () => {
     const hero = heroSection({ id: 'hero00000001' });
     const two = only(

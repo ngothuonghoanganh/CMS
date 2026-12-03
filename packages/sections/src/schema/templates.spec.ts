@@ -26,8 +26,10 @@ import {
   findSystemTemplate,
   systemTemplates,
   templateHasForm,
+  templateSampleImageIds,
   templateSections,
 } from './templates.js';
+import { isSampleAssetId } from './sample-images.js';
 
 function idGenerator(prefix = 'tpl'): () => string {
   let next = 0;
@@ -160,14 +162,29 @@ describe.each(ids)('template "%s"', (id) => {
     }
   });
 
-  it('has no image: every frame waits for the site’s own photos', () => {
+  it('shows sample images only, in a split Hero, each marked as sample; other frames are empty', () => {
+    const template = templateOf(id);
     for (const section of build(id).sections) {
       for (const leaf of collectLeaves(section, { includeHidden: true })) {
-        if (leaf.field.kind === 'image') {
-          expect(getAtPath(leaf.value, 'assetId'), `${section.type} ${leaf.path}`).toBeNull();
+        if (leaf.field.kind !== 'image') {
+          continue;
+        }
+        const assetId = getAtPath(leaf.value, 'assetId');
+        const where = `${section.type} ${leaf.path}`;
+        if (section.type === 'hero' && section.variant === 'split' && leaf.path === 'image') {
+          expect(isSampleAssetId(typeof assetId === 'string' ? assetId : null), where).toBe(true);
+          expect(getAtPath(leaf.value, 'alt'), where).not.toBe('');
+          expect(section.samplePaths, where).toContain('image');
+        } else {
+          expect(assetId, where).toBeNull();
         }
       }
     }
+    const heroIndex = template.sections.findIndex((section) => section.type === 'hero');
+    const imageIds = templateSampleImageIds(template);
+    expect(imageIds.filter((imageId) => imageId !== null)).toHaveLength(
+      template.sections[heroIndex]?.variant === 'split' ? 1 : 0,
+    );
   });
 
   it('colors its sections with its style, and lists them as the outline and thumbnail', () => {

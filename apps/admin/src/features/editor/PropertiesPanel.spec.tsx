@@ -5,7 +5,15 @@ import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { PropertiesPanel } from './PropertiesPanel';
-import { ASSET_ID, makeStore, OTHER_PAGE_ID, pageSummary, sectionById } from './test-fixtures';
+import {
+  ASSET_ID,
+  makeStore,
+  OTHER_PAGE_ID,
+  pageDetail,
+  pageSummary,
+  sampleComposition,
+  sectionById,
+} from './test-fixtures';
 import { renderEditor } from './test-render';
 
 const HERO = 'hero00000001';
@@ -178,6 +186,45 @@ describe('PropertiesPanel', () => {
     expect(image.queryByText('Cảnh báo: chưa có mô tả ảnh')).toBeNull();
     await user.click(image.getByLabelText('Ảnh chỉ để trang trí'));
     expect(getAtPath(sectionById(store, HERO).content, 'image.decorative')).toBe(true);
+  });
+
+  it('labels a template’s sample image until another image is picked (ADR-038)', () => {
+    const composition = sampleComposition();
+    const sampled = {
+      ...composition,
+      sections: composition.sections.map((section) =>
+        section.id === HERO
+          ? {
+              ...section,
+              content: {
+                ...section.content,
+                image: { assetId: ASSET_ID, alt: 'Minh họa phòng nha', decorative: false },
+              },
+              samplePaths: [...section.samplePaths, 'image'],
+            }
+          : section,
+      ),
+    };
+    const store = makeStore({ detail: pageDetail(sampled) });
+    store.getState().select(HERO);
+    renderEditor(<PropertiesPanel />, { store });
+    const image = within(fieldBox('image'));
+    expect(image.getByText('Ảnh mẫu')).toBeInTheDocument();
+    expect(image.getByText(/Thay bằng ảnh thật của bạn trước khi xuất bản/)).toBeInTheDocument();
+    // Editing its description keeps the sample; picking another image is what replaces it.
+    act(() => {
+      store.getState().updateContent(HERO, 'image.alt', 'Phòng nha của chúng tôi');
+    });
+    expect(image.getByText('Ảnh mẫu')).toBeInTheDocument();
+    act(() => {
+      store.getState().updateContent(HERO, 'image', {
+        assetId: ASSET_ID,
+        alt: 'Phòng nha của chúng tôi',
+        decorative: false,
+      });
+    });
+    expect(image.queryByText('Ảnh mẫu')).toBeNull();
+    expect(sectionById(store, HERO).samplePaths).not.toContain('image');
   });
 
   it('keeps the focus on the image button after "Gỡ ảnh" removes itself', async () => {

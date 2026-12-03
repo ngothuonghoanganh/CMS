@@ -1,5 +1,6 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 import { expectAccessible, expectNoSidewaysScroll, SCAN_VIEWPORTS } from '../support/axe.js';
+import { Editor } from '../support/editor.js';
 import {
   createSiteViaApi,
   newSubdomain,
@@ -16,6 +17,16 @@ import {
 
 const TEMPLATE = 'Ưu đãi dịch vụ nha khoa';
 const HERO_HEADING = 'Tẩy trắng răng giảm 30% cho khách hàng mới';
+/** The template's sample image (ADR-038), described for its Hero. */
+const SAMPLE_ALT = 'Minh họa phòng nha: ghế nha khoa, đèn khám và tủ dụng cụ';
+
+/** The image is shown and its file loaded, not a broken frame. */
+async function expectLoaded(image: Locator): Promise<void> {
+  await expect(image).toBeVisible();
+  await expect
+    .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
+    .toBeGreaterThan(0);
+}
 
 async function openLibrary(page: Page, workspaceId: string, search = ''): Promise<void> {
   await page.goto(`/workspaces/${workspaceId}/templates${search}`);
@@ -63,6 +74,7 @@ test.describe('G1 · System templates', () => {
     await expect(page.getByRole('heading', { level: 1, name: TEMPLATE })).toBeVisible();
     const preview = page.getByRole('region', { name: `Bản xem trước trên máy tính: ${TEMPLATE}` });
     await expect(preview.getByText(HERO_HEADING)).toBeVisible();
+    await expectLoaded(preview.getByRole('img', { name: SAMPLE_ALT }));
     await expect(page.getByRole('heading', { level: 2, name: 'Gồm 8 section' })).toBeVisible();
     const needs = page.getByRole('region', { name: 'Cần có trước khi xuất bản' });
     await expect(needs.getByRole('listitem').first()).toContainText(
@@ -87,6 +99,11 @@ test.describe('G1 · System templates', () => {
     await expect(page).toHaveURL(new RegExp(`/sites/${site.id}/pages/[a-f0-9]{24}/edit$`));
     const canvas = page.getByRole('region', { name: 'Khung xem trước bản nháp' });
     await expect(canvas.getByText(HERO_HEADING)).toBeVisible();
+    // The sample image came along as the site's own copy, labelled until it is replaced.
+    await expectLoaded(canvas.getByRole('img', { name: SAMPLE_ALT }));
+    const editor = new Editor(page);
+    await editor.heroRow.click();
+    await expect(editor.heroPanel.getByText('Ảnh mẫu', { exact: true })).toBeVisible();
 
     // The draft is on the site's list of pages.
     await page.goto(`/sites/${site.id}`);

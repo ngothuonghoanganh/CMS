@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#f6e7d2"/>
+  <rect y="640" width="1200" height="260" fill="#8a4b2a"/>
+  <rect y="640" width="1200" height="22" fill="#6e3a20"/>
+  <!-- medicine cabinet -->
+  <rect x="150" y="90" width="620" height="520" rx="14" fill="#a85d34"/>
+  <g fill="#c77a48">
+    <rect x="176" y="116" width="134" height="104" rx="8"/><rect x="326" y="116" width="134" height="104" rx="8"/>
+    <rect x="476" y="116" width="134" height="104" rx="8"/><rect x="626" y="116" width="118" height="104" rx="8"/>
+    <rect x="176" y="236" width="134" height="104" rx="8"/><rect x="326" y="236" width="134" height="104" rx="8"/>
+    <rect x="476" y="236" width="134" height="104" rx="8"/><rect x="626" y="236" width="118" height="104" rx="8"/>
+    <rect x="176" y="356" width="134" height="104" rx="8"/><rect x="326" y="356" width="134" height="104" rx="8"/>
+    <rect x="476" y="356" width="134" height="104" rx="8"/><rect x="626" y="356" width="118" height="104" rx="8"/>
+    <rect x="176" y="476" width="134" height="110" rx="8"/><rect x="326" y="476" width="134" height="110" rx="8"/>
+    <rect x="476" y="476" width="134" height="110" rx="8"/><rect x="626" y="476" width="118" height="110" rx="8"/>
+  </g>
+  <g fill="#f3d27a">
+    <circle cx="243" cy="168" r="9"/><circle cx="393" cy="168" r="9"/><circle cx="543" cy="168" r="9"/><circle cx="685" cy="168" r="9"/>
+    <circle cx="243" cy="288" r="9"/><circle cx="393" cy="288" r="9"/><circle cx="543" cy="288" r="9"/><circle cx="685" cy="288" r="9"/>
+    <circle cx="243" cy="408" r="9"/><circle cx="393" cy="408" r="9"/><circle cx="543" cy="408" r="9"/><circle cx="685" cy="408" r="9"/>
+    <circle cx="243" cy="531" r="9"/><circle cx="393" cy="531" r="9"/><circle cx="543" cy="531" r="9"/><circle cx="685" cy="531" r="9"/>
+  </g>
+  <!-- hanging herbs -->
+  <path d="M880 60 V150" stroke="#6e3a20" stroke-width="6"/>
+  <path d="M1000 60 V130" stroke="#6e3a20" stroke-width="6"/>
+  <path d="M850 150 q30 120 60 0z" fill="#7a9a4a"/><path d="M866 150 q14 90 28 0z" fill="#9bbd63"/>
+  <path d="M970 130 q30 110 60 0z" fill="#7a9a4a"/><path d="M986 130 q14 80 28 0z" fill="#9bbd63"/>
+  <!-- jars on counter -->
+  <path d="M130 560 h120 q10 0 10 12 v56 q0 12 -12 12 h-116 q-12 0 -12 -12 v-56 q0 -12 10 -12z" fill="#e9d8b8"/>
+  <rect x="150" y="540" width="80" height="24" rx="8" fill="#b8742f"/>
+  <path d="M820 470 q-10 -40 30 -50 h80 q40 10 30 50 v150 q0 20 -20 20 h-100 q-20 0 -20 -20z" fill="#e9d8b8"/>
+  <rect x="842" y="400" width="96" height="30" rx="10" fill="#b8742f"/>
+  <path d="M820 520 h140" stroke="#c9b48e" stroke-width="10"/>
+  <path d="M1000 500 q-6 -30 24 -36 h60 q30 6 24 36 v120 q0 20 -20 20 h-68 q-20 0 -20 -20z" fill="#d9c49e"/>
+  <rect x="1018" y="446" width="72" height="24" rx="8" fill="#9a5a2a"/>
+  <!-- mortar and pestle -->
+  <path d="M330 600 h200 q-10 60 -100 60 q-90 0 -100 -60z" fill="#7d7468"/>
+  <ellipse cx="430" cy="600" rx="100" ry="16" fill="#5e574e"/>
+  <rect x="440" y="520" width="24" height="100" rx="12" transform="rotate(28 452 570)" fill="#9a9184"/>
+  <!-- clay teapot -->
+  <ellipse cx="650" cy="600" rx="80" ry="54" fill="#a3502a"/>
+  <path d="M570 590 q-50 -10 -60 -40" stroke="#a3502a" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M728 580 q50 0 40 50" stroke="#a3502a" stroke-width="14" fill="none"/>
+  <ellipse cx="650" cy="550" rx="40" ry="10" fill="#8a3f1f"/>
+  <circle cx="650" cy="538" r="10" fill="#8a3f1f"/>
+  <!-- herbs scattered -->
+  <ellipse cx="300" cy="700" rx="22" ry="8" fill="#7a9a4a"/>
+  <ellipse cx="760" cy="690" rx="18" ry="7" fill="#9bbd63"/>
+  <circle cx="560" cy="700" r="8" fill="#c0392b"/><circle cx="578" cy="706" r="7" fill="#c0392b"/>
+</svg>

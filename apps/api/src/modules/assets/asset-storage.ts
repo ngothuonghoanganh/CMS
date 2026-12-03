@@ -2,7 +2,10 @@ import {
   CopyObjectCommand,
   DeleteObjectCommand,
   DeleteObjectsCommand,
+  HeadObjectCommand,
   ListObjectsV2Command,
+  NotFound,
+  S3ServiceException,
   PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
@@ -19,6 +22,8 @@ export interface AssetStorage {
    * and the pages made from it get copies of their own (ADR-030).
    */
   copy(sourceKey: string, targetKey: string): Promise<void>;
+  /** Whether an object is stored at `key`. */
+  exists(key: string): Promise<boolean>;
   /** Deletes one object; a key that holds nothing is not an error. */
   delete(key: string): Promise<void>;
   /** Deletes every object whose key starts with `prefix`; returns how many went. */
@@ -120,6 +125,24 @@ export class S3AssetStorage implements AssetStorage, OnModuleDestroy {
         `Could not copy asset object "${sourceKey}" to "${targetKey}" in bucket "${this.bucket}"`,
         { cause: error },
       );
+    }
+  }
+
+  async exists(key: string): Promise<boolean> {
+    try {
+      await this.client.send(new HeadObjectCommand({ Bucket: this.bucket, Key: key }));
+      return true;
+    } catch (error) {
+      // HEAD has no body, so some S3-compatible stores answer a bare 404 without the error name.
+      if (
+        error instanceof NotFound ||
+        (error instanceof S3ServiceException && error.$metadata.httpStatusCode === 404)
+      ) {
+        return false;
+      }
+      throw new Error(`Could not look up asset object "${key}" in bucket "${this.bucket}"`, {
+        cause: error,
+      });
     }
   }
 

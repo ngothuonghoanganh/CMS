@@ -187,6 +187,11 @@ export const templateSectionSchema = z.object({
   colorScheme: colorSchemeIdSchema,
   /** What the section does on this page: "Hero · ưu đãi và nút đặt lịch". */
   label: z.string(),
+  /**
+   * The sample image the section shows, drawn in its band of the thumbnail: system templates only
+   * (ADR-038). Absent in the outlines workspace template versions store.
+   */
+  image: publicImageSchema.optional(),
 });
 export type TemplateSection = z.infer<typeof templateSectionSchema>;
 

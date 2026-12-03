@@ -25,4 +25,19 @@ describe('TemplateThumb', () => {
       );
     });
   });
+
+  it('draws a sample image in the band of the section that shows it (ADR-038)', () => {
+    const { sections } = summaryFixture('nha-khoa-uu-dai');
+    const url = 'https://cdn.example.com/public/system/samples/nha-khoa-0123456789ab.webp';
+    const withImage = sections.map((section) =>
+      section.type === 'hero' ? { ...section, image: { url, width: 1200, height: 900 } } : section,
+    );
+    render(<TemplateThumb sections={withImage} themePresetId="mint" label="Nha khoa" />);
+    const hero = screen.getByRole('img', { name: 'Nha khoa' }).querySelector('[data-type="hero"]');
+    const framed = [...(hero?.querySelectorAll<HTMLElement>('span') ?? [])].filter(
+      (element) => element.style.backgroundImage !== '',
+    );
+    expect(framed).toHaveLength(1);
+    expect(framed[0]?.style.backgroundImage).toContain(url);
+  });
 });
