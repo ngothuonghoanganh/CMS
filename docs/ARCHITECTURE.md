@@ -77,12 +77,17 @@ Mọi agent và contributor đọc `AGENTS.md` rồi đọc tài liệu này tr�
 - Quá hạn hay đã hủy: trang live và form lead vẫn chạy, admin chỉ đọc, không xóa dữ liệu (ADR-035).
 - Tương ứng màn 28–29, mục "Gói & thanh toán" của Sidebar v2 và nhóm Thanh toán của màn 16. Lát và trạng thái ở §5.
 
-**Marketplace template (Phase 4), chưa làm** (chủ sản phẩm quyết ngày 2026-11-20, ADR-036):
+**Marketplace template (Phase 4), đã xong** (chủ sản phẩm quyết ngày 2026-11-20, ADR-036):
 
 - Chỉ Payload bán mẫu, trả phí hoặc miễn phí, trong một danh mục có schema; màn nhà cung cấp (33) hoãn.
 - Giấy phép thuộc workspace và phủ mọi site của nó; mua một lần qua cổng thanh toán của gói; hoàn tiền ngoài hệ thống.
 - Mẫu đã sở hữu nằm trong thư viện template; phiên bản mới của mẫu không đổi trang đã tạo.
 - Tương ứng màn 30–32 và tab "Đã sở hữu từ Marketplace" của màn 17. Lát ở §5.
+
+**Thư viện mẫu v2, đợt A** (chủ sản phẩm yêu cầu ngày 2026-12-02, ADR-037):
+
+- Chữ mẫu dùng được, không hứa kết quả, cảm nhận khách là khung chờ lời thật; kiểm tra câu quảng cáo rủi ro khi xuất bản.
+- Bốn ngành mới và 7 mẫu mới chỉ dùng section đã có. Lát và trạng thái ở §5.
 
 **Ngoài phạm vi MVP B và Phase 1–4:**
 
@@ -436,6 +441,8 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
   - **Màn 06:**
     - Bỏ nút chuyển chỉ còn một lựa chọn: không có điểm lưu bản nháp (ADR-005), nên chỉ để tiêu đề "Đã xuất bản · N".
     - Panel rollback thêm dòng "Form trong vN gửi lead về cùng nơi nhận như hiện tại" khi release đích có form, vì nơi nhận lead là cài đặt của site (ADR-018), không nằm trong release.
+
+- **Amended 2026-12-02 (ADR-037):** Warning thêm `claim_review`: chữ hiển thị của một section chứa cụm từ quảng cáo rủi ro (từ tuyệt đối, "100%", "cam kết"…), một mục cho mỗi section, bỏ qua được theo từng mục.
 
 ### ADR-007 — Section registry, composition, theme
 
@@ -2173,7 +2180,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
 - **Chi tiết khi làm (lát G1):**
   - **Mẫu hệ thống** (`systemTemplates` trong `@plp/sections/schema`):
     - `id` kebab-case luôn có dấu gạch ngang (`systemTemplateIdSchema`), nên không bao giờ đọc như ObjectId: một đoạn đường dẫn gọi được cả mẫu hệ thống lẫn template của workspace (G2). `version` bắt đầu từ 1; `updatedOn` là ngày của phiên bản.
-    - Ngành nằm trong contracts (`templateIndustries`, 6 ngành của bộ lọc màn 17), mục tiêu là `pageGoalIds`. Mỗi ngành 2 mẫu, mục tiêu nào cũng có mẫu.
+    - Ngành nằm trong contracts (`templateIndustries`, 6 ngành của bộ lọc màn 17), mục tiêu là `pageGoalIds`. Mỗi ngành 2 mẫu, mục tiêu nào cũng có mẫu. Sửa ngày 2026-12-02 (ADR-037): 10 ngành, mỗi ngành ít nhất một mẫu.
     - Mỗi mẫu có một nhịp màu (`PageStyle` của S6) thay cho color scheme ghi tay. Ảnh thu nhỏ và preview vẽ bằng theme của site chọn ở "Tạo trang cho" (ADR-004); không có site thì theme mặc định.
     - Nút của thanh điều hướng và nút chính của Hero dẫn tới form của trang, không có form thì tới "Gọi / Zalo nhanh", như blueprint (ADR-016).
     - Helper chữ mẫu (`benefit`, `faq`, `testimonial`, `SampleSection`) tách ra `sample-sections.ts`, dùng chung với blueprint, không export khỏi package.
@@ -2556,14 +2563,18 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
   - **Template:** mẫu hệ thống có phong cách theo ngành. Template của workspace mang `motion` trong composition của nó. Áp mẫu vào bản nháp thay cả `motion`, hoàn tác được.
   - **Ngành và phong cách** (nhãn "Hợp ngành", gợi ý của AI):
 
-    | Ngành           | Hợp ngành           |
-    | --------------- | ------------------- |
-    | Nha khoa & y tế | Tinh tế, Mượt mà    |
-    | Spa & làm đẹp   | Sang trọng, Tinh tế |
-    | Giáo dục        | Năng động, Mượt mà  |
-    | Bất động sản    | Sang trọng, Mượt mà |
-    | Nhà hàng & F&B  | Vui tươi, Năng động |
-    | Thể hình        | Năng động, Vui tươi |
+    | Ngành               | Hợp ngành           |
+    | ------------------- | ------------------- |
+    | Nha khoa & y tế     | Tinh tế, Mượt mà    |
+    | Spa & làm đẹp       | Sang trọng, Tinh tế |
+    | Giáo dục            | Năng động, Mượt mà  |
+    | Bất động sản        | Sang trọng, Mượt mà |
+    | Nhà hàng & F&B      | Vui tươi, Năng động |
+    | Thể hình            | Năng động, Vui tươi |
+    | Nội thất & xây dựng | Sang trọng, Mượt mà |
+    | Ô tô & xe           | Năng động, Mượt mà  |
+    | Dịch vụ tại nhà     | Tinh tế, Mượt mà    |
+    | Du lịch & lưu trú   | Mượt mà, Vui tươi   |
 
     Nhãn chỉ hiện khi biết ngành: trang tạo từ mẫu hệ thống.
 - **Editor (lát M3, màn 37–39):**
@@ -3423,6 +3434,38 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
   - **Đề xuất mua:** `POST …/marketplace/items/:itemId/suggestions` trả 200 cả lần đầu lẫn lặp (`alreadySuggested`); 403 cho người có `billing.manage`; 409 `item_free` cho mẫu miễn phí (không gửi email); 503 `suggestion_not_sent` khi email lỗi, thông báo được nhả để hỏi lại. Mở cho mọi vai trò, kể cả thành viên chỉ một số site và workspace chỉ đọc. Chi tiết mẫu có `suggested`, cờ riêng của người xem. `marketplaceItemIdSchema` tối đa 50 ký tự để key email dài nhất vừa 128 ký tự của plp-mailer.
   - **Ngoài hệ thống:** chủ sở hữu quyết ngày 2026-11-22: hoàn tiền thực hiện ngoài hệ thống không thu hồi giấy phép; workspace giữ mẫu (cách thuận tiện nhất cho khách). Không có thay đổi code.
 
+### ADR-037 — Thư viện mẫu v2: chữ mẫu dùng được, kiểm tra câu quảng cáo, ngành mới
+
+- **Date:** 2026-12-02 · **Status:** Accepted cho đợt A; đợt B và C là đề xuất, mỗi lát chốt bằng một lần bổ sung ADR này.
+- **Context:**
+  - Chủ sản phẩm yêu cầu ngày 2026-12-02: tối ưu template trước, thêm nhiều mẫu miễn phí. Đề xuất và nghiên cứu nằm ở tài liệu "PLP · Tối ưu template" (artifact của chủ sản phẩm).
+  - 12 mẫu hệ thống (ADR-030) đúng về kỹ thuật nhưng nghèo về hình thức: không có ảnh; 12/12 dòng mô tả của Hero và 20/23 câu trả lời FAQ là câu hướng dẫn ("Một hai câu về…", "Ghi rõ…"); khối Lợi ích dạng lưới ở 11/12 mẫu, chưa mẫu nào dùng Số liệu nổi bật, Logo đối tác, dải CTA hay Hero ảnh nền, nên ảnh thu nhỏ gần như giống nhau; có câu hứa kết quả ("tự tin giao tiếp sau 6 tháng") và cảm nhận khách viết sẵn như lời khách thật.
+  - Luật Quảng cáo 16/2012 (Điều 8) cấm "nhất", "duy nhất", "số một" khi không có tài liệu chứng minh, cấm thông tin gây nhầm lẫn và dùng hình ảnh, lời nói của cá nhân khi chưa được đồng ý; Luật 75/2025 và Nghị định 342/2025 (hiệu lực 15/02/2026) siết thêm quảng cáo khám chữa bệnh và mỹ phẩm. Đây là tóm tắt, chưa qua luật sư (§6).
+- **Decision (đợt A):**
+  - **Chữ mẫu là nội dung dùng được gần như ngay.** Không còn câu hướng dẫn; phần riêng của doanh nghiệp nằm trong ngoặc vuông (`[Tên phòng khám]`, `[Quận]`, `[ngày]`). Mọi chữ vẫn là chữ mẫu (`samplePaths`), nên checklist vẫn nhắc thay như ADR-030.
+    - Không hứa kết quả, không từ tuyệt đối, không so sánh với đối thủ, không gắn danh nghĩa y tế cho spa.
+    - Cảm nhận khách là khung chờ lời thật ("[Cảm nhận thật của khách, có đồng ý đăng]"), không bao giờ là lời khách bịa.
+    - Câu trả lời FAQ nói điều doanh nghiệp thường trả lời, phần số liệu để trong ngoặc vuông.
+    - Nút nói khách nhận được gì ("Nhận báo giá sơ bộ", "Giữ chỗ học thử").
+  - **Mẫu y tế và thẩm mỹ không có khối Trước & sau.** `spa-dat-lich` bỏ khối này; người dùng vẫn tự thêm được, với ghi chú "Kết quả có thể khác nhau" của section.
+  - **Nút của dải CTA** (`cta_band`) cũng dẫn tới section liên hệ của mẫu, như nút của thanh điều hướng và Hero, để không mẫu nào mở ra đã có lỗi chặn "chưa có nơi đưa tới".
+  - **Kiểm tra mới `claim_review` (cảnh báo):** một mục cho mỗi section có chữ hiển thị chứa cụm từ rủi ro: "nhất" sau một tính từ khen ("tốt nhất", "rẻ nhất", "uy tín nhất"…), "duy nhất", "số 1", "số một", "hàng đầu", "100%", "cam kết", "đảm bảo", "vĩnh viễn", "tuyệt đối", "khỏi hẳn", "dứt điểm", "không đau". Khớp theo cả từ, không phân biệt hoa thường, có dấu. Chỉ là cảnh báo: doanh nghiệp có thể có tài liệu chứng minh. Danh sách và cách khớp là hàm thuần `riskyClaimsIn` của `@plp/sections/schema`, để editor dùng lại sau.
+  - **Bốn ngành mới** trong `templateIndustries`, sau 6 ngành cũ: `interior_construction` (Nội thất & xây dựng), `automotive` (Ô tô & xe), `home_services` (Dịch vụ tại nhà), `travel` (Du lịch & lưu trú). Mỗi ngành có phong cách chuyển động "Hợp ngành" (ADR-032) và từ khóa cho gợi ý của AI.
+  - **12 mẫu cũ lên phiên bản 3** với chữ mới; `id`, tên và nhãn section của board 18 giữ nguyên.
+  - **7 mẫu mới** chỉ dùng section và variant đã có: "Gọi thợ trong ngày" (`home_services`, thu lead), "Nhận báo giá thiết kế nội thất" (`interior_construction`, thu lead), "Đăng ký lái thử" (`automotive`, sự kiện), "Workshop kỹ năng cuối tuần" (`education`, sự kiện), "Hội thảo du học" (`education`, sự kiện), "Nhận bảng giá căn hộ" (`real_estate`, thu lead), "Tour Tết trọn gói" (`travel`, ưu đãi).
+  - Luật "mỗi ngành 2 mẫu" của lát G1 thành **mỗi ngành ít nhất một mẫu, mục tiêu nào cũng có mẫu**.
+- **Đề xuất cho đợt B và C** (chưa chốt):
+  - 6 section mới (`offer`, `pricing`, `team`, `credentials`, `location`, `gallery`) và các variant `quick_contact: sticky_bar`, `lead_form: multi_step | with_choice`, `hero: form | stacked | statement`, `navbar: announcement`, `footer: legal`.
+  - Theme preset mới, mỗi mẫu có theme gợi ý (đổi quy tắc "theme thuộc site" của ADR-004, ADR-030).
+  - Form có 1–3 câu hỏi lựa chọn (sửa ADR-016), ảnh mẫu có giấy phép cấp lại cho khách (sửa ADR-012, ADR-030), khối giấy phép bắt buộc với ngành y tế (bổ sung ADR-006).
+- **Reason:**
+  - Template chỉ ghi vào bản nháp và mẫu hệ thống nằm trong code (ADR-030), nên đợt A không đổi bất biến nào: chỉ thêm dữ liệu, một mục cảnh báo và bốn giá trị enum.
+  - Một mẫu mở ra là một lời khuyên về cách viết; mẫu không được dạy khách viết câu mà luật cấm.
+- **Consequences:**
+  - Thư viện có 19 mẫu hệ thống; số đếm ở test của admin, API và E2E đổi theo.
+  - `CheckItem.code` thêm `claim_review`; màn 05 hiện nó như mọi cảnh báo, bỏ qua được theo từng mục.
+  - Trang đã tạo từ phiên bản cũ của mẫu không đổi (ADR-030); người đang xem phiên bản 2 nhận 409 `template_changed` như mọi lần đổi phiên bản.
+
 ---
 
 ## 5. Lát cắt giao hàng
@@ -3598,6 +3641,21 @@ MP2 đi trước MP3: giấy phép miễn phí đủ để làm và kiểm thử
 6. Tạo site thứ hai → tạo trang từ cùng mẫu (giấy phép phủ mọi site), không mua lại.
 
 Đã chạy xanh ngày 2026-11-22 ở `tests/e2e/specs/marketplace-chain.spec.ts` ("Hoàn thành Marketplace", 6 `test.step`); mẫu trả phí của chuỗi là "Mở bán dự án căn hộ" vì mẫu Spa có kiểm tra chặn khi xuất bản.
+
+**Thư viện mẫu v2** (chủ sản phẩm yêu cầu ngày 2026-12-02, ADR-037):
+
+| Lát  | Nội dung                                                                                                                       | Màn        | Trạng thái |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------ | ---------- | ---------- |
+| TP0  | ADR-037, bổ sung ADR-006, 030, 032                                                                                             | —          | Xong       |
+| TP1  | Chữ mẫu dùng được cho 12 mẫu (phiên bản 3), bỏ Trước & sau ở mẫu thẩm mỹ, nút dải CTA dẫn tới liên hệ, kiểm tra `claim_review` | 17, 18, 05 | Chưa làm   |
+| TP2  | Bốn ngành mới, 7 mẫu mới chỉ dùng section đã có                                                                                | 17, 18     | Chưa làm   |
+| TP3+ | Section, variant, theme preset, ảnh mẫu và mẫu của đợt B, C: mỗi lát bổ sung ADR-037 trước                                     | —          | Chưa làm   |
+
+**Hoàn thành đợt A** khi một E2E chạy xanh toàn bộ chuỗi:
+
+1. Thư viện template có 19 mẫu hệ thống; lọc ngành "Nội thất & xây dựng" ra "Nhận báo giá thiết kế nội thất".
+2. Tạo trang từ mẫu đó: Hero, dải CTA và thanh điều hướng dẫn tới form; không còn câu hướng dẫn.
+3. Sửa tiêu đề Hero thành câu có "tốt nhất" → màn 05 có cảnh báo `claim_review`; bỏ qua cảnh báo đó cùng các cảnh báo chữ mẫu → xuất bản được.
 
 ## 6. Trước khi phát hành
 
