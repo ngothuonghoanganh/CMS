@@ -92,9 +92,12 @@ export class Editor {
   }
 }
 
-/** Uploads the clinic image with a description into the image field inside `scope`. */
+/**
+ * Uploads the clinic image with a description into the image field inside `scope`: an empty frame
+ * ("Chọn ảnh") or one holding an image, such as a template's sample image ("Thay ảnh").
+ */
 export async function uploadImageInto(page: Page, scope: Locator, alt: string): Promise<void> {
-  await scope.getByRole('button', { name: 'Chọn ảnh' }).click();
+  await scope.getByRole('button', { name: /^(Chọn|Thay) ảnh$/ }).click();
   const picker = page.getByRole('dialog', { name: 'Chọn ảnh' });
   await picker.getByLabel('Tệp ảnh').setInputFiles(clinicImage);
   await picker
