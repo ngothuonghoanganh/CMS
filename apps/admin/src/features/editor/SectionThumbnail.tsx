@@ -212,6 +212,56 @@ const layouts = {
     blk('44%', 14, 'accent', 99),
   ],
   branches: [blk('29%', 50, 'white', 6), blk('29%', 50, 'white', 6), blk('29%', 50, 'white', 6)],
+  teamCards: [
+    blk('50%', 7, 'dark'),
+    blk('100%', 0),
+    blk('29%', 40, 'light', 6),
+    blk('29%', 40, 'light', 6),
+    blk('29%', 40, 'light', 6),
+    blk('100%', 0),
+    blk('29%', 5, 'dark'),
+    blk('29%', 5, 'dark'),
+    blk('29%', 5, 'dark'),
+  ],
+  teamFeatured: [
+    blk('40%', 64, 'light', 6),
+    blk('50%', 8, 'dark'),
+    blk('100%', 0),
+    blk('29%', 12, 'white', 4),
+    blk('29%', 12, 'white', 4),
+    blk('29%', 12, 'white', 4),
+  ],
+  badges: [
+    blk('50%', 7, 'dark'),
+    blk('100%', 0),
+    blk('20%', 28, 'white', 6),
+    blk('20%', 28, 'white', 6),
+    blk('20%', 28, 'white', 6),
+    blk('20%', 28, 'white', 6),
+    blk('100%', 0),
+    blk('30%', 12, 'accent', 99),
+  ],
+  licenseStrip: [blk('100%', 14, 'white', 4), blk('100%', 0), blk('60%', 5)],
+  galleryGrid: [
+    blk('29%', 30, 'light', 4),
+    blk('29%', 30, 'light', 4),
+    blk('29%', 30, 'light', 4),
+    blk('29%', 30, 'light', 4),
+    blk('29%', 30, 'light', 4),
+    blk('29%', 30, 'light', 4),
+  ],
+  galleryCarousel: [
+    blk('40%', 7, 'dark'),
+    blk('100%', 0),
+    blk('40%', 56, 'light', 6),
+    blk('40%', 56, 'light', 6),
+    blk('12%', 56, 'light', 6),
+  ],
+  galleryBento: [
+    blk('60%', 64, 'light', 6),
+    blk('30%', 30, 'light', 6),
+    blk('30%', 30, 'light', 6),
+  ],
 } satisfies Record<string, Block[]>;
 
 function layoutOf(type: SectionType, variant: string): Block[] {
@@ -268,6 +318,16 @@ function layoutOf(type: SectionType, variant: string): Block[] {
       return variant === 'sticky_bar' ? layouts.stickyBar : layouts.quick;
     case 'location':
       return variant === 'branches' ? layouts.branches : layouts.locationOne;
+    case 'team':
+      return variant === 'featured' ? layouts.teamFeatured : layouts.teamCards;
+    case 'credentials':
+      return variant === 'license_strip' ? layouts.licenseStrip : layouts.badges;
+    case 'gallery':
+      return variant === 'carousel'
+        ? layouts.galleryCarousel
+        : variant === 'bento'
+          ? layouts.galleryBento
+          : layouts.galleryGrid;
     case 'cta_band':
       return layouts.ctaBand;
     case 'footer':

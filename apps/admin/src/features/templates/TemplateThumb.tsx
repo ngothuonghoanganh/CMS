@@ -253,6 +253,42 @@ function bandContent({ type, variant }: TemplateSection): ReactNode {
           <span className={styles.media} />
         </span>
       );
+    case 'team':
+      return variant === 'featured' ? (
+        <span className={styles.split}>
+          <span className={styles.media} />
+          <Lines widths={['60%', '80%', '50%']} />
+        </span>
+      ) : (
+        <span className={styles.stack}>
+          <Lines widths={['40%']} center />
+          {cards(3, <span className={styles.media} />)}
+        </span>
+      );
+    case 'credentials':
+      return variant === 'license_strip' ? (
+        <span className={styles.row}>
+          {Array.from({ length: 3 }, (_value, index) => (
+            <span key={index} className={styles.text} style={{ width: '26%' }} />
+          ))}
+        </span>
+      ) : (
+        <span className={styles.stack}>
+          <Lines widths={['44%']} center />
+          {cards(4)}
+        </span>
+      );
+    case 'gallery':
+      return (
+        <span className={styles.stack}>
+          <Lines widths={['36%']} center />
+          <span className={styles.row}>
+            {Array.from({ length: variant === 'carousel' ? 3 : 4 }, (_value, index) => (
+              <span key={index} className={styles.media} />
+            ))}
+          </span>
+        </span>
+      );
     case 'faq':
       return (
         <span className={styles.stack}>

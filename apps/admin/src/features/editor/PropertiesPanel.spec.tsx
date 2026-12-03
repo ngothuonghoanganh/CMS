@@ -391,6 +391,19 @@ describe('PropertiesPanel', () => {
     expect(zalo.getByText('Nhập số trước khi xuất bản.')).toBeInTheDocument();
   });
 
+  it('asks for the source of a rating once a rating is entered (ADR-038)', async () => {
+    const user = userEvent.setup();
+    const store = makeStore();
+    store.getState().addSection('credentials', 'badges', 2);
+    renderEditor(<PropertiesPanel />, { store });
+    const source = within(fieldBox('ratingSource'));
+    expect(source.queryByText('Cần nhập trước khi xuất bản.')).toBeNull();
+    await user.type(within(fieldBox('rating')).getByLabelText(/^Điểm đánh giá/), '4,9/5');
+    expect(source.getByText('Cần nhập trước khi xuất bản.')).toBeInTheDocument();
+    await user.type(source.getByLabelText(/^Nguồn của điểm/), '1.200 đánh giá trên Google');
+    expect(source.queryByText('Cần nhập trước khi xuất bản.')).toBeNull();
+  });
+
   it('names a partner logo by its description, the partner name', async () => {
     const user = userEvent.setup();
     const store = makeStore();

@@ -14,7 +14,14 @@ function TextControl({ section, field, path }: ControlProps<Extract<LeafField, {
   const store = useEditorStoreApi();
   const raw = getAtPath(section.content, path);
   const value = typeof raw === 'string' ? raw : '';
-  const missing = field.required === true && value.trim() === '';
+  // A field required with a sibling (a rating's source) asks for a value once the sibling has one.
+  const sibling =
+    field.requiredWith === undefined
+      ? undefined
+      : getAtPath(section.content, [...path.split('.').slice(0, -1), field.requiredWith].join('.'));
+  const required =
+    field.required === true || (typeof sibling === 'string' && sibling.trim() !== '');
+  const missing = required && value.trim() === '';
   const commonProps = {
     value,
     maxLength: field.maxLength,
@@ -32,7 +39,7 @@ function TextControl({ section, field, path }: ControlProps<Extract<LeafField, {
         label={field.label}
         labelNote={sampleNote(section, path)}
         help={field.help}
-        required={field.required}
+        required={required}
         warning={missing ? 'Cần nhập trước khi xuất bản.' : undefined}
         counter={{ length: value.length, max: field.maxLength }}
       >
