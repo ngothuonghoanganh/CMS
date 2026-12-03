@@ -7,6 +7,7 @@ import {
   type LinkKind,
   linkKindLabels,
   linkSchema,
+  mapsLinkSchema,
   phoneSchema,
 } from '@plp/contracts';
 import {
@@ -30,8 +31,9 @@ function firstIssue(result: { success: boolean; error?: { issues: { message: str
   return result.success ? null : (result.error?.issues[0]?.message ?? 'Giá trị không hợp lệ');
 }
 
-function validateUrl(url: string): string | null {
-  return firstIssue(linkSchema.safeParse({ kind: 'url', url }));
+function validateUrl(url: string, rule: CtaField['urlRule']): string | null {
+  const schema = rule === 'google_maps' ? mapsLinkSchema : linkSchema;
+  return firstIssue(schema.safeParse({ kind: 'url', url }));
 }
 
 function validatePhone(phone: string): string | null {
@@ -64,6 +66,11 @@ export function CtaControl({ section, field, path }: ControlProps<CtaField>) {
     });
 
   function setLink(next: Link) {
+    // A button that names itself ("Chỉ đường") gets its label with its first link.
+    if (field.defaultLabel !== undefined && !isCtaUsed(cta) && isLinkComplete(next)) {
+      store.getState().updateContent(section.id, path, { label: field.defaultLabel, link: next });
+      return;
+    }
     store.getState().updateContent(section.id, linkPath, next);
   }
 
@@ -213,13 +220,14 @@ export function CtaControl({ section, field, path }: ControlProps<CtaField>) {
         ) : null}
         {link.kind === 'url' ? (
           <CommittedInput
-            label="Đường dẫn"
+            label={field.urlRule === 'google_maps' ? 'Link Google Maps' : 'Đường dẫn'}
+            help={field.help}
             type="url"
             inputMode="url"
             mono
-            placeholder="https://"
+            placeholder={field.urlRule === 'google_maps' ? 'https://maps.app.goo.gl/…' : 'https://'}
             value={link.url}
-            validate={validateUrl}
+            validate={(url) => validateUrl(url, field.urlRule)}
             onCommit={(url) => {
               setLink({ kind: 'url', url });
             }}

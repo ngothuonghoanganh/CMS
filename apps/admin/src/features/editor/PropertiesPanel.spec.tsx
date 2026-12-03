@@ -554,4 +554,73 @@ describe('PropertiesPanel styles', () => {
     expect(css.has('.variant:hover')).toBe(false);
     expect(css.has(".variant:not([aria-disabled='true']):hover")).toBe(true);
   });
+  describe('dates, numbers and map links (ADR-038)', () => {
+    function addAndSelect(
+      store: ReturnType<typeof makeStore>,
+      type: 'offer' | 'location',
+      variant: string,
+    ): string {
+      act(() => {
+        store.getState().addSection(type, variant, 3);
+      });
+      const id = store.getState().draft.composition.sections[3]?.id ?? '';
+      act(() => {
+        store.getState().select(id);
+      });
+      return id;
+    }
+
+    it('picks a deadline with the date input and asks for it until set', async () => {
+      const user = userEvent.setup();
+      const store = makeStore();
+      renderEditor(<PropertiesPanel />, { store });
+      const offer = addAndSelect(store, 'offer', 'deadline');
+      const box = within(fieldBox('deadline'));
+      const input = box.getByLabelText(/^Hạn chót/);
+      expect(input).toHaveAttribute('type', 'date');
+      expect(box.getByText('Cần chọn trước khi xuất bản.')).toBeInTheDocument();
+      await user.type(input, '2026-12-31');
+      expect(getAtPath(sectionById(store, offer).content, 'deadline')).toBe('2026-12-31');
+      expect(box.queryByText('Cần chọn trước khi xuất bản.')).toBeNull();
+      // The places of "Số suất có hạn" are not asked for here.
+      expect(document.querySelector('[data-field-path="slots"]')).toBeNull();
+    });
+
+    it('takes whole numbers in range for the places, and an empty input clears them', async () => {
+      const user = userEvent.setup();
+      const store = makeStore();
+      renderEditor(<PropertiesPanel />, { store });
+      const offer = addAndSelect(store, 'offer', 'slots');
+      const input = within(fieldBox('slots')).getByLabelText(/^Số suất còn lại/);
+      await user.type(input, '2,5{Enter}');
+      expect(screen.getByText('Nhập số nguyên từ 1 đến 9999.')).toBeInTheDocument();
+      expect(getAtPath(sectionById(store, offer).content, 'slots')).toBeNull();
+      await user.clear(input);
+      await user.type(input, '20{Enter}');
+      expect(getAtPath(sectionById(store, offer).content, 'slots')).toBe(20);
+      await user.clear(input);
+      await user.tab();
+      expect(getAtPath(sectionById(store, offer).content, 'slots')).toBeNull();
+    });
+
+    it('takes only a Google Maps link for "Chỉ đường", and names the button with it', async () => {
+      const user = userEvent.setup();
+      const store = makeStore();
+      renderEditor(<PropertiesPanel />, { store });
+      const place = addAndSelect(store, 'location', 'map_hours');
+      const list = within(fieldBox('items'));
+      await user.click(list.getByRole('button', { name: /^Địa điểm 1/ }));
+      const link = within(fieldBox('items.0.directions.link')).getByLabelText(/^Link Google Maps/);
+      await user.type(link, 'https://example.com/map{Enter}');
+      expect(
+        screen.getByText('Link bản đồ phải là link https của Google Maps'),
+      ).toBeInTheDocument();
+      await user.clear(link);
+      await user.type(link, 'https://maps.app.goo.gl/abc123{Enter}');
+      expect(getAtPath(sectionById(store, place).content, 'items.0.directions')).toEqual({
+        label: 'Chỉ đường',
+        link: { kind: 'url', url: 'https://maps.app.goo.gl/abc123' },
+      });
+    });
+  });
 });
