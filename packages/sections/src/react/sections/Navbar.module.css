@@ -305,18 +305,10 @@ a.stripItem {
     white-space: nowrap;
   }
 
-  /* "Logo giữa": the logo in the middle, the button on the right. */
-  .centered {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    grid-template-areas:
-      '. brand actions'
-      'chips chips chips';
-  }
-
-  .centered .actions {
-    justify-self: end;
-  }
-
+  /*
+   * "Logo giữa" keeps the logo on the left on phones: a centred logo leaves the button and ☰
+   * less than half the width, and a long brand name would run under them.
+   */
   .stripAddress {
     display: none;
   }

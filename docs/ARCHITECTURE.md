@@ -3626,7 +3626,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
 - **Decision:**
   - **Bốn variant mới của `navbar`:**
     - `menu` "Logo · menu · nút": 2–5 link tới section trong trang.
-    - `centered` "Logo giữa": cũng 2–5 link, chia hai bên logo; trên điện thoại logo ở giữa.
+    - `centered` "Logo giữa": cũng 2–5 link, chia hai bên logo; trên điện thoại logo về bên trái như `menu` (logo giữa để lại cho nút và ☰ chưa tới nửa bề ngang, tên dài sẽ chạy dưới chúng).
     - `overlay` "Trong suốt trên Hero": header nằm trên ảnh của Hero `background`, chữ trắng, có nền của scheme khi cuộn; Hero đó tràn hết bề ngang. Chỉ khi Hero đã có ảnh: chữ trắng giữ AA nhờ lớp phủ tối của ảnh. Section ngay sau không phải Hero `background` có ảnh thì header được vẽ như `menu`, và panel nói lý do. Trên canvas header luôn vẽ như `menu` (mỗi section nằm trong khung riêng); xem trước và trang live mới trong suốt. Không thêm mã kiểm tra mới.
     - `info_strip` "Dải thông tin": một dải hotline, giờ mở cửa, địa chỉ ngắn phía trên logo, menu và nút. Trên điện thoại dải chỉ còn hotline và giờ.
   - **Field mới của `navbar`, đều `.optional()`, không `.default()`** (hash Marketplace, ADR-036; như `announcement` của Mốc 1):
@@ -3837,7 +3837,7 @@ MP2 đi trước MP3: giấy phép miễn phí đủ để làm và kiểm thử
 | TP7b | Section `team`, `credentials`, `gallery` (Mốc 2)                                                                                | 04, 03     | Xong       |
 | TP8  | Ảnh mẫu minh họa (Mốc 2)                                                                                                        | 03, 05     | Xong       |
 | TP9  | 12 mẫu đợt B (Mốc 2)                                                                                                            | 17, 18     | Xong       |
-| TH1  | Thanh điều hướng nhiều kiểu: `menu`, `centered`, `overlay`, `info_strip`, dính khi cuộn, menu trên điện thoại (ADR-039)         | 04, 03, 09 | Chưa làm   |
+| TH1  | Thanh điều hướng nhiều kiểu: `menu`, `centered`, `overlay`, `info_strip`, dính khi cuộn, menu trên điện thoại (ADR-039)         | 04, 03, 09 | Xong       |
 
 **Hoàn thành đợt A** khi một E2E chạy xanh toàn bộ chuỗi:
 
