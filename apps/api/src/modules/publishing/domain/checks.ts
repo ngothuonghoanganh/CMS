@@ -18,8 +18,10 @@ import {
 import {
   type AnySectionDefinition,
   collectLeaves,
+  formatDeadline,
   getSectionDefinition,
   isCtaUsed,
+  isOfferExpired,
   isLinkComplete,
   type LeafOccurrence,
   leadFormSectionOf,
@@ -57,6 +59,8 @@ export interface ChecksInput {
   leadDestinationReady: boolean;
   /** The site's primary address, read once for every page of a request (ADR-006, ADR-022). */
   address: SiteAddressCheck;
+  /** When the checks run: an offer past its deadline then warns (ADR-038). */
+  now: Date;
 }
 
 /**
@@ -224,11 +228,20 @@ function sectionTarget(section: SectionInstance, fieldPath: string | null): Chec
   return { kind: 'section', sectionId: section.id, fieldPath };
 }
 
-function checkTextLeaf(findings: Findings, context: SectionContext, leaf: LeafOccurrence): void {
+/** A required text, date or number with nothing in it: empty text, no day, no number. */
+function checkRequiredLeaf(
+  findings: Findings,
+  context: SectionContext,
+  leaf: LeafOccurrence,
+): void {
   if (!leaf.field.required) {
     return;
   }
-  if (typeof leaf.value === 'string' && leaf.value.trim() !== '') {
+  const filled =
+    leaf.field.kind === 'number'
+      ? typeof leaf.value === 'number'
+      : typeof leaf.value === 'string' && leaf.value.trim() !== '';
+  if (filled) {
     return;
   }
   const place = placeOf(context, leaf.path);
@@ -238,6 +251,26 @@ function checkTextLeaf(findings: Findings, context: SectionContext, leaf: LeafOc
     sectionTarget(context.section, leaf.path),
     capitalize(`${place} chưa có ${lower(leaf.field.label)}`),
     REQUIRED_DESCRIPTION,
+  );
+}
+
+/**
+ * A date after which the content ends (an offer's deadline), already past: the live page will
+ * show the offer as ended at once (ADR-038). A warning, since the owner may publish it on purpose.
+ */
+function checkEndsLeaf(findings: Findings, context: SectionContext, leaf: LeafOccurrence): void {
+  if (leaf.field.kind !== 'date' || leaf.field.ends !== true || typeof leaf.value !== 'string') {
+    return;
+  }
+  if (!isOfferExpired(leaf.value, context.input.now.getTime())) {
+    return;
+  }
+  findings.add(
+    'warning',
+    'offer_expired',
+    sectionTarget(context.section, leaf.path),
+    `Ưu đãi ở ${placeOf(context, leaf.path)} đã hết hạn ngày ${formatDeadline(leaf.value)}`,
+    'Trang live sẽ báo ưu đãi đã kết thúc và ẩn nút. Đổi hạn chót nếu ưu đãi vẫn còn.',
   );
 }
 
@@ -452,7 +485,12 @@ function checkSection(findings: Findings, context: SectionContext): void {
   for (const leaf of leaves) {
     switch (leaf.field.kind) {
       case 'text':
-        checkTextLeaf(findings, context, leaf);
+      case 'number':
+        checkRequiredLeaf(findings, context, leaf);
+        break;
+      case 'date':
+        checkRequiredLeaf(findings, context, leaf);
+        checkEndsLeaf(findings, context, leaf);
         break;
       case 'cta':
         checkCtaLeaf(findings, context, leaf);
