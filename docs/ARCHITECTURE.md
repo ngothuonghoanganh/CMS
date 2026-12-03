@@ -177,7 +177,7 @@ Mọi agent và contributor đọc `AGENTS.md` rồi đọc tài liệu này tr�
    - Màn 08: "Thêm tên miền".
    - Màn 02: "Duyệt thư viện mẫu", AI.
    - **MVP B mở lại:** ba mục sidebar, lead 7 ngày và mục checklist "Chọn nơi nhận lead" ở màn 01, nhóm Form ở màn 04, lỗi nơi nhận lead ở màn 05. Vẫn ẩn: "Form + bản đồ" ở màn 04, "Section đã lưu", và các nơi nhận Google Sheets, Meta ở màn 10.
-   - **ADR-038 Mốc 2 mở lại** nhóm "Ưu đãi & bảng giá" ở màn 04 (lát TP7a). `location` chỉ có link Google Maps, không nhúng bản đồ, nên không phải "Form + bản đồ".
+   - **ADR-038 Mốc 2 mở lại** nhóm "Ưu đãi & bảng giá" ở màn 04 (lát TP7a). `location` chỉ có link Google Maps, không nhúng bản đồ, nên không phải "Form + bản đồ". Lát TP7b thêm hai nhóm mới: "Đội ngũ & uy tín" và "Hình ảnh".
 10. **Theme preset:** mỗi preset có 4 color scheme (Sáng, Nhạt/"Bạc hà", Thương hiệu, Tối), tất cả qua test AA. Site có logo và ảnh chia sẻ mặc định.
 
 ---
@@ -3561,6 +3561,11 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
     - AI không viết giá trị và điều kiện của ưu đãi, quà tặng, giá, đơn vị, điều khoản trả góp, chú thích bảng giá, và mọi thông tin của địa điểm (ADR-031).
   - **`gallery`: thư viện ảnh.** Variant `grid`, `carousel` (cuộn ngang bằng CSS scroll-snap, dùng được bằng bàn phím, không JavaScript), `bento`.
     - Ảnh (3–12): mỗi ảnh có mô tả riêng (alt cho đúng lần dùng đó) và chú thích tùy chọn.
+  - **Chi tiết khi làm (TP7b, 2026-12-03):**
+    - Field có thêm `requiredWith`: field bắt buộc khi field anh em (cùng mục danh sách, hoặc cùng cấp nội dung) có giá trị. `credentials.ratingSource` dùng `requiredWith: 'rating'`; thiếu nguồn thì chặn xuất bản ("Section “Giấy phép & chứng nhận” chưa có nguồn của điểm") và panel cảnh báo ngay.
+    - Hai nhóm mới ở màn 04: "Đội ngũ & uy tín" (`team`, `credentials`) và "Hình ảnh" (`gallery`). `team:cards` cần từ 2 người; `credentials:license_strip` ẩn tiêu đề và logo.
+    - Trên trang live, ảnh gallery chưa chọn không được vẽ; carousel là `ul` có `tabindex="0"` và nhãn "…, cuộn ngang".
+    - AI không viết người, giấy phép, điểm đánh giá hay ảnh (ADR-031); chỉ viết tiêu đề và câu mở đầu.
   - **Mỗi section mới** có component chung cho admin và renderer, chỉ dùng biến theme và color scheme đã kiểm AA. Mỗi section có ảnh thu nhỏ ở "Thêm section" và trong `TemplateThumb`, và qua mọi test `render.spec.tsx` như section cũ.
   - **Ảnh mẫu (TP8).** Là minh họa PLP tự vẽ (SVG trong repo), không có người, chỉ cho trang làm trên PLP. Không dùng ảnh của Unsplash, Pexels, Envato hay Freepik. Ảnh AI chỉ được dùng khi có cam kết bồi thường, và chỉ cho đồ vật hoặc không gian.
     - Mỗi ảnh được vẽ thành WebP lúc build bằng `sharp` (dependency sẵn có), và nằm trong storage ở `public/system/samples/`. SVG không bao giờ được phục vụ (ADR-012).
@@ -3786,7 +3791,7 @@ MP2 đi trước MP3: giấy phép miễn phí đủ để làm và kiểm thử
 | TP5  | Variant phong cách: hero chữ lớn, bento, "Bạn đang gặp…?", số lớn, câu chuyện, thanh ưu đãi, thanh dính đáy, chân trang pháp lý | 04, 03     | Xong       |
 | TP6  | 12 mẫu phong cách quốc gia                                                                                                      | 17, 18     | Xong       |
 | TP7a | Section `offer`, `pricing`, `location`, field `date` và `number`, kiểm tra `offer_expired`, đếm ngược ở renderer (Mốc 2)        | 04, 03, 09 | Xong       |
-| TP7b | Section `team`, `credentials`, `gallery` (Mốc 2)                                                                                | 04, 03     | Chưa làm   |
+| TP7b | Section `team`, `credentials`, `gallery` (Mốc 2)                                                                                | 04, 03     | Xong       |
 | TP8  | Ảnh mẫu minh họa (Mốc 2)                                                                                                        | 03, 05     | Chưa làm   |
 | TP9  | 12 mẫu đợt B (Mốc 2)                                                                                                            | 17, 18     | Chưa làm   |
 
