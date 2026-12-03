@@ -20,6 +20,8 @@ export function liveRenderContext(
     images: data.assets,
     pagePaths: data.pageLinks,
     leadCapture: data.leadCapture,
+    // Pages are drawn for every request, so an offer past its deadline ends here (ADR-038).
+    now: Date.now(),
     ...(submission === 'live' && data.releaseId !== null
       ? {
           leadSubmission: {

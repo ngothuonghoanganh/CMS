@@ -1,0 +1,151 @@
+.root {
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  padding: 28px 20px;
+  border: 1px solid var(--plp-border);
+  border-radius: var(--plp-radius-card, 14px);
+  background: var(--plp-surface);
+  color: var(--plp-text);
+  text-align: center;
+}
+
+.value {
+  margin: 0;
+  color: var(--plp-heading);
+  font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
+  letter-spacing: var(--plp-heading-tracking, normal);
+  font-size: 36px;
+  line-height: max(1.1, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 700);
+}
+
+.name {
+  margin: 0;
+  color: var(--plp-heading);
+  font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
+  letter-spacing: calc(-0.01em + var(--plp-heading-tracking, 0em));
+  font-size: 22px;
+  line-height: max(1.3, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 700);
+}
+
+.slots {
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--plp-accent);
+  color: var(--plp-accent-text);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.gifts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gift {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.gift::before {
+  content: '+ ';
+  color: var(--plp-heading);
+  font-weight: 700;
+}
+
+/* The conditions stay readable beside the offer, never in fine print (ADR-038). */
+.conditions {
+  margin: 0;
+  color: var(--plp-text);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.deadline {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.countdown {
+  color: var(--plp-heading);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.deadlineDate {
+  color: var(--plp-text);
+  font-size: 15px;
+}
+
+.ended,
+.endedNote {
+  margin: 0;
+  color: var(--plp-heading);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+  margin-top: 4px;
+}
+
+/* "Số suất có hạn": a ticket, its stub cut off by a dashed line. */
+.ticket .card {
+  border-style: dashed;
+  border-width: 2px;
+}
+
+.ticket .actions {
+  padding-top: 16px;
+  border-top: 2px dashed var(--plp-border);
+}
+
+@container plp-page (width < 768px) {
+  .button {
+    flex: 1 1 auto;
+  }
+}
+
+@container plp-page (width >= 768px) {
+  .card {
+    padding: 40px 48px;
+  }
+
+  .value {
+    font-size: 48px;
+  }
+
+  .name {
+    font-size: 28px;
+    line-height: 1.25;
+  }
+
+  .button {
+    min-width: 220px;
+  }
+}

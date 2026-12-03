@@ -71,7 +71,8 @@ function withForm(data: PublicPageData): PublicPageData {
 
 describe('liveRenderContext', () => {
   it('renders published data in live mode, without any editing hook', () => {
-    const { leadSubmission, ...rest } = liveRenderContext(pageData(), 'live');
+    const before = Date.now();
+    const { leadSubmission, now, ...rest } = liveRenderContext(pageData(), 'live');
     expect(rest).toEqual({
       mode: 'live',
       site: { name: 'Smile Care', logo: LOGO },
@@ -79,6 +80,9 @@ describe('liveRenderContext', () => {
       pagePaths: { ['c'.repeat(24)]: '/uu-dai' },
       leadCapture: CAPTURE,
     });
+    // The time the page is drawn, which ends an offer past its deadline (ADR-038).
+    expect(now).toBeGreaterThanOrEqual(before);
+    expect(now).toBeLessThanOrEqual(Date.now());
     // A live page sends its form with the release it shows.
     expect(leadSubmission?.releaseId).toBe(RELEASE_ID);
   });

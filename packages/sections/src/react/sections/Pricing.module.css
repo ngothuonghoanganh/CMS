@@ -1,0 +1,195 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.heading {
+  margin: 0;
+  color: var(--plp-heading);
+  font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
+  letter-spacing: calc(-0.01em + var(--plp-heading-tracking, 0em));
+  font-size: 26px;
+  line-height: max(1.25, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 700);
+  text-align: center;
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  color: var(--plp-text);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.name {
+  margin: 0;
+  color: var(--plp-heading);
+  font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
+  letter-spacing: var(--plp-heading-tracking, normal);
+  font-size: 18px;
+  line-height: max(1.35, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 600);
+}
+
+.price {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.amount {
+  color: var(--plp-heading);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  color: var(--plp-muted);
+  font-size: 15px;
+}
+
+.includes {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.points {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Plans and installments: cards, the featured one outlined in the accent. */
+.plans .item {
+  padding: 24px 20px;
+  border: 1px solid var(--plp-border);
+  border-radius: var(--plp-radius-card, 14px);
+  background: var(--plp-surface);
+}
+
+.plans .featured {
+  border: 2px solid var(--plp-accent);
+}
+
+.badge {
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--plp-accent);
+  color: var(--plp-accent-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* A list or a menu: one row per service, the price at the end of the row. */
+.list .item {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--plp-border);
+}
+
+.list .head {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.list .price {
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.list .amount {
+  font-size: 18px;
+}
+
+.terms {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--plp-border);
+}
+
+.term {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.term dt {
+  color: var(--plp-muted);
+}
+
+.term dd {
+  margin: 0;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The total cost reads as clearly as the price per period (ADR-038). */
+.total dt,
+.total dd {
+  color: var(--plp-heading);
+  font-weight: 700;
+}
+
+.note {
+  margin: 0;
+  color: var(--plp-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+}
+
+@container plp-page (width >= 768px) {
+  .heading {
+    font-size: 32px;
+  }
+
+  .plans .items {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .list .items {
+    max-width: 760px;
+    margin-inline: auto;
+    width: 100%;
+  }
+}

@@ -1,0 +1,127 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.heading {
+  margin: 0;
+  color: var(--plp-heading);
+  font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
+  letter-spacing: calc(-0.01em + var(--plp-heading-tracking, 0em));
+  font-size: 26px;
+  line-height: max(1.25, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 700);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  color: var(--plp-text);
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--plp-radius-image, 12px);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.name {
+  margin: 0;
+  color: var(--plp-heading);
+  font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
+  letter-spacing: var(--plp-heading-tracking, normal);
+  font-size: 18px;
+  line-height: max(1.35, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 600);
+}
+
+.address {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.hours {
+  margin: 0;
+  color: var(--plp-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.phone {
+  margin: 0;
+  font-size: 16px;
+}
+
+.phone a {
+  color: var(--plp-link);
+}
+
+.actions {
+  display: flex;
+  margin-top: 4px;
+}
+
+/* A branch card shows its photo on top; one place puts it first on a phone only when asked. */
+.branches .photo,
+.mediaFirst .photo {
+  order: -1;
+}
+
+/* "Các chi nhánh": a card per place. */
+.branches .item {
+  padding: 20px;
+  border: 1px solid var(--plp-border);
+  border-radius: var(--plp-radius-card, 14px);
+  background: var(--plp-surface);
+}
+
+@container plp-page (width >= 768px) {
+  .heading {
+    font-size: 32px;
+  }
+
+  /* One place: the photo beside its details. */
+  .root:not(.branches) .item:has(> .photo) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+  }
+
+  .root:not(.branches) .photo {
+    order: -1;
+  }
+
+  .branches .items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@container plp-page (width >= 1024px) {
+  .branches .items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -27,6 +27,7 @@ import { renderSectionContent } from './render.js';
 import { SectionFrame } from './SectionFrame.js';
 import benefitsStyles from './sections/Benefits.module.css';
 import heroStyles from './sections/Hero.module.css';
+import locationStyles from './sections/Location.module.css';
 import logosStyles from './sections/Logos.module.css';
 import quickContactStyles from './sections/QuickContact.module.css';
 import statsStyles from './sections/Stats.module.css';
@@ -233,6 +234,12 @@ describe('section components', () => {
             return value;
           case 'boolean':
             return value;
+          case 'date':
+            forbidden.push('09/07/2031');
+            return '2031-07-09';
+          case 'number':
+            forbidden.push('4321');
+            return 4321;
         }
       });
       expect(forbidden.length).toBeGreaterThan(0);
@@ -249,6 +256,7 @@ describe('section components', () => {
     const mediaFirstClasses: Record<string, string> = {
       'hero:split': cls(heroStyles.mediaFirst),
       'benefits:alternate': cls(benefitsStyles.mediaFirst),
+      'location:map_hours': cls(locationStyles.mediaFirst),
     };
     for (const { type, variant, info } of variants) {
       const target = section(type, variant);
@@ -1198,5 +1206,87 @@ describe('style variants (ADR-038)', () => {
     const preview = render(legal, liveCtx({ mode: 'edit' }));
     expect(preview).toContain('0312345678');
     expect(preview).not.toContain('Giấy phép: ');
+  });
+  describe('offer, pricing and location (ADR-038)', () => {
+    const FUTURE = '2999-12-31';
+    const PAST = '2001-01-31';
+    const MAPS = 'https://maps.app.goo.gl/abc123';
+
+    function offer(deadline: string): SectionInstance {
+      let target = section('offer', 'deadline');
+      target = withContent(target, 'deadline', deadline);
+      return withContent(target, 'cta.link', { kind: 'url', url: 'https://example.com/dat-lich' });
+    }
+
+    it('shows the deadline and the button of an offer that is still on', () => {
+      const markup = render(offer(FUTURE), liveCtx({ now: Date.now() }));
+      expect(markup).toContain('Hạn chót: 31/12/2999');
+      expect(markup).toContain('data-offer-state="static"');
+      expect(markup).toContain('href="https://example.com/dat-lich"');
+      expect(markup).not.toContain('Ưu đãi đã kết thúc');
+    });
+
+    it('ends an offer past its deadline: no countdown and no button', () => {
+      const markup = render(offer(PAST), liveCtx({ now: Date.now() }));
+      expect(markup).toContain('Ưu đãi đã kết thúc ngày 31/01/2001');
+      expect(markup).not.toContain('Hạn chót');
+      expect(markup).not.toContain('href="https://example.com/dat-lich"');
+      // The canvas keeps the button to edit, and says the offer has ended.
+      const canvas = render(offer(PAST), editCtx({ now: Date.now() }));
+      expect(canvas).toContain('Ưu đãi đã kết thúc ngày 31/01/2001');
+      expect(canvas).toContain('data-content-path="cta.label"');
+    });
+
+    it('keeps the conditions beside the offer in every variant', () => {
+      for (const variant of ['card', 'deadline', 'slots']) {
+        const markup = render(section('offer', variant), liveCtx());
+        expect(markup).toContain('Không cộng dồn với ưu đãi khác.');
+      }
+    });
+
+    it('shows the places the business entered, and none while it has not', () => {
+      const slots = section('offer', 'slots');
+      expect(render(slots, liveCtx())).not.toContain('suất');
+      expect(render(slots, editCtx())).toContain('Chưa nhập số suất');
+      expect(render(withContent(slots, 'slots', 20), liveCtx())).toContain('Còn 20 suất');
+    });
+
+    it('states the total cost of every installment', () => {
+      let plan = section('pricing', 'installment');
+      plan = withContent(plan, 'items.0.perPeriod', '1.250.000đ/tháng');
+      plan = withContent(plan, 'items.0.periods', 12);
+      plan = withContent(plan, 'items.0.total', '15.000.000đ');
+      const markup = render(plan, liveCtx());
+      expect(markup).toContain('<dt>Tổng chi phí</dt>');
+      expect(markup).toContain('15.000.000đ');
+      expect(markup).toContain('12 kỳ');
+      expect(count(markup, '<dt>Tổng chi phí</dt>')).toBe(3);
+      expect(render({ ...plan, variant: 'tiers' }, liveCtx())).not.toContain('Tổng chi phí');
+    });
+
+    it('marks the featured plan side by side, never in a list', () => {
+      const tiers = section('pricing', 'tiers');
+      expect(count(render(tiers, liveCtx()), 'Nổi bật')).toBe(1);
+      expect(render({ ...tiers, variant: 'list' }, liveCtx())).not.toContain('Nổi bật');
+      // "Gồm những gì": one point per line.
+      expect(render(tiers, liveCtx())).toContain('<li>Theo dõi sau dịch vụ</li>');
+    });
+
+    it('opens Google Maps in a new tab, with no map or script of a third party', () => {
+      let place = section('location', 'map_hours');
+      place = withContent(place, 'items.0.address', '12 Lê Lợi, Quận 1, TP.HCM');
+      place = withContent(place, 'items.0.phone', '0901 234 567');
+      place = withContent(place, 'items.0.directions', {
+        label: 'Chỉ đường',
+        link: { kind: 'url', url: MAPS },
+      });
+      const markup = render(place, liveCtx());
+      expect(markup).toContain(`href="${MAPS}" target="_blank" rel="noopener noreferrer"`);
+      expect(markup).toContain('href="tel:0901234567"');
+      expect(markup).not.toContain('<iframe');
+      expect(markup).not.toContain('<script');
+      // Without a link, the button is not drawn.
+      expect(render(section('location', 'branches'), liveCtx())).not.toContain('Chỉ đường');
+    });
   });
 });
