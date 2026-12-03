@@ -19,8 +19,16 @@ export type { FaqContent } from './sections/faq.js';
 export type { FooterContent } from './sections/footer.js';
 export type { HeroContent } from './sections/hero.js';
 export { leadFormContentSchema, type LeadFormContent } from './sections/lead-form.js';
+export type { LocationContent, LocationPlace } from './sections/location.js';
 export type { LogosContent } from './sections/logos.js';
 export type { NavbarContent } from './sections/navbar.js';
+export {
+  formatDeadline,
+  isOfferExpired,
+  offerEndsAt,
+  type OfferContent,
+} from './sections/offer.js';
+export type { PricingContent, PricingItem } from './sections/pricing.js';
 export type { QuickContactContent } from './sections/quick-contact.js';
 export type { StatsContent } from './sections/stats.js';
 export type { TestimonialsContent } from './sections/testimonials.js';

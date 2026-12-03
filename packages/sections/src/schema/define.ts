@@ -26,6 +26,13 @@ export interface CtaField extends FieldBase {
    * The content schema enforces it; the panel offers only these.
    */
   linkKinds?: readonly Exclude<LinkKind, 'none'>[];
+  /**
+   * The only addresses a `url` link may hold, when not every http(s) one: "Chỉ đường" leads to
+   * Google Maps (ADR-038). The content schema enforces it; the panel checks it before saving.
+   */
+  urlRule?: 'google_maps';
+  /** The label a button gets when its link is set while it has none, e.g. "Chỉ đường". */
+  defaultLabel?: string;
 }
 
 export interface ImageField extends FieldBase {
@@ -46,7 +53,26 @@ export interface BooleanField extends FieldBase {
   kind: 'boolean';
 }
 
-export type LeafField = TextField | CtaField | ImageField | SelectField | BooleanField;
+/** A calendar day, "YYYY-MM-DD", empty while not chosen (ADR-038). */
+export interface DateField extends FieldBase {
+  kind: 'date';
+  /**
+   * The content ends after this day (an offer's deadline): publishing past it warns
+   * (`offer_expired`), and the live page shows the content as ended.
+   */
+  ends?: true;
+}
+
+/** A whole number between `min` and `max`, null while not entered (ADR-038). */
+export interface NumberField extends FieldBase {
+  kind: 'number';
+  min: number;
+  max: number;
+  placeholder?: string;
+}
+
+export type LeafField =
+  TextField | CtaField | ImageField | SelectField | BooleanField | DateField | NumberField;
 
 export interface ListField extends FieldBase {
   kind: 'list';
@@ -101,13 +127,14 @@ export interface SectionVariant {
 }
 
 export type SectionCategory =
-  'navigation' | 'hero' | 'benefits' | 'social' | 'faq' | 'form' | 'cta' | 'footer';
+  'navigation' | 'hero' | 'benefits' | 'social' | 'offer' | 'faq' | 'form' | 'cta' | 'footer';
 
 export const sectionCategoryLabels: Record<SectionCategory, string> = {
   navigation: 'Thanh điều hướng',
   hero: 'Hero',
   benefits: 'Lợi ích & tính năng',
   social: 'Bằng chứng xã hội',
+  offer: 'Ưu đãi & bảng giá',
   faq: 'Câu hỏi thường gặp',
   form: 'Form & liên hệ',
   cta: 'Kêu gọi hành động',

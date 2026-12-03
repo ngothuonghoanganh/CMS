@@ -743,3 +743,51 @@ describe('validateComposition', () => {
     expect(read).toContain('samplePaths');
   });
 });
+
+describe('offer, pricing and location rules (ADR-038)', () => {
+  function single(section: SectionInstance): Composition {
+    return { version: 1, sections: [section] };
+  }
+
+  function withValue(section: SectionInstance, key: string, value: unknown): SectionInstance {
+    return { ...section, content: { ...section.content, [key]: value } };
+  }
+
+  it('lets at most one plan be featured', () => {
+    const tiers = createSectionInstance('pricing', 'tiers', id(1));
+    const items = getAtPath(tiers.content, 'items') as Record<string, unknown>[];
+    const two = items.map((item) => ({ ...item, featured: true }));
+    const issues = validateComposition(single(withValue(tiers, 'items', two)));
+    expect(issues.map((issue) => issue.message)).toContain('Chỉ một mục được làm nổi bật');
+  });
+
+  it('takes only Google Maps links for "Chỉ đường"', () => {
+    const place = createSectionInstance('location', 'map_hours', id(1));
+    const [first] = getAtPath(place.content, 'items') as Record<string, unknown>[];
+    const linked = (url: string) =>
+      withValue(place, 'items', [
+        { ...first, directions: { label: 'Chỉ đường', link: { kind: 'url', url } } },
+      ]);
+    expect(validateComposition(single(linked('https://maps.app.goo.gl/abc')))).toEqual([]);
+    expect(validateComposition(single(linked('https://example.com/map')))).not.toEqual([]);
+  });
+
+  it('holds a real deadline day and a whole number of places', () => {
+    const offer = createSectionInstance('offer', 'deadline', id(1));
+    expect(validateComposition(single(withValue(offer, 'deadline', '2026-02-30')))).not.toEqual([]);
+    expect(validateComposition(single(withValue(offer, 'slots', 2.5)))).not.toEqual([]);
+    expect(validateComposition(single(withValue(offer, 'slots', 0)))).not.toEqual([]);
+    expect(validateComposition(single(withValue(offer, 'slots', 20)))).toEqual([]);
+  });
+
+  it('never marks a date or a number as sample text', () => {
+    const offer = createSectionInstance('offer', 'slots', id(1));
+    expect(offer.samplePaths).not.toContain('deadline');
+    expect(offer.samplePaths).not.toContain('slots');
+  });
+
+  it('keeps one place in "Địa chỉ & giờ mở cửa" and at least two branches', () => {
+    expect(listMaximum('location', 'map_hours', 'items')).toBe(1);
+    expect(listMinimum('location', 'branches', 'items')).toBe(2);
+  });
+});

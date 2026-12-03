@@ -13,14 +13,18 @@ import { getSectionDefinition, getVariant, listMaximum, listMinimum } from './re
 /**
  * Fields the AI never writes, by section type: facts only the business knows. The brand (empty
  * is the site name); real customers' words and names; captions of photos the AI never sees; the
- * business's own figures (`items.value`: one field of every list item); the business's own name,
- * address, phone number, opening hours and links.
+ * business's own figures (`items.value`: one field of every list item); an offer's worth and
+ * conditions, prices, installment terms and gifts; the business's own name, address, phone number,
+ * opening hours and links.
  */
 export const AI_NEVER_WRITES: Readonly<Partial<Record<SectionType, readonly string[]>>> = {
   navbar: ['brandText'],
   testimonials: ['items'],
   before_after: ['beforeCaption', 'afterCaption'],
   stats: ['items.value'],
+  offer: ['value', 'conditions', 'gifts'],
+  pricing: ['items.price', 'items.unit', 'items.perPeriod', 'items.total', 'items.rate', 'note'],
+  location: ['items'],
   footer: ['businessName', 'address', 'phone', 'hours', 'links', 'copyright'],
 };
 
@@ -144,6 +148,8 @@ export function copyPlanOf(
       case 'image':
       case 'select':
       case 'boolean':
+      case 'date':
+      case 'number':
         break;
     }
   }

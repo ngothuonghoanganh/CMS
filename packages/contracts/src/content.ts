@@ -31,6 +31,61 @@ export const phoneSchema = z
   .max(20)
   .regex(/^[0-9+ ]*$/, 'Số điện thoại chỉ gồm chữ số, dấu + và khoảng trắng');
 
+/** Hosts of a Google Maps link, with the path a host needs, if any (ADR-038). */
+const GOOGLE_MAPS_HOSTS: readonly { host: string; path: string }[] = [
+  { host: 'www.google.com', path: '/maps' },
+  { host: 'google.com', path: '/maps' },
+  { host: 'maps.google.com', path: '' },
+  { host: 'maps.app.goo.gl', path: '' },
+  { host: 'goo.gl', path: '/maps' },
+];
+
+/** An https link to Google Maps: the only map a location section links to, never embeds. */
+export function isGoogleMapsUrl(value: string): boolean {
+  if (!/^https:\/\//i.test(value) || !URL.canParse(value)) {
+    return false;
+  }
+  const url = new URL(value);
+  const host = url.hostname.toLowerCase();
+  return GOOGLE_MAPS_HOSTS.some(
+    (allowed) =>
+      allowed.host === host &&
+      (allowed.path === '' ||
+        url.pathname === allowed.path ||
+        url.pathname.startsWith(`${allowed.path}/`)),
+  );
+}
+
+/** A "Chỉ đường" button: empty while the owner has no link yet, else a Google Maps link. */
+export const mapsLinkSchema = z.object({
+  kind: z.literal('url'),
+  url: z
+    .string()
+    .trim()
+    .max(2000)
+    .refine(
+      (value) => value === '' || isGoogleMapsUrl(value),
+      'Link bản đồ phải là link https của Google Maps',
+    ),
+});
+
+/** A calendar day, "2026-12-31", or empty while not chosen yet. Always a real date. */
+export const dateSchema = z
+  .string()
+  .refine((value) => value === '' || isCalendarDate(value), 'Ngày không hợp lệ');
+
+function isCalendarDate(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) {
+    return false;
+  }
+  const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+  );
+}
+
 /** A button that only calls (the quick contact's call button). */
 export const phoneLinkSchema = z.object({ kind: z.literal('phone'), phone: phoneSchema });
 /** A button that only opens a Zalo chat (the quick contact's Zalo button). */

@@ -10,9 +10,12 @@ export const sectionTypes = [
   'logos',
   'before_after',
   'stats',
+  'offer',
+  'pricing',
   'faq',
   'lead_form',
   'quick_contact',
+  'location',
   'cta_band',
   'footer',
 ] as const;
