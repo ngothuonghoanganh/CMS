@@ -201,6 +201,58 @@ function bandContent({ type, variant }: TemplateSection): ReactNode {
           </span>
         </span>
       );
+    case 'offer':
+      return (
+        <span className={`${styles.stack} ${styles.center}`}>
+          <span className={styles.titleBig} style={{ width: '30%' }} />
+          <Lines widths={['56%', '70%']} center />
+          {variant === 'deadline' ? (
+            <span className={styles.row}>
+              {Array.from({ length: 4 }, (_value, index) => (
+                <span key={index} className={styles.input} style={{ width: '14%' }} />
+              ))}
+            </span>
+          ) : null}
+          {pill}
+        </span>
+      );
+    case 'pricing':
+      if (variant === 'list') {
+        return (
+          <span className={styles.stack}>
+            <Lines widths={['36%']} center />
+            {Array.from({ length: 3 }, (_value, index) => (
+              <span key={index} className={styles.row}>
+                <span className={styles.text} style={{ width: '50%' }} />
+                <span className={styles.title} style={{ width: '20%' }} />
+              </span>
+            ))}
+          </span>
+        );
+      }
+      return (
+        <span className={styles.stack}>
+          <Lines widths={['40%']} center />
+          {cards(3, <span className={styles.titleBig} style={{ width: '50%' }} />)}
+        </span>
+      );
+    case 'location':
+      return variant === 'branches' ? (
+        <span className={styles.stack}>
+          <Lines widths={['40%']} />
+          {cards(3)}
+        </span>
+      ) : (
+        <span className={styles.split}>
+          <span className={styles.lines}>
+            <span className={styles.title} style={{ width: '60%' }} />
+            <span className={styles.text} style={{ width: '80%' }} />
+            <span className={styles.text} style={{ width: '50%' }} />
+            <span className={styles.pillOutline} />
+          </span>
+          <span className={styles.media} />
+        </span>
+      );
     case 'faq':
       return (
         <span className={styles.stack}>

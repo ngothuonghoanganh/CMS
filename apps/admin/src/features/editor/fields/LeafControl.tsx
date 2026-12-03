@@ -2,7 +2,9 @@
 
 import { getAtPath, type LeafField } from '@plp/sections/schema';
 import { Field, Input, Select, Switch, Textarea } from '@plp/ui';
+import { parseWholeNumber } from '../content-fields';
 import { useEditorStoreApi } from '../editor-context';
+import { CommittedInput } from './CommittedInput';
 import { CtaControl } from './CtaControl';
 import { type ControlProps, sampleNote } from './field-shared';
 import styles from './fields.module.css';
@@ -87,7 +89,73 @@ function BooleanControl({
   );
 }
 
-/** The official editor of one leaf field (text, button, image, choice or switch). */
+/** A calendar day from the browser's date picker; clearing it leaves the date empty. */
+function DateControl({ section, field, path }: ControlProps<Extract<LeafField, { kind: 'date' }>>) {
+  const store = useEditorStoreApi();
+  const raw = getAtPath(section.content, path);
+  const value = typeof raw === 'string' ? raw : '';
+  return (
+    <div data-field-path={path}>
+      <Field
+        label={field.label}
+        help={field.help}
+        required={field.required}
+        warning={
+          field.required === true && value === '' ? 'Cần chọn trước khi xuất bản.' : undefined
+        }
+      >
+        <Input
+          type="date"
+          value={value}
+          onChange={(event) => {
+            // The picker only yields a full day or nothing; anything else never reaches the draft.
+            const next = event.target.value;
+            if (next === '' || /^\d{4}-\d{2}-\d{2}$/.test(next)) {
+              store.getState().updateContent(section.id, path, next);
+            }
+          }}
+        />
+      </Field>
+    </div>
+  );
+}
+
+function NumberControl({
+  section,
+  field,
+  path,
+}: ControlProps<Extract<LeafField, { kind: 'number' }>>) {
+  const store = useEditorStoreApi();
+  const raw = getAtPath(section.content, path);
+  const value = typeof raw === 'number' ? String(raw) : '';
+  return (
+    <div data-field-path={path}>
+      <CommittedInput
+        label={field.label}
+        help={field.help}
+        inputMode="numeric"
+        placeholder={field.placeholder}
+        value={value}
+        warning={
+          field.required === true && value === '' ? 'Cần nhập trước khi xuất bản.' : undefined
+        }
+        validate={(text) =>
+          parseWholeNumber(text, field.min, field.max) === 'invalid'
+            ? `Nhập số nguyên từ ${field.min} đến ${field.max}.`
+            : null
+        }
+        onCommit={(text) => {
+          const next = parseWholeNumber(text, field.min, field.max);
+          if (next !== 'invalid') {
+            store.getState().updateContent(section.id, path, next);
+          }
+        }}
+      />
+    </div>
+  );
+}
+
+/** The official editor of one leaf field (text, button, image, choice, switch, date or number). */
 export function LeafControl({ section, field, path }: ControlProps<LeafField>) {
   switch (field.kind) {
     case 'text':
@@ -100,5 +168,9 @@ export function LeafControl({ section, field, path }: ControlProps<LeafField>) {
       return <SelectControl section={section} field={field} path={path} />;
     case 'boolean':
       return <BooleanControl section={section} field={field} path={path} />;
+    case 'date':
+      return <DateControl section={section} field={field} path={path} />;
+    case 'number':
+      return <NumberControl section={section} field={field} path={path} />;
   }
 }

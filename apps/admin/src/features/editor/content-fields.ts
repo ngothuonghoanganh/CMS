@@ -114,8 +114,27 @@ export function clampToField(target: Extract<PathTarget, { kind: 'leaf' }>, valu
         : value;
     case 'select':
     case 'boolean':
+    case 'date':
+    case 'number':
       return value;
   }
+}
+
+/** Whole numbers within the field's range; an empty input clears the number. */
+export function parseWholeNumber(
+  text: string,
+  min: number,
+  max: number,
+): number | null | 'invalid' {
+  const trimmed = text.trim();
+  if (trimmed === '') {
+    return null;
+  }
+  if (!/^\d+$/.test(trimmed)) {
+    return 'invalid';
+  }
+  const value = Number(trimmed);
+  return value >= min && value <= max ? value : 'invalid';
 }
 
 /**

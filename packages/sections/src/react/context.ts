@@ -13,6 +13,12 @@ export interface RenderContext {
   images: Readonly<Record<string, PublicImage>>;
   /** Live path of linked pages by page id ("/", "/uu-dai"), null when not live. */
   pagePaths: Readonly<Record<string, string | null>>;
+  /**
+   * When the page is drawn, in ms since the epoch: an offer past its deadline is drawn as ended
+   * (ADR-038). The renderer sets it for every page it serves; without it, as on the canvas, an
+   * offer is drawn as still on, and the publish checks say when it has ended.
+   */
+  now?: number;
   /** Edit mode: commits text typed on the canvas through the editor's `updateContent` command. */
   onTextChange?: (sectionId: string, path: string, value: string) => void;
   /**

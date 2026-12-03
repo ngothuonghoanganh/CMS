@@ -157,6 +157,61 @@ const layouts = {
     blk('60%', 4),
     blk('46%', 4),
   ],
+  // Milestone 2 of ADR-038.
+  offerCard: [
+    blk('30%', 14, 'accent', 99),
+    blk('100%', 0),
+    blk('60%', 9, 'dark'),
+    blk('100%', 0),
+    blk('70%', 5),
+    blk('100%', 0),
+    blk('40%', 14, 'accent', 6),
+  ],
+  offerDeadline: [
+    blk('60%', 9, 'dark'),
+    blk('100%', 0),
+    blk('14%', 16, 'white', 4),
+    blk('14%', 16, 'white', 4),
+    blk('14%', 16, 'white', 4),
+    blk('14%', 16, 'white', 4),
+    blk('100%', 0),
+    blk('40%', 14, 'accent', 6),
+  ],
+  offerSlots: [
+    blk('64%', 9, 'dark'),
+    blk('100%', 0),
+    blk('26%', 12, 'accent', 99),
+    blk('100%', 0),
+    blk('80%', 2),
+    blk('100%', 0),
+    blk('40%', 14, 'accent', 6),
+  ],
+  priceList: [
+    blk('60%', 7, 'dark'),
+    blk('24%', 7, 'dark'),
+    blk('60%', 7, 'dark'),
+    blk('24%', 7, 'dark'),
+    blk('60%', 7, 'dark'),
+    blk('24%', 7, 'dark'),
+    blk('60%', 7, 'dark'),
+    blk('24%', 7, 'dark'),
+  ],
+  priceTiers: [blk('29%', 60, 'white', 6), blk('29%', 60, 'accent', 6), blk('29%', 60, 'white', 6)],
+  installment: [
+    blk('44%', 60, 'white', 6),
+    blk('44%', 60, 'white', 6),
+    blk('100%', 0),
+    blk('44%', 6, 'dark'),
+    blk('44%', 6, 'dark'),
+  ],
+  locationOne: [
+    blk('44%', 8, 'dark'),
+    blk('44%', 0),
+    blk('44%', 30, 'white', 4),
+    blk('44%', 50, 'light', 6),
+    blk('44%', 14, 'accent', 99),
+  ],
+  branches: [blk('29%', 50, 'white', 6), blk('29%', 50, 'white', 6), blk('29%', 50, 'white', 6)],
 } satisfies Record<string, Block[]>;
 
 function layoutOf(type: SectionType, variant: string): Block[] {
@@ -193,12 +248,26 @@ function layoutOf(type: SectionType, variant: string): Block[] {
       return layouts.beforeAfter;
     case 'stats':
       return variant === 'big' ? layouts.statsBig : layouts.stats;
+    case 'offer':
+      return variant === 'deadline'
+        ? layouts.offerDeadline
+        : variant === 'slots'
+          ? layouts.offerSlots
+          : layouts.offerCard;
+    case 'pricing':
+      return variant === 'list'
+        ? layouts.priceList
+        : variant === 'installment'
+          ? layouts.installment
+          : layouts.priceTiers;
     case 'faq':
       return layouts.faq;
     case 'lead_form':
       return layouts.form;
     case 'quick_contact':
       return variant === 'sticky_bar' ? layouts.stickyBar : layouts.quick;
+    case 'location':
+      return variant === 'branches' ? layouts.branches : layouts.locationOne;
     case 'cta_band':
       return layouts.ctaBand;
     case 'footer':

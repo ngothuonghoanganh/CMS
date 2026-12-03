@@ -8,8 +8,11 @@ import { faqContentSchema } from '../schema/sections/faq.js';
 import { footerContentSchema } from '../schema/sections/footer.js';
 import { heroContentSchema } from '../schema/sections/hero.js';
 import { leadFormContentSchema } from '../schema/sections/lead-form.js';
+import { locationContentSchema } from '../schema/sections/location.js';
 import { logosContentSchema } from '../schema/sections/logos.js';
 import { navbarContentSchema } from '../schema/sections/navbar.js';
+import { offerContentSchema } from '../schema/sections/offer.js';
+import { pricingContentSchema } from '../schema/sections/pricing.js';
 import { quickContactContentSchema } from '../schema/sections/quick-contact.js';
 import { statsContentSchema } from '../schema/sections/stats.js';
 import { testimonialsContentSchema } from '../schema/sections/testimonials.js';
@@ -22,8 +25,11 @@ import { FaqSection } from './sections/Faq.js';
 import { FooterSection } from './sections/Footer.js';
 import { HeroSection } from './sections/Hero.js';
 import { LeadFormSection } from './sections/LeadForm.js';
+import { LocationSection } from './sections/Location.js';
 import { LogosSection } from './sections/Logos.js';
 import { NavbarSection } from './sections/Navbar.js';
+import { OfferSection } from './sections/Offer.js';
+import { PricingSection } from './sections/Pricing.js';
 import { QuickContactSection } from './sections/QuickContact.js';
 import { StatsSection } from './sections/Stats.js';
 import { TestimonialsSection } from './sections/Testimonials.js';
@@ -73,12 +79,18 @@ export function renderSectionContent(
       return renderWith(beforeAfterContentSchema, BeforeAfterSection, section, ctx, leading);
     case 'stats':
       return renderWith(statsContentSchema, StatsSection, section, ctx, leading);
+    case 'offer':
+      return renderWith(offerContentSchema, OfferSection, section, ctx, leading);
+    case 'pricing':
+      return renderWith(pricingContentSchema, PricingSection, section, ctx, leading);
     case 'faq':
       return renderWith(faqContentSchema, FaqSection, section, ctx, leading);
     case 'lead_form':
       return renderWith(leadFormContentSchema, LeadFormSection, section, ctx, leading);
     case 'quick_contact':
       return renderWith(quickContactContentSchema, QuickContactSection, section, ctx, leading);
+    case 'location':
+      return renderWith(locationContentSchema, LocationSection, section, ctx, leading);
     case 'cta_band':
       return renderWith(ctaBandContentSchema, CtaBandSection, section, ctx, leading);
     case 'footer':

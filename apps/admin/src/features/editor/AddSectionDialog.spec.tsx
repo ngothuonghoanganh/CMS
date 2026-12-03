@@ -55,13 +55,13 @@ describe('AddSectionDialog', () => {
     ).toBeInTheDocument();
 
     await user.clear(screen.getByRole('searchbox', { name: 'Tìm section' }));
-    await user.type(screen.getByRole('searchbox', { name: 'Tìm section' }), 'bảng giá');
+    await user.type(screen.getByRole('searchbox', { name: 'Tìm section' }), 'form + ban do');
     expect(
-      screen.getByText('Không tìm thấy section phù hợp với “bảng giá”.', { selector: 'p' }),
+      screen.getByText('Không tìm thấy section phù hợp với “form + ban do”.', { selector: 'p' }),
     ).toBeVisible();
     // The result of typing is announced (WCAG 4.1.3).
     expect(
-      screen.getByText('Không tìm thấy section phù hợp với “bảng giá”.', {
+      screen.getByText('Không tìm thấy section phù hợp với “form + ban do”.', {
         selector: '[aria-live="polite"]',
       }),
     ).toBeInTheDocument();
@@ -148,7 +148,25 @@ describe('AddSectionDialog', () => {
         'Số liệu nổi bật',
         'Các con số lớn xếp thành hàng, hai cột trên điện thoại.',
       ],
-      ['Form & liên hệ', 3, 'Gọi / Zalo nhanh', 'Hai nút liên hệ trực tiếp, không cần form.'],
+      ['Form & liên hệ', 5, 'Gọi / Zalo nhanh', 'Hai nút liên hệ trực tiếp, không cần form.'],
+      [
+        'Ưu đãi & bảng giá',
+        6,
+        'Có hạn chót',
+        'Đếm ngược tới hạn chót; hết hạn thì trang tự báo ưu đãi đã kết thúc.',
+      ],
+      [
+        'Ưu đãi & bảng giá',
+        6,
+        'Trả góp',
+        'Mỗi gói ghi số tiền mỗi kỳ, số kỳ và tổng chi phí phải trả.',
+      ],
+      [
+        'Form & liên hệ',
+        5,
+        'Các chi nhánh',
+        'Tối đa 8 chi nhánh, mỗi nơi một thẻ có nút chỉ đường.',
+      ],
     ] as const;
     for (const [category, count, name, description] of cards) {
       const group = categoryNav().getByRole('button', { name: new RegExp(`^${category}`) });
@@ -157,7 +175,7 @@ describe('AddSectionDialog', () => {
       const card = screen.getByRole('button', { name: new RegExp(`^${name}`) });
       expect(card).toHaveTextContent(description);
     }
-    // Pricing, "Form + bản đồ" and saved sections stay hidden (§2.1, rule 9).
+    // "Form + bản đồ" and saved sections stay hidden (§2.1, rule 9); pricing is back (ADR-038).
     expect(screen.queryByRole('button', { name: /^Form \+ bản đồ/ })).toBeNull();
   });
 
@@ -168,6 +186,9 @@ describe('AddSectionDialog', () => {
     ['truoc', 'Trước & sau'],
     ['quy trinh', 'Quy trình 3 bước'],
     ['so lieu', 'Số liệu nổi bật'],
+    ['tra gop', 'Trả góp'],
+    ['chi duong', 'Địa chỉ & giờ mở cửa'],
+    ['uu dai', 'Thẻ ưu đãi'],
   ])('finds “%s” by search', async (query, name) => {
     const user = userEvent.setup();
     renderEditor(<AddSectionDialog open onOpenChange={vi.fn()} requestedIndex={2} />, {

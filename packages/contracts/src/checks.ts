@@ -42,6 +42,8 @@ export const warningCheckCodes = [
   'ai_review',
   /** Visible copy with wording that advertising law restricts: superlatives, guarantees (ADR-037). */
   'claim_review',
+  /** An offer whose deadline has passed: the live page shows it as ended (ADR-038). */
+  'offer_expired',
 ] as const;
 
 /**

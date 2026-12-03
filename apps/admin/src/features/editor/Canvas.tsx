@@ -12,6 +12,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
 } from 'react';
 import { playBannerOf } from '../motion/motion-view';
 import { useContentWidth } from '../shell/use-content-width';
@@ -81,9 +82,12 @@ export function Canvas() {
     [store],
   );
 
+  // When the editor opened: the canvas says when an offer's deadline has already passed.
+  const [openedAt] = useState(() => Date.now());
   const ctx = useMemo<RenderContext>(
     () => ({
       mode: 'edit',
+      now: openedAt,
       site: {
         name: site.name,
         logo: site.logoAssetId === null ? null : (images[site.logoAssetId] ?? null),
@@ -94,7 +98,7 @@ export function Canvas() {
       ...(playing ? {} : { onTextChange }),
       leadCapture,
     }),
-    [site.name, site.logoAssetId, images, pagePaths, onTextChange, leadCapture, playing],
+    [site.name, site.logoAssetId, images, pagePaths, onTextChange, leadCapture, playing, openedAt],
   );
 
   // "Chạy thử": plays the scope once; a new run, a stop or a draft change ends it.

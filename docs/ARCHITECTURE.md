@@ -96,7 +96,7 @@ Mọi agent và contributor đọc `AGENTS.md` rồi đọc tài liệu này tr�
 
 **Ngoài phạm vi MVP B và Phase 1–4:**
 
-- Google Sheets, Meta Conversions API, Zalo OA; "Form + bản đồ", section Bảng giá, "Section đã lưu".
+- Google Sheets, Meta Conversions API, Zalo OA; "Form + bản đồ", "Section đã lưu". Section Bảng giá mở lại ở Mốc 2 của ADR-038.
 - Form có trường tùy ý, captcha của bên thứ ba, banner cookie, tạo trang chính sách từ mẫu.
 - Nhà cung cấp bên ngoài bán mẫu trên marketplace (màn 33): tài khoản nhà cung cấp, kiểm duyệt, chia doanh thu, chi trả (ADR-036). Mua thêm lượt (add-on), mã giảm giá.
 - Hóa đơn điện tử hợp lệ theo luật: cần nhà cung cấp hóa đơn điện tử (§6). Bản đầu có biên nhận thanh toán.
@@ -176,7 +176,8 @@ Mọi agent và contributor đọc `AGENTS.md` rồi đọc tài liệu này tr�
    - Màn 07: tùy chỉnh riêng mạng xã hội.
    - Màn 08: "Thêm tên miền".
    - Màn 02: "Duyệt thư viện mẫu", AI.
-   - **MVP B mở lại:** ba mục sidebar, lead 7 ngày và mục checklist "Chọn nơi nhận lead" ở màn 01, nhóm Form ở màn 04, lỗi nơi nhận lead ở màn 05. Vẫn ẩn: nhóm Bảng giá và "Form + bản đồ" ở màn 04, "Section đã lưu", và các nơi nhận Google Sheets, Meta ở màn 10.
+   - **MVP B mở lại:** ba mục sidebar, lead 7 ngày và mục checklist "Chọn nơi nhận lead" ở màn 01, nhóm Form ở màn 04, lỗi nơi nhận lead ở màn 05. Vẫn ẩn: "Form + bản đồ" ở màn 04, "Section đã lưu", và các nơi nhận Google Sheets, Meta ở màn 10.
+   - **ADR-038 Mốc 2 mở lại** nhóm "Ưu đãi & bảng giá" ở màn 04 (lát TP7a). `location` chỉ có link Google Maps, không nhúng bản đồ, nên không phải "Form + bản đồ".
 10. **Theme preset:** mỗi preset có 4 color scheme (Sáng, Nhạt/"Bạc hà", Thương hiệu, Tối), tất cả qua test AA. Site có logo và ảnh chia sẻ mặc định.
 
 ---
@@ -526,7 +527,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
   | Gọi / Zalo nhanh | section `quick_contact`, variant `buttons`     | Form & liên hệ    | Tiêu đề, mô tả ngắn, nút gọi (link `phone`) và nút Zalo (link `zalo`), ít nhất một nút                                                              |
   - Logo đơn sắc bằng CSS (`filter: grayscale`), không xử lý ảnh. Mọi màu chữ vẫn qua kiểm tra AA của theme.
   - Ảnh của Trước & sau và Logo đối tác đi qua kiểm tra như mọi ảnh: thiếu ảnh bắt buộc là lỗi chặn, thiếu mô tả là cảnh báo (ADR-006).
-  - Vẫn ẩn (§2.1, quy tắc 9): nhóm Bảng giá, "Form + bản đồ", "Section đã lưu".
+  - Vẫn ẩn (§2.1, quy tắc 9): "Form + bản đồ", "Section đã lưu". Nhóm Bảng giá mở lại ở Mốc 2 của ADR-038.
   - **Chân trang có link chính sách:** release có `leadCapture` (trang có form, ADR-017) thì chân trang luôn hiện "Chính sách quyền riêng tư" trỏ tới `leadCapture.policyUrl`, sau các link người dùng tự thêm và không lặp nếu trùng URL. Canvas dùng cài đặt hiện tại của site, như form. Trang không có form không có link tự động.
   - **Chi tiết khi làm (lát E5):**
     - Variant có `listMax`, cưỡng chế như `listMin` (`too_big`). Variant không chứa nổi số mục hiện có thì bị vô hiệu kèm lý do; không bao giờ bỏ mục.
@@ -3475,7 +3476,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
 
 ### ADR-038 — Thư viện mẫu v2, đợt B: phong cách quốc gia, theme đi theo mẫu
 
-- **Date:** 2026-12-02 · **Status:** Accepted. Mốc 1 chốt chi tiết ở đây; Mốc 2 chốt hướng, chi tiết bổ sung khi làm lát.
+- **Date:** 2026-12-02 · **Status:** Accepted. Mốc 1 chốt chi tiết ngày 2026-12-02, Mốc 2 ngày 2026-12-03.
 - **Context:**
   - Xem demo đợt A (ADR-037, 19 mẫu), chủ sản phẩm thấy ít mẫu và chưa có phong cách các nước của đề xuất "PLP · Tối ưu template" ("Cùng một trang, 6 phong cách quốc gia").
   - Chủ sản phẩm chốt ngày 2026-12-02:
@@ -3530,10 +3531,59 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
     - `quick_contact: sticky_bar`: trên điện thoại, nút Gọi, Zalo dính đáy màn hình.
     - `footer: legal`: tên pháp nhân, mã số doanh nghiệp, số giấy phép và nơi cấp, người chịu trách nhiệm chuyên môn.
   - **12 mẫu phong cách**, mỗi phong cách 2 mẫu, chữ theo chuẩn ADR-037.
-- **Decision (Mốc 2, chi tiết bổ sung khi làm lát):**
-  - Section mới `offer` (ưu đãi, kiểu vé, hạn chót là ngày thật), `pricing` (bảng giá, trả góp bắt buộc hiện tổng chi phí), `team`, `credentials`, `location`, `gallery`.
-  - Ảnh mẫu là minh họa PLP tự vẽ, không có người, chỉ dùng trên site của PLP. Editor gắn nhãn "Ảnh mẫu", checklist nhắc thay như chữ mẫu.
-  - 12 mẫu đợt B của đề xuất.
+- **Decision (Mốc 2, chốt chi tiết 2026-12-03):**
+  - **Sáu section mới.** `sectionTypes` thêm `offer`, `pricing`, `team`, `credentials`, `location`, `gallery` (18 loại). Nội dung đã lưu không đổi, nên hash phiên bản Marketplace (ADR-036) không đổi. Nếu Mốc 2 phải thêm field cho section cũ, field đó vẫn là tùy chọn, không có giá trị mặc định, như Mốc 1.
+    - "Thêm section" có ba nhóm mới: "Ưu đãi & bảng giá" (`offer`, `pricing`), "Đội ngũ & uy tín" (`team`, `credentials`), "Hình ảnh" (`gallery`). `location` nằm trong "Form & liên hệ".
+    - Hai loại field mới cho panel thuộc tính: `date` (ngày dạng `YYYY-MM-DD`, chọn bằng ô ngày) và `number` (số nguyên trong khoảng cho trước). Mỗi loại chỉ có một control chính thức (ADR-008).
+  - **`offer`: ưu đãi.** Variant `card` (thẻ ưu đãi), `deadline` (có đếm ngược), `slots` (kiểu vé, có số suất).
+    - Field: tên ưu đãi (bắt buộc), giá trị ("Giảm 30%"), điều kiện (bắt buộc, luôn hiện cạnh ưu đãi), hạn chót (`date`, bắt buộc ở `deadline`), số suất (`number` 1–9999 nhập tay, bắt buộc ở `slots`), quà tặng (tối đa 3), nút.
+    - Ưu đãi hết hạn lúc 23:59:59 giờ Việt Nam của ngày hạn chót. Không tự gia hạn, không quay vòng.
+    - Renderer so hạn chót lúc render, và một đoạn script nhỏ của section kiểm lại trên trình duyệt (trang live được cache tới lần xuất bản sau). Khi đã quá hạn: ẩn đếm ngược và nút, hiện "Ưu đãi đã kết thúc ngày …". Không có JavaScript thì chỉ hiện "Hạn chót: dd/mm/yyyy".
+    - Số suất là con số doanh nghiệp tự nhập và tự sửa. Không có bộ đếm số đăng ký.
+    - Kiểm tra mới `offer_expired` (cảnh báo): hạn chót đã qua lúc xuất bản.
+  - **`pricing`: bảng giá.** Variant `list` (danh sách hoặc thực đơn), `tiers` (các gói đặt cạnh nhau), `installment` (trả góp).
+    - Mục (1–12): tên, giá (chữ, ví dụ "từ 1.200.000đ"), đơn vị, gồm những gì, nổi bật (tối đa một mục). Variant `installment` thêm: số tiền mỗi kỳ, số kỳ, **tổng chi phí** và lãi suất hoặc phí (nếu có).
+    - Variant `installment`: thiếu tổng chi phí ở một mục thì chặn xuất bản (`required_field_empty`). Lý do: người mua phải thấy tổng số tiền phải trả, không chỉ số tiền mỗi tháng.
+    - Có thêm dòng chú thích ("Giá đã gồm VAT", "Áp dụng đến [ngày]"). Giá vẫn là chữ, nên `claim_review` vẫn kiểm.
+  - **`team`: đội ngũ.** Variant `cards` (lưới thẻ), `featured` (một người nổi bật, sau đó là danh sách).
+    - Người (1–12): ảnh, tên (bắt buộc), chức danh, bằng cấp, số chứng chỉ hành nghề, một câu giới thiệu.
+  - **`credentials`: giấy phép và chứng nhận.** Variant `badges` (lưới huy hiệu), `license_strip` (dải mảnh, hợp với chân Hero).
+    - Mục (1–8): loại (giấy phép, chứng nhận, giải thưởng), tên (bắt buộc), nơi cấp, số, năm, logo (tùy chọn).
+    - Điểm đánh giá là tùy chọn. Có điểm mà thiếu nguồn thì chặn xuất bản: điểm phải ghi nguồn thật.
+    - Không bắt buộc với ngành y tế: ADR-006 không đổi. Mẫu nha khoa và y tế của đợt B có sẵn dải giấy phép.
+  - **`location`: địa điểm.** Variant `map_hours` (một địa điểm), `branches` (tối đa 8 chi nhánh).
+    - Mỗi địa điểm: tên, địa chỉ (bắt buộc), giờ mở cửa, điện thoại, link bản đồ, ảnh mặt tiền.
+    - Link bản đồ chỉ nhận `https` của Google Maps (`google.com/maps`, `maps.google.com`, `maps.app.goo.gl`, `goo.gl/maps`). Nút "Chỉ đường" mở link ở tab mới. Không iframe, không script của bên thứ ba.
+  - **Chi tiết khi làm (TP7a, 2026-12-03):**
+    - Hạn chót ẩn ở `offer:card` và `offer:slots`; số suất chỉ hiện ở `slots`. Các field trả góp chỉ hiện ở `pricing:installment`; "nổi bật" ẩn ở `list`. `required` của field nên chỉ có hiệu lực ở variant hiện field đó.
+    - "Chỉ đường" là field `cta` chỉ nhận link `url`, thêm `urlRule: 'google_maps'` (schema `mapsLinkSchema` ở contracts) và `defaultLabel`: dán link Google Maps vào nút chưa có chữ thì nút tự có chữ "Chỉ đường".
+    - `RenderContext.now` là thời điểm vẽ trang. Renderer đặt nó cho mỗi request (trang live là `private, no-store`); canvas dùng lúc mở editor. Thiếu `now` thì ưu đãi được vẽ như còn hạn.
+    - AI không viết giá trị và điều kiện của ưu đãi, quà tặng, giá, đơn vị, điều khoản trả góp, chú thích bảng giá, và mọi thông tin của địa điểm (ADR-031).
+  - **`gallery`: thư viện ảnh.** Variant `grid`, `carousel` (cuộn ngang bằng CSS scroll-snap, dùng được bằng bàn phím, không JavaScript), `bento`.
+    - Ảnh (3–12): mỗi ảnh có mô tả riêng (alt cho đúng lần dùng đó) và chú thích tùy chọn.
+  - **Mỗi section mới** có component chung cho admin và renderer, chỉ dùng biến theme và color scheme đã kiểm AA. Mỗi section có ảnh thu nhỏ ở "Thêm section" và trong `TemplateThumb`, và qua mọi test `render.spec.tsx` như section cũ.
+  - **Ảnh mẫu (TP8).** Là minh họa PLP tự vẽ (SVG trong repo), không có người, chỉ cho trang làm trên PLP. Không dùng ảnh của Unsplash, Pexels, Envato hay Freepik. Ảnh AI chỉ được dùng khi có cam kết bồi thường, và chỉ cho đồ vật hoặc không gian.
+    - Mỗi ảnh được vẽ thành WebP lúc build bằng `sharp` (dependency sẵn có), và nằm trong storage ở `public/system/samples/`. SVG không bao giờ được phục vụ (ADR-012).
+    - Mẫu hệ thống trỏ tới ảnh mẫu bằng khóa. Khi tạo trang hoặc áp mẫu, ảnh được chép (`AssetStorage.copy`, như template của workspace ở ADR-030) thành asset của chính site đó. Đường dẫn của ảnh nằm trong `samplePaths`.
+    - Editor gắn nhãn "Ảnh mẫu" lên ảnh còn trong `samplePaths`. Thay ảnh thì nhãn mất. Cảnh báo `sample_content` ở màn 05 đếm cả ảnh mẫu.
+    - Ảnh thu nhỏ ở màn 17 và bản xem trước ở màn 18 dùng URL public của ảnh mẫu.
+  - **12 mẫu đợt B (TP9).** Chữ theo chuẩn ADR-037, `designStyle` là `vietnam`, phiên bản 1.
+    - Chỗ đề xuất có "form nhiều bước" hoặc "form chọn phiên bản" thì dùng `lead_form` có ô lời nhắn với gợi ý cụ thể. Chỗ có "hero ảnh nền" thì dùng `hero:background`.
+
+    | Mẫu                           | Ngành               | Mục tiêu           | Theme    |
+    | ----------------------------- | ------------------- | ------------------ | -------- |
+    | Niềng răng trả góp            | Nha khoa & y tế     | Ưu đãi             | Lam Sứ   |
+    | Phòng khám minh bạch          | Nha khoa & y tế     | Thu lead           | Lam Sứ   |
+    | Buổi trải nghiệm đầu tiên     | Spa & làm đẹp       | Thu lead           | Đất nung |
+    | Ưu đãi theo mùa cao cấp       | Spa & làm đẹp       | Ưu đãi             | Đêm vàng |
+    | Báo giá dự toán trọn gói      | Nội thất & xây dựng | Thu lead           | Ấn bản   |
+    | Tham quan nhà mẫu             | Nội thất & xây dựng | Sự kiện            | Ấn bản   |
+    | Lái thử và báo giá lăn bánh   | Ô tô & xe           | Thu lead           | Lửa thép |
+    | Bảng giá và mặt bằng          | Bất động sản        | Thu lead           | Đêm vàng |
+    | Kiểm tra trình độ miễn phí    | Giáo dục            | Thu lead           | Lam Sứ   |
+    | Tập thử 3 buổi                | Thể hình            | Ưu đãi             | Lửa thép |
+    | Khảo sát điện mặt trời áp mái | Dịch vụ tại nhà     | Thu lead           | Bạc hà   |
+    | Thực đơn và đặt bàn           | Nhà hàng & F&B      | Giới thiệu dịch vụ | Đất nung |
 - **Ngoài phạm vi:** form có câu hỏi chọn nhanh (cần sửa ADR-016, chưa chốt), mã QR, bộ đếm số đăng ký, mẫu theo mùa, đợt C.
 - **Reason:**
   - Một phong cách khác ở hình khối và kiểu chữ chứ không chỉ ở màu. Gói những thứ đó vào preset thì đa dạng mà vẫn không có styling tự do.
@@ -3543,7 +3593,10 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
   - `ThemePreset` thêm `shape` và `type`; mọi section đọc biến CSS mới.
   - `templateSummarySchema` thêm `themePresetId` và `designStyle`, đều null cho template của workspace và Marketplace.
   - Admin và renderer tải thêm 11 font. Font không preload nên trang chỉ tải font của theme mình dùng.
-  - Thư viện có 31 mẫu hệ thống sau Mốc 1, khoảng 43 mẫu sau Mốc 2.
+  - Thư viện có 31 mẫu hệ thống sau Mốc 1, 43 mẫu sau Mốc 2.
+  - Mốc 2: `sectionTypes` có 18 loại; `CheckItem.code` thêm `offer_expired`; panel thuộc tính có field `date` và `number`.
+  - Renderer thêm một đoạn script cho ưu đãi có hạn chót.
+  - Storage có thêm tiền tố `public/system/samples/`. Mỗi trang tạo từ mẫu đợt B nhận một bản chép ảnh mẫu, nên tốn thêm dung lượng storage.
 
 ---
 
@@ -3723,18 +3776,19 @@ MP2 đi trước MP3: giấy phép miễn phí đủ để làm và kiểm thử
 
 **Thư viện mẫu v2** (chủ sản phẩm yêu cầu ngày 2026-12-02, ADR-037):
 
-| Lát | Nội dung                                                                                                                        | Màn        | Trạng thái |
-| --- | ------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- |
-| TP0 | ADR-037, bổ sung ADR-006, 030, 032                                                                                              | —          | Xong       |
-| TP1 | Chữ mẫu dùng được cho 12 mẫu (phiên bản 3), bỏ Trước & sau ở mẫu thẩm mỹ, nút dải CTA dẫn tới liên hệ, kiểm tra `claim_review`  | 17, 18, 05 | Xong       |
-| TP2 | Bốn ngành mới, 7 mẫu mới chỉ dùng section đã có                                                                                 | 17, 18     | Xong       |
-| TP3 | Theme preset v2 (hình khối, kiểu chữ), 11 preset mới có font tiếng Việt (ADR-038)                                               | 11, 17     | Xong       |
-| TP4 | Mẫu có theme và phong cách, lọc "Phong cách", áp theme của mẫu cho site khi tạo trang hay áp mẫu                                | 17, 18, 03 | Xong       |
-| TP5 | Variant phong cách: hero chữ lớn, bento, "Bạn đang gặp…?", số lớn, câu chuyện, thanh ưu đãi, thanh dính đáy, chân trang pháp lý | 04, 03     | Xong       |
-| TP6 | 12 mẫu phong cách quốc gia                                                                                                      | 17, 18     | Xong       |
-| TP7 | Section `offer`, `pricing`, `team`, `credentials`, `location`, `gallery` (Mốc 2)                                                | 04, 03     | Chưa làm   |
-| TP8 | Ảnh mẫu minh họa (Mốc 2)                                                                                                        | 03, 05     | Chưa làm   |
-| TP9 | 12 mẫu đợt B (Mốc 2)                                                                                                            | 17, 18     | Chưa làm   |
+| Lát  | Nội dung                                                                                                                        | Màn        | Trạng thái |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- |
+| TP0  | ADR-037, bổ sung ADR-006, 030, 032                                                                                              | —          | Xong       |
+| TP1  | Chữ mẫu dùng được cho 12 mẫu (phiên bản 3), bỏ Trước & sau ở mẫu thẩm mỹ, nút dải CTA dẫn tới liên hệ, kiểm tra `claim_review`  | 17, 18, 05 | Xong       |
+| TP2  | Bốn ngành mới, 7 mẫu mới chỉ dùng section đã có                                                                                 | 17, 18     | Xong       |
+| TP3  | Theme preset v2 (hình khối, kiểu chữ), 11 preset mới có font tiếng Việt (ADR-038)                                               | 11, 17     | Xong       |
+| TP4  | Mẫu có theme và phong cách, lọc "Phong cách", áp theme của mẫu cho site khi tạo trang hay áp mẫu                                | 17, 18, 03 | Xong       |
+| TP5  | Variant phong cách: hero chữ lớn, bento, "Bạn đang gặp…?", số lớn, câu chuyện, thanh ưu đãi, thanh dính đáy, chân trang pháp lý | 04, 03     | Xong       |
+| TP6  | 12 mẫu phong cách quốc gia                                                                                                      | 17, 18     | Xong       |
+| TP7a | Section `offer`, `pricing`, `location`, field `date` và `number`, kiểm tra `offer_expired`, đếm ngược ở renderer (Mốc 2)        | 04, 03, 09 | Xong       |
+| TP7b | Section `team`, `credentials`, `gallery` (Mốc 2)                                                                                | 04, 03     | Chưa làm   |
+| TP8  | Ảnh mẫu minh họa (Mốc 2)                                                                                                        | 03, 05     | Chưa làm   |
+| TP9  | 12 mẫu đợt B (Mốc 2)                                                                                                            | 17, 18     | Chưa làm   |
 
 **Hoàn thành đợt A** khi một E2E chạy xanh toàn bộ chuỗi:
 
@@ -3747,6 +3801,14 @@ MP2 đi trước MP3: giấy phép miễn phí đủ để làm và kiểm thử
 1. Thư viện lọc "Phong cách: Nhật Bản" ra đúng 2 mẫu, mỗi ảnh thu nhỏ vẽ bằng theme "Giấy dó".
 2. Chủ sở hữu tạo trang từ một mẫu Nhật Bản, giữ ô "Dùng màu và chữ của mẫu cho cả site" → site đổi theme, editor vẽ bằng theme mới.
 3. Xuất bản → trang live dùng font và màu của theme mới; một trang đã xuất bản trước đó vẫn giữ theme cũ.
+
+**Hoàn thành Mốc 2 của đợt B** khi một E2E chạy xanh toàn bộ chuỗi:
+
+1. Thư viện template có 43 mẫu hệ thống. Lọc ngành "Nha khoa & y tế" và mục tiêu "Ưu đãi" ra "Niềng răng trả góp". Ảnh thu nhỏ có ảnh mẫu.
+2. Tạo trang từ mẫu đó. Bản nháp có ưu đãi (hạn chót, số suất), bảng giá trả góp có tổng chi phí, đội ngũ, dải giấy phép và địa điểm. Ảnh mang nhãn "Ảnh mẫu".
+3. Xóa tổng chi phí của một mục trả góp → màn 05 chặn xuất bản. Điền lại → còn cảnh báo chữ mẫu và ảnh mẫu → thay một ảnh mẫu thì nhãn của ảnh đó mất. Bỏ qua các cảnh báo → xuất bản.
+4. Trang live ở 375 px: đếm ngược chạy; "Chỉ đường" là link `https` tới Google Maps, mở tab mới; trang không tải script nào ngoài renderer; thư viện ảnh cuộn ngang được.
+5. Đồng hồ thử qua hạn chót → khối ưu đãi ghi "Ưu đãi đã kết thúc", không còn đếm ngược và nút.
 
 ## 6. Trước khi phát hành
 

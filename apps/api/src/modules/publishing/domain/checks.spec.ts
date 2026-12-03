@@ -28,6 +28,8 @@ const PAGE_ID = 'aaaaaaaaaaaaaaaaaaaaaaaa';
 const OTHER_PAGE_ID = 'bbbbbbbbbbbbbbbbbbbbbbbb';
 const ASSET_ID = 'cccccccccccccccccccccccc';
 const MISSING_ASSET_ID = 'dddddddddddddddddddddddd';
+/** 12:00 on 3 December 2026 in Vietnam. */
+const NOW = new Date('2026-12-03T05:00:00.000Z');
 
 function run(
   sections: SectionInstance[] | Composition,
@@ -40,6 +42,7 @@ function run(
     leadCaptureGaps?: LeadCaptureGap[];
     leadDestinationReady?: boolean;
     address?: SiteAddressCheck;
+    now?: Date;
   } = {},
 ) {
   const input: ChecksInput = {
@@ -55,6 +58,7 @@ function run(
     leadCaptureGaps: options.leadCaptureGaps ?? [],
     leadDestinationReady: options.leadDestinationReady ?? true,
     address: options.address ?? { kind: 'default' },
+    now: options.now ?? NOW,
   };
   return checksResultSchema.parse(evaluateChecks(input));
 }
@@ -670,6 +674,89 @@ describe('evaluateChecks: sections of the 2026-11-02 cards (ADR-007)', () => {
     const item = only(run([steps]).blocking, 'required_field_empty');
     expect(item.title).toBe('Bước 2 trong section “Lợi ích” chưa có tiêu đề');
     expect(codes(run([steps]).warnings)).toEqual([]);
+  });
+});
+
+describe('evaluateChecks: offer, pricing and location (ADR-038)', () => {
+  function section(type: SectionInstance['type'], variant: string, id: string): SectionInstance {
+    return { ...sampleSection(type, variant, id), samplePaths: [] };
+  }
+
+  function change(target: SectionInstance, changes: Record<string, unknown>): SectionInstance {
+    let content = target.content;
+    for (const [path, value] of Object.entries(changes)) {
+      content = setAtPath(content, path, value);
+    }
+    return { ...target, content };
+  }
+
+  const LINKED = { label: 'Nhận ưu đãi', link: { kind: 'url', url: 'https://example.com' } };
+
+  it('needs the deadline of "Có hạn chót" and the places of "Số suất có hạn"', () => {
+    const deadline = change(section('offer', 'deadline', 'offr00000001'), { cta: LINKED });
+    expect(run([deadline]).blocking.map((item) => item.title)).toEqual([
+      'Section “Ưu đãi” chưa có hạn chót',
+    ]);
+    const slots = change(section('offer', 'slots', 'offr00000002'), { cta: LINKED });
+    expect(run([slots]).blocking.map((item) => item.title)).toEqual([
+      'Section “Ưu đãi” chưa có số suất còn lại',
+    ]);
+    expect(run([change(slots, { slots: 20 })]).blocking).toEqual([]);
+    // A card has neither, and asks for neither.
+    expect(
+      run([change(section('offer', 'card', 'offr00000003'), { cta: LINKED })]).blocking,
+    ).toEqual([]);
+  });
+
+  it('warns about an offer past its deadline, from midnight in Vietnam', () => {
+    const offer = change(section('offer', 'deadline', 'offr00000001'), {
+      cta: LINKED,
+      deadline: '2026-12-02',
+    });
+    const warning = only(run([offer]).warnings, 'offer_expired');
+    expect(warning.title).toBe('Ưu đãi ở section “Ưu đãi” đã hết hạn ngày 02/12/2026');
+    expect(warning.target).toEqual({
+      kind: 'section',
+      sectionId: offer.id,
+      fieldPath: 'deadline',
+    });
+    const lastMinute = new Date('2026-12-02T16:59:59.000Z');
+    expect(codes(run([offer], { now: lastMinute }).warnings)).not.toContain('offer_expired');
+    // Only "Có hạn chót" shows its deadline.
+    expect(codes(run([{ ...offer, variant: 'card' }]).warnings)).not.toContain('offer_expired');
+  });
+
+  it('blocks an installment without its total cost', () => {
+    let plan = section('pricing', 'installment', 'pric00000001');
+    const missing = run([plan]).blocking;
+    expect(missing.map((item) => item.title)).toEqual([
+      'Gói 1 trong section “Bảng giá” chưa có tổng chi phí',
+      'Gói 2 trong section “Bảng giá” chưa có tổng chi phí',
+      'Gói 3 trong section “Bảng giá” chưa có tổng chi phí',
+    ]);
+    plan = change(plan, {
+      'items.0.total': '15.000.000đ',
+      'items.1.total': '29.000.000đ',
+      'items.2.total': '45.000.000đ',
+    });
+    expect(run([plan]).blocking).toEqual([]);
+    // Plans side by side state no installment.
+    expect(run([{ ...section('pricing', 'tiers', 'pric00000002') }]).blocking).toEqual([]);
+  });
+
+  it('reads prices for wording advertising law restricts', () => {
+    const plan = change(section('pricing', 'list', 'pric00000001'), {
+      'items.0.price': 'Rẻ nhất 99.000đ',
+    });
+    expect(codes(run([plan]).warnings)).toContain('claim_review');
+  });
+
+  it('needs the address of every place', () => {
+    const branches = section('location', 'branches', 'locn00000001');
+    expect(run([branches]).blocking.map((item) => item.title)).toEqual([
+      'Địa điểm 1 trong section “Địa điểm” chưa có địa chỉ',
+      'Địa điểm 2 trong section “Địa điểm” chưa có địa chỉ',
+    ]);
   });
 });
 

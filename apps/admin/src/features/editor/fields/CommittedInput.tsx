@@ -15,7 +15,7 @@ export interface CommittedInputProps {
   /** What still has to be filled in before publishing; the value may be saved meanwhile. */
   warning?: ReactNode;
   type?: 'text' | 'url' | 'tel';
-  inputMode?: 'text' | 'url' | 'tel';
+  inputMode?: 'text' | 'url' | 'tel' | 'numeric';
   mono?: boolean;
 }
 

@@ -44,6 +44,9 @@ const COPY: Readonly<Record<string, Readonly<Record<string, string>>>> = {
     note: 'Kết quả có thể khác nhau tùy từng người.',
   },
   stats: { heading: 'Những con số nói thay chúng tôi' },
+  offer: { name: 'Ưu đãi dành cho khách hàng mới', cta: 'Nhận ưu đãi ngay' },
+  pricing: { heading: 'Bảng giá rõ ràng, không phát sinh', cta: 'Nhận báo giá' },
+  location: { heading: 'Ghé thăm chúng tôi' },
   faq: { heading: 'Câu hỏi thường gặp' },
   lead_form: {
     heading: 'Đăng ký nhận tư vấn',

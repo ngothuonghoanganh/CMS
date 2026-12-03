@@ -148,6 +148,7 @@ export class PageEvaluator {
       slug: row.publishedSlug,
     }));
 
+    const now = new Date();
     return pages.map((page) => {
       const pageId = page._id.toHexString();
       const liveRelease = this.liveReleaseOf(page, liveReleases);
@@ -165,6 +166,7 @@ export class PageEvaluator {
         leadCaptureGaps,
         leadDestinationReady,
         address,
+        now,
       });
       const event = pointerEvents.get(pageId);
       const approval = approvals.get(pageId);
