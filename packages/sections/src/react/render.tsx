@@ -3,9 +3,11 @@ import type { ComponentType, ReactElement } from 'react';
 import type { z } from 'zod';
 import { beforeAfterContentSchema } from '../schema/sections/before-after.js';
 import { benefitsContentSchema } from '../schema/sections/benefits.js';
+import { credentialsContentSchema } from '../schema/sections/credentials.js';
 import { ctaBandContentSchema } from '../schema/sections/cta-band.js';
 import { faqContentSchema } from '../schema/sections/faq.js';
 import { footerContentSchema } from '../schema/sections/footer.js';
+import { galleryContentSchema } from '../schema/sections/gallery.js';
 import { heroContentSchema } from '../schema/sections/hero.js';
 import { leadFormContentSchema } from '../schema/sections/lead-form.js';
 import { locationContentSchema } from '../schema/sections/location.js';
@@ -15,14 +17,17 @@ import { offerContentSchema } from '../schema/sections/offer.js';
 import { pricingContentSchema } from '../schema/sections/pricing.js';
 import { quickContactContentSchema } from '../schema/sections/quick-contact.js';
 import { statsContentSchema } from '../schema/sections/stats.js';
+import { teamContentSchema } from '../schema/sections/team.js';
 import { testimonialsContentSchema } from '../schema/sections/testimonials.js';
 import type { RenderContext } from './context.js';
 import frame from './frame.module.css';
 import { BeforeAfterSection } from './sections/BeforeAfter.js';
 import { BenefitsSection } from './sections/Benefits.js';
+import { CredentialsSection } from './sections/Credentials.js';
 import { CtaBandSection } from './sections/CtaBand.js';
 import { FaqSection } from './sections/Faq.js';
 import { FooterSection } from './sections/Footer.js';
+import { GallerySection } from './sections/Gallery.js';
 import { HeroSection } from './sections/Hero.js';
 import { LeadFormSection } from './sections/LeadForm.js';
 import { LocationSection } from './sections/Location.js';
@@ -32,6 +37,7 @@ import { OfferSection } from './sections/Offer.js';
 import { PricingSection } from './sections/Pricing.js';
 import { QuickContactSection } from './sections/QuickContact.js';
 import { StatsSection } from './sections/Stats.js';
+import { TeamSection } from './sections/Team.js';
 import { TestimonialsSection } from './sections/Testimonials.js';
 import type { SectionProps } from './types.js';
 
@@ -79,6 +85,12 @@ export function renderSectionContent(
       return renderWith(beforeAfterContentSchema, BeforeAfterSection, section, ctx, leading);
     case 'stats':
       return renderWith(statsContentSchema, StatsSection, section, ctx, leading);
+    case 'team':
+      return renderWith(teamContentSchema, TeamSection, section, ctx, leading);
+    case 'credentials':
+      return renderWith(credentialsContentSchema, CredentialsSection, section, ctx, leading);
+    case 'gallery':
+      return renderWith(galleryContentSchema, GallerySection, section, ctx, leading);
     case 'offer':
       return renderWith(offerContentSchema, OfferSection, section, ctx, leading);
     case 'pricing':

@@ -8,6 +8,11 @@ interface FieldBase {
   help?: string;
   /** An empty value blocks publishing (`required_field_empty`). Drafts may stay empty. */
   required?: boolean;
+  /**
+   * Required only while the sibling field with this key holds a value: a rating needs its source
+   * (ADR-038). Like `required`, it blocks publishing, never saving.
+   */
+  requiredWith?: string;
 }
 
 export interface TextField extends FieldBase {
@@ -127,13 +132,25 @@ export interface SectionVariant {
 }
 
 export type SectionCategory =
-  'navigation' | 'hero' | 'benefits' | 'social' | 'offer' | 'faq' | 'form' | 'cta' | 'footer';
+  | 'navigation'
+  | 'hero'
+  | 'benefits'
+  | 'social'
+  | 'team'
+  | 'gallery'
+  | 'offer'
+  | 'faq'
+  | 'form'
+  | 'cta'
+  | 'footer';
 
 export const sectionCategoryLabels: Record<SectionCategory, string> = {
   navigation: 'Thanh điều hướng',
   hero: 'Hero',
   benefits: 'Lợi ích & tính năng',
   social: 'Bằng chứng xã hội',
+  team: 'Đội ngũ & uy tín',
+  gallery: 'Hình ảnh',
   offer: 'Ưu đãi & bảng giá',
   faq: 'Câu hỏi thường gặp',
   form: 'Form & liên hệ',

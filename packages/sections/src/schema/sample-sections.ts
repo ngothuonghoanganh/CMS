@@ -1,9 +1,11 @@
 import { EMPTY_IMAGE, type SectionType } from '@plp/contracts';
 import type { BeforeAfterContent } from './sections/before-after.js';
 import type { BenefitsContent, benefitIcons } from './sections/benefits.js';
+import type { CredentialsContent } from './sections/credentials.js';
 import type { CtaBandContent } from './sections/cta-band.js';
 import type { FaqContent } from './sections/faq.js';
 import type { FooterContent } from './sections/footer.js';
+import type { GalleryContent } from './sections/gallery.js';
 import type { HeroContent } from './sections/hero.js';
 import type { LeadFormContent } from './sections/lead-form.js';
 import type { LocationContent } from './sections/location.js';
@@ -13,6 +15,7 @@ import type { OfferContent } from './sections/offer.js';
 import type { PricingContent } from './sections/pricing.js';
 import type { QuickContactContent } from './sections/quick-contact.js';
 import type { StatsContent } from './sections/stats.js';
+import type { TeamContent } from './sections/team.js';
 import type { TestimonialsContent } from './sections/testimonials.js';
 
 /*
@@ -29,6 +32,9 @@ interface ContentByType {
   logos: LogosContent;
   before_after: BeforeAfterContent;
   stats: StatsContent;
+  team: TeamContent;
+  credentials: CredentialsContent;
+  gallery: GalleryContent;
   offer: OfferContent;
   pricing: PricingContent;
   faq: FaqContent;
