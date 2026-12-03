@@ -127,8 +127,10 @@
     font-size: 32px;
   }
 
+  /* Cards keep one width and center as a group, so a team of 2 or 3 does not hug the left edge. */
   .people {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 250px));
+    justify-content: center;
     gap: 32px 24px;
   }
 
@@ -142,11 +144,5 @@
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     align-items: center;
     gap: 40px;
-  }
-}
-
-@container plp-page (width >= 1024px) {
-  .people {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
