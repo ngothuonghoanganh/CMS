@@ -415,6 +415,23 @@ describe('editor store: layout and visibility', () => {
     expect(getAtPath(sectionById(store, id).content, 'items')).toHaveLength(1);
   });
 
+  it('gives a bar without a menu two sample menu items when it takes a menu layout (ADR-039)', () => {
+    const store = makeStore();
+    const navbar = 'navbar000001';
+    expect(getAtPath(sectionById(store, navbar).content, 'links')).toBeUndefined();
+    expect(store.getState().setVariant(navbar, 'menu')).toBe(true);
+    const menu = sectionById(store, navbar);
+    expect(getAtPath(menu.content, 'links')).toHaveLength(2);
+    expect(getAtPath(menu.content, 'links.0.link.link')).toEqual({
+      kind: 'section',
+      sectionId: '',
+    });
+    expect(menu.samplePaths).toEqual(
+      expect.arrayContaining(['links.0.link.label', 'links.1.link.label']),
+    );
+    expect(store.getState().removeListItem(navbar, 'links', 1)).toBe(false);
+  });
+
   it('keeps a process to its 5 steps, and refuses it to a list with more', () => {
     const store = makeStore();
     expect(store.getState().setVariant(BENEFITS, 'steps')).toBe(true);

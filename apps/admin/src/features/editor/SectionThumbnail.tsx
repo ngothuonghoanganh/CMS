@@ -99,6 +99,32 @@ const layouts = {
     blk('36%', 0),
     blk('22%', 14, 'accent', 99),
   ],
+  // Navigation bars with a menu (ADR-039).
+  navbarMenu: [
+    blk('20%', 10, 'dark'),
+    blk('10%', 5),
+    blk('10%', 5),
+    blk('10%', 5),
+    blk('20%', 14, 'accent', 99),
+  ],
+  navbarCentered: [
+    blk('12%', 5),
+    blk('12%', 5),
+    blk('20%', 10, 'dark'),
+    blk('12%', 5),
+    blk('20%', 14, 'accent', 99),
+  ],
+  navbarOverlay: [blk('100%', 56, 'dark', 6), blk('100%', 0), blk('30%', 4), blk('30%', 4)],
+  navbarStrip: [
+    blk('24%', 5),
+    blk('24%', 5),
+    blk('24%', 5),
+    blk('100%', 0),
+    blk('20%', 10, 'dark'),
+    blk('10%', 5),
+    blk('10%', 5),
+    blk('20%', 14, 'accent', 99),
+  ],
   heroStatement: [
     blk('92%', 14, 'dark'),
     blk('70%', 14, 'dark'),
@@ -267,7 +293,17 @@ const layouts = {
 function layoutOf(type: SectionType, variant: string): Block[] {
   switch (type) {
     case 'navbar':
-      return variant === 'announcement' ? layouts.navbarAnnouncement : layouts.navbar;
+      return variant === 'announcement'
+        ? layouts.navbarAnnouncement
+        : variant === 'menu'
+          ? layouts.navbarMenu
+          : variant === 'centered'
+            ? layouts.navbarCentered
+            : variant === 'overlay'
+              ? layouts.navbarOverlay
+              : variant === 'info_strip'
+                ? layouts.navbarStrip
+                : layouts.navbar;
     case 'hero':
       return variant === 'statement'
         ? layouts.heroStatement

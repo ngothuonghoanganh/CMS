@@ -14,6 +14,7 @@ import {
   getVariant,
   listLabelsOf,
   listMaximum,
+  navbarOverlayActive,
   type SectionVariant,
   themePresets,
 } from '@plp/sections/schema';
@@ -77,6 +78,25 @@ function variantBlocker(
   return null;
 }
 
+/**
+ * What “Trong suốt trên Hero” does on this page (ADR-039): the canvas always draws it as
+ * “Logo · menu · nút”, and the live page lies see-through only over a Hero “Ảnh nền” with a photo.
+ */
+function OverlayNote({ section }: { section: SectionInstance }) {
+  const sections = useEditor((state) => state.draft.composition.sections);
+  if (section.type !== 'navbar' || section.variant !== 'overlay') {
+    return null;
+  }
+  const active = navbarOverlayActive(sections, () => true);
+  return (
+    <p className={styles.help}>
+      {active
+        ? 'Trên trang thật, thanh nằm trong suốt trên ảnh của Hero. Trong trình sửa thanh hiện như “Logo · menu · nút”; mở Xem trước để thấy.'
+        : 'Thanh chỉ trong suốt khi section ngay sau là Hero “Ảnh nền” đã có ảnh. Lúc này thanh hiện như “Logo · menu · nút”.'}
+    </p>
+  );
+}
+
 function LayoutGroup({ section }: { section: SectionInstance }) {
   const store = useEditorStoreApi();
   const blockerId = useId();
@@ -124,6 +144,7 @@ function LayoutGroup({ section }: { section: SectionInstance }) {
               </p>
             );
           })}
+          <OverlayNote section={section} />
         </>
       ) : null}
       <div className={styles.row}>

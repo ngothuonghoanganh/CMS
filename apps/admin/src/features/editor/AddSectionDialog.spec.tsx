@@ -17,7 +17,7 @@ describe('AddSectionDialog', () => {
     const dialog = screen.getByRole('dialog', { name: 'Thêm section' });
     expect(dialog).toHaveAccessibleDescription('Chèn sau Hero · vị trí 3 / 6');
     const hero = categoryNav().getByRole('button', { name: /^Thanh điều hướng/ });
-    expect(hero).toHaveTextContent('2');
+    expect(hero).toHaveTextContent('6');
     expect(categoryNav().getByRole('button', { name: /^Hero/ })).toHaveTextContent('4');
     expect(
       screen.getByText(
