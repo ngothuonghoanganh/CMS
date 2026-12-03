@@ -25,6 +25,14 @@ describe('inferIndustry', () => {
     expect(inferIndustry(brief('Yoga studio', 'Small classes with a personal trainer'))).toBe(
       'fitness',
     );
+    expect(inferIndustry(brief('Thiết kế nội thất căn hộ', 'Thi công trọn gói'))).toBe(
+      'interior_construction',
+    );
+    expect(inferIndustry(brief('Đại lý xe điện', 'Đăng ký lái thử cuối tuần'))).toBe('automotive');
+    expect(
+      inferIndustry(brief('Vệ sinh máy lạnh tại nhà', 'Thợ điện lạnh có mặt trong ngày')),
+    ).toBe('home_services');
+    expect(inferIndustry(brief('Tour Đà Lạt 3 ngày 2 đêm', 'Khách sạn trung tâm'))).toBe('travel');
   });
 
   it('matches words typed without diacritics, and whole words only', () => {
@@ -35,6 +43,8 @@ describe('inferIndustry', () => {
     );
     // "spa" inside another word names nothing.
     expect(inferIndustry(brief('Spaghetti tự làm'))).toBe(null);
+    // "nói thật" is no furniture, nor is building a brand any construction.
+    expect(inferIndustry(brief('Nói thật về xây dựng thương hiệu'))).toBe(null);
   });
 
   it('takes the industry named most, and the first listed on a tie', () => {

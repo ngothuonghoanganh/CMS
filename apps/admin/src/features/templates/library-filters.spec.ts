@@ -25,6 +25,18 @@ import {
 
 const ALL: LibraryQuery = { tab: 'all', query: '', filters: NO_FILTERS };
 
+/** The event templates of the catalog, in its order. */
+const EVENTS = [
+  'Webinar trực tuyến',
+  'Sự kiện mở bán dự án',
+  'Đăng ký lái thử',
+  'Workshop kỹ năng cuối tuần',
+  'Hội thảo du học',
+];
+
+/** Templates per industry, in the order of the filter: the six of board 17, then ADR-037's four. */
+const INDUSTRY_COUNTS = [2, 2, 4, 3, 2, 2, 1, 1, 1, 1];
+
 function names(query: Partial<LibraryQuery>): string[] {
   return visibleTemplates(templateSummaries, { ...ALL, ...query }).map((item) => item.name);
 }
@@ -39,19 +51,19 @@ describe('tabs', () => {
 
   it('counts the templates of each tab', () => {
     expect(tabCounts(templateSummaries)).toEqual({
-      all: 12,
-      system: 12,
+      all: 19,
+      system: 19,
       workspace: 0,
       marketplace: 0,
     });
-    expect(names({ tab: 'system' })).toHaveLength(12);
+    expect(names({ tab: 'system' })).toHaveLength(19);
   });
 
   it('lists the workspace’s own templates in “Tất cả” and in “Của workspace” (G2)', () => {
     const own = workspaceSummaryFixture();
     const library = [...templateSummaries, own];
     expect(tabOf('workspace')).toBe('workspace');
-    expect(tabCounts(library)).toEqual({ all: 13, system: 12, workspace: 1, marketplace: 0 });
+    expect(tabCounts(library)).toEqual({ all: 20, system: 19, workspace: 1, marketplace: 0 });
     expect(visibleTemplates(library, { ...ALL, tab: 'workspace' })).toEqual([own]);
     expect(visibleTemplates(library, ALL)).toContain(own);
   });
@@ -65,7 +77,7 @@ describe('tabs', () => {
     });
     const library = [...templateSummaries, owned, unowned];
     expect(tabOf('marketplace')).toBe('marketplace');
-    expect(tabCounts(library)).toEqual({ all: 14, system: 12, workspace: 0, marketplace: 1 });
+    expect(tabCounts(library)).toEqual({ all: 21, system: 19, workspace: 0, marketplace: 1 });
     expect(visibleTemplates(library, { ...ALL, tab: 'marketplace' })).toEqual([owned]);
     expect(visibleTemplates(library, ALL)).toEqual(expect.arrayContaining([owned, unowned]));
     expect(visibleTemplates(library, { ...ALL, tab: 'system' })).not.toContain(owned);
@@ -120,7 +132,7 @@ describe('search', () => {
       'Giới thiệu phòng khám',
     ]);
     // The goal "Sự kiện / webinar" holds the word too.
-    expect(names({ query: 'webin' })).toEqual(['Webinar trực tuyến', 'Sự kiện mở bán dự án']);
+    expect(names({ query: 'webin' })).toEqual(EVENTS);
     expect(names({ query: 'F&B' })).toEqual([
       'Thực đơn mới & đặt bàn',
       'Danh sách chờ ngày khai trương',
@@ -137,10 +149,7 @@ describe('search', () => {
 
 describe('filters', () => {
   it('keeps any checked goal and any checked industry, and both groups at once', () => {
-    expect(names({ filters: withGoal(NO_FILTERS, 'event', true) })).toEqual([
-      'Webinar trực tuyến',
-      'Sự kiện mở bán dự án',
-    ]);
+    expect(names({ filters: withGoal(NO_FILTERS, 'event', true) })).toEqual(EVENTS);
     const both = withIndustry(withGoal(NO_FILTERS, 'lead', true), 'spa_beauty', true);
     expect(names({ filters: both })).toEqual(['Đặt lịch spa & làm đẹp']);
     expect(names({ filters: withIndustry(both, 'education', true) })).toEqual([
@@ -161,14 +170,14 @@ describe('filters', () => {
   it('counts each option with the choices of the other groups', () => {
     const groups = filterGroups(templateSummaries, ALL);
     expect(groups.goals.map(({ label, count }) => [label, count])).toEqual([
-      ['Thu lead tư vấn', 3],
-      ['Ưu đãi có thời hạn', 2],
-      ['Sự kiện / webinar', 2],
+      ['Thu lead tư vấn', 6],
+      ['Ưu đãi có thời hạn', 3],
+      ['Sự kiện / webinar', 5],
       ['Giới thiệu dịch vụ', 2],
       ['Danh sách chờ', 2],
       ['Giới thiệu doanh nghiệp', 1],
     ]);
-    expect(groups.industries.map(({ count }) => count)).toEqual([2, 2, 2, 2, 2, 2]);
+    expect(groups.industries.map(({ count }) => count)).toEqual(INDUSTRY_COUNTS);
 
     // With "Bất động sản" checked, goals count within it; industries still count every one.
     const realEstate = filterGroups(templateSummaries, {
@@ -176,12 +185,13 @@ describe('filters', () => {
       filters: withIndustry(NO_FILTERS, 'real_estate', true),
     });
     expect(realEstate.goals.filter((option) => option.count > 0).map((o) => o.value)).toEqual([
+      'lead',
       'event',
       'waitlist',
     ]);
     expect(realEstate.industries.find((option) => option.checked)?.value).toBe('real_estate');
-    expect(realEstate.industries.map(({ count }) => count)).toEqual([2, 2, 2, 2, 2, 2]);
-    expect(realEstate.withForm).toEqual({ count: 2, checked: false });
+    expect(realEstate.industries.map(({ count }) => count)).toEqual(INDUSTRY_COUNTS);
+    expect(realEstate.withForm).toEqual({ count: 3, checked: false });
   });
 
   it('counts within the search', () => {

@@ -16,7 +16,8 @@ import { MOTION_FITS } from './motion.js';
 /**
  * Words that name an industry, in Vietnamese and English. They are matched as whole words without
  * diacritics, since many people type without them, so each must stay unambiguous that way: "răng"
- * alone would also be "rạng rỡ", "trường" also "thị trường", "lẩu" also "lâu năm".
+ * alone would also be "rạng rỡ", "trường" also "thị trường", "lẩu" also "lâu năm", "nội thất" also
+ * "nói thật", and "xây dựng" is also a brand's.
  */
 const INDUSTRY_WORDS: Readonly<Record<TemplateIndustry, readonly string[]>> = {
   dental_health: [
@@ -140,6 +141,77 @@ const INDUSTRY_WORDS: Readonly<Record<TemplateIndustry, readonly string[]>> = {
     'workout',
     'personal trainer',
     'pt',
+  ],
+  interior_construction: [
+    'thiết kế nội thất',
+    'thi công nội thất',
+    'đồ nội thất',
+    'thi công',
+    'nhà thầu',
+    'xây nhà',
+    'sửa nhà',
+    'cải tạo nhà',
+    'kiến trúc',
+    'interior',
+    'furniture',
+    'architecture',
+    'construction',
+    'renovation',
+    'contractor',
+  ],
+  automotive: [
+    'ô tô',
+    'xe hơi',
+    'xe máy',
+    'xe điện',
+    'lái thử',
+    'đại lý xe',
+    'showroom',
+    'gara',
+    'garage',
+    'bảo dưỡng xe',
+    'car',
+    'cars',
+    'automotive',
+    'test drive',
+    'dealership',
+    'motorbike',
+  ],
+  home_services: [
+    'máy lạnh',
+    'điều hòa',
+    'điện lạnh',
+    'điện nước',
+    'thợ điện',
+    'ống nước',
+    'thông tắc',
+    'dọn dẹp',
+    'dọn nhà',
+    'giúp việc',
+    'chuyển nhà',
+    'diệt côn trùng',
+    'giặt sofa',
+    'cleaning',
+    'plumber',
+    'plumbing',
+    'handyman',
+    'pest control',
+  ],
+  travel: [
+    'du lịch',
+    'tour',
+    'khách sạn',
+    'homestay',
+    'resort',
+    'lưu trú',
+    'đặt phòng',
+    'vé máy bay',
+    'du thuyền',
+    'travel',
+    'hotel',
+    'hostel',
+    'trip',
+    'vacation',
   ],
 };
 

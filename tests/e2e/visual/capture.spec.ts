@@ -451,6 +451,12 @@ test.describe('Design capture', () => {
       page.getByRole('dialog', { name: 'Áp dụng mẫu vào trang đang sửa' }).getByText('Giữ nguyên'),
     ).toBeVisible();
     await capture(page, 'TemplateDetail-applyToPage');
+    // Templates of two industries the library v2 added (ADR-037).
+    for (const id of ['noi-that-bao-gia', 'goi-tho-trong-ngay']) {
+      await page.goto(`${workspace}/templates/${id}?site=${board.site.id}`);
+      await expect(page.getByRole('region', { name: /^Bản xem trước/ })).toBeVisible();
+      await capture(page, `TemplateDetail-${id}`);
+    }
   });
 
   test('19 WorkspaceTemplates', async ({ page }) => {

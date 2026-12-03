@@ -72,6 +72,11 @@ function realTestimonial(who: string, detail: string) {
   );
 }
 
+/** A figure only the business knows: it starts empty and blocks publishing until filled in (ADR-031). */
+function stat(label: string) {
+  return { value: '', label };
+}
+
 const UPDATED_ON = '2026-12-02';
 
 /*
@@ -1308,6 +1313,813 @@ export const systemTemplates: readonly SystemTemplate[] = [
           text: 'Gọi hoặc nhắn Zalo để hẹn buổi đo chỉ số đầu tiên.',
           call: { label: 'Gọi tư vấn', link: { kind: 'phone', phone: '' } },
           zalo: { label: 'Nhắn Zalo', link: { kind: 'zalo', phone: '' } },
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'goi-tho-trong-ngay',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Gọi thợ trong ngày',
+    description: 'Dịch vụ và giá tham khảo, quy trình thợ đến, số liệu thật và form gọi thợ.',
+    details:
+      'Cho thợ điện lạnh, điện nước hay dịch vụ vệ sinh nhà cửa: dịch vụ và giá tham khảo ngay đầu trang, thợ đến làm như thế nào, vài con số của bạn, cảm nhận khách và form để khách gọi thợ.',
+    goal: 'lead',
+    industry: 'home_services',
+    style: 'bold',
+    motion: 'subtle',
+    sections: [
+      navbar('Gọi thợ', 'Thanh điều hướng · nút gọi thợ'),
+      {
+        type: 'hero',
+        variant: 'split',
+        label: 'Hero · dịch vụ và khu vực',
+        sample: {
+          eyebrow: 'Nhận lịch trong ngày · [Các quận]',
+          heading: 'Sửa máy lạnh, điện nước tại nhà, báo giá trước khi làm',
+          subheading:
+            'Thợ đến kiểm tra, báo giá từng hạng mục và chỉ làm khi bạn đồng ý. Phục vụ từ [giờ] đến [giờ] mỗi ngày, cả cuối tuần.',
+          primaryCta: cta('Đặt lịch thợ đến'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'grid',
+        label: 'Dịch vụ và giá tham khảo',
+        sample: {
+          heading: 'Dịch vụ và giá tham khảo',
+          intro: 'Giá đã gồm công thợ. Vật tư cần thay được báo riêng trước khi làm.',
+          items: [
+            benefit(
+              'sparkles',
+              'Vệ sinh máy lạnh',
+              'Từ [giá] mỗi máy: rửa dàn lạnh, dàn nóng và kiểm tra gas.',
+            ),
+            benefit(
+              'shield',
+              'Sửa điện nước',
+              'Từ [giá]: chập điện, rò nước, thay vòi, thay công tắc và ổ cắm.',
+            ),
+            benefit('check', 'Thông tắc đường ống', 'Từ [giá]: bồn rửa, thoát sàn và bồn cầu.'),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'steps',
+        label: 'Quy trình gọi thợ',
+        sample: {
+          heading: 'Thợ đến làm như thế nào',
+          items: [
+            benefit(
+              'check',
+              'Đặt lịch',
+              'Để lại số điện thoại, chúng tôi gọi lại hẹn giờ thợ đến.',
+            ),
+            benefit(
+              'check',
+              'Kiểm tra và báo giá',
+              'Thợ xem tận nơi và báo giá từng hạng mục trước khi làm.',
+            ),
+            benefit(
+              'check',
+              'Làm và bảo hành',
+              'Làm xong, thợ dọn sạch chỗ làm. Phần đã sửa được bảo hành [số] tháng.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'stats',
+        variant: 'row',
+        label: 'Số liệu · năm làm nghề',
+        sample: {
+          heading: 'Những con số của chúng tôi',
+          items: [stat('năm làm nghề'), stat('kỹ thuật viên'), stat('quận đang phục vụ')],
+        },
+      },
+      {
+        type: 'testimonials',
+        variant: 'cards',
+        label: 'Cảm nhận khách hàng',
+        sample: {
+          heading: 'Khách hàng nói gì',
+          items: [
+            realTestimonial('một khách vệ sinh máy lạnh', 'Khách vệ sinh máy lạnh'),
+            realTestimonial('một khách sửa điện nước', 'Khách sửa điện nước'),
+            realTestimonial('một khách thông tắc đường ống', 'Khách thông tắc'),
+          ],
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq(
+              'Bao lâu thì thợ đến?',
+              'Thường trong [số] giờ sau khi hẹn, tùy khu vực và lịch trong ngày. Chúng tôi báo giờ cụ thể khi gọi lại.',
+            ),
+            faq(
+              'Có mất phí kiểm tra không?',
+              'Không mất phí kiểm tra nếu bạn đồng ý làm. Nếu không làm, phí đi lại là [giá].',
+            ),
+            faq(
+              'Có bảo hành không?',
+              'Có. Phần đã sửa được bảo hành [số] tháng, ghi trên phiếu thợ đưa cho bạn.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form gọi thợ',
+        sample: {
+          heading: 'Đặt lịch thợ đến',
+          description:
+            'Để lại tên, số điện thoại và việc cần làm, chúng tôi gọi lại hẹn giờ cho bạn.',
+          showMessage: true,
+          submitLabel: 'Gọi thợ',
+          successTitle: 'Đã nhận yêu cầu của bạn',
+          successMessage: 'Chúng tôi sẽ gọi lại để hẹn giờ thợ đến trong giờ làm việc.',
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'noi-that-bao-gia',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Nhận báo giá thiết kế nội thất',
+    description: 'Phong cách thiết kế, quy trình 4 bước, dải kêu gọi và form nhận báo giá sơ bộ.',
+    details:
+      'Cho công ty thiết kế và thi công nội thất: các phong cách nhận làm, quy trình từ khảo sát tới bàn giao, câu hỏi về chi phí và form để khách nhận báo giá sơ bộ theo diện tích.',
+    goal: 'lead',
+    industry: 'interior_construction',
+    style: 'minimal',
+    motion: 'luxe',
+    sections: [
+      navbar('Nhận báo giá', 'Thanh điều hướng · nút nhận báo giá'),
+      {
+        type: 'hero',
+        variant: 'split',
+        label: 'Hero · lời mời nhận báo giá',
+        sample: {
+          eyebrow: 'Thiết kế và thi công nội thất · [Thành phố]',
+          heading: 'Nội thất căn hộ theo cách bạn sống, báo giá theo từng hạng mục',
+          subheading:
+            'Kiến trúc sư khảo sát tận nơi, gửi phương án 3D và bảng giá chi tiết trước khi thi công. Nhận làm căn hộ, nhà phố và văn phòng nhỏ.',
+          primaryCta: cta('Nhận báo giá sơ bộ'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'alternate',
+        label: 'Phong cách nhận làm',
+        sample: {
+          heading: 'Phong cách chúng tôi hay làm',
+          items: [
+            benefit(
+              'leaf',
+              'Hiện đại tối giản',
+              'Màu trung tính, gỗ công nghiệp và nhiều chỗ chứa đồ cho căn hộ nhỏ.',
+            ),
+            benefit(
+              'heart',
+              'Ấm cúng kiểu Nhật',
+              'Gỗ sáng màu, ánh sáng tự nhiên, đồ nội thất thấp và gọn.',
+            ),
+            benefit('star', 'Tân cổ điển', 'Phào chỉ, đá và đồng thau cho nhà phố và biệt thự.'),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'steps',
+        label: 'Quy trình 4 bước',
+        sample: {
+          heading: 'Từ khảo sát đến bàn giao',
+          items: [
+            benefit(
+              'check',
+              'Khảo sát',
+              'Kiến trúc sư đo đạc tận nơi và nghe bạn kể về thói quen của gia đình.',
+            ),
+            benefit(
+              'check',
+              'Thiết kế 3D',
+              'Phương án mặt bằng và phối cảnh 3D, chỉnh sửa đến khi bạn ưng.',
+            ),
+            benefit(
+              'check',
+              'Báo giá chi tiết',
+              'Bảng giá theo từng hạng mục, với vật liệu và thương hiệu cụ thể.',
+            ),
+            benefit(
+              'check',
+              'Thi công và bàn giao',
+              'Thi công theo tiến độ trong hợp đồng, bàn giao kèm phiếu bảo hành.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'cta_band',
+        variant: 'band',
+        label: 'Dải kêu gọi · gửi mặt bằng',
+        sample: {
+          heading: 'Có mặt bằng căn hộ? Gửi cho chúng tôi để nhận báo giá sơ bộ',
+          text: 'Báo giá sơ bộ theo diện tích và phong cách bạn chọn, gửi qua Zalo hoặc email.',
+          cta: cta('Gửi mặt bằng'),
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi về chi phí',
+        sample: {
+          heading: 'Câu hỏi về chi phí',
+          items: [
+            faq(
+              'Phí thiết kế tính như thế nào?',
+              '[Số tiền] mỗi m², được trừ vào chi phí thi công nếu bạn thi công cùng chúng tôi.',
+            ),
+            faq(
+              'Thi công một căn hộ mất bao lâu?',
+              'Căn hộ khoảng 70 m² thường mất [số] tuần kể từ ngày ký hợp đồng thi công.',
+            ),
+            faq(
+              'Tôi có được xem vật liệu trước không?',
+              'Có. Bạn chọn vật liệu từ mẫu thật tại văn phòng hoặc showroom của nhà cung cấp.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form nhận báo giá',
+        sample: {
+          heading: 'Nhận báo giá sơ bộ',
+          description:
+            'Cho chúng tôi biết diện tích và loại nhà, kiến trúc sư gọi lại trong giờ làm việc.',
+          showEmail: true,
+          showMessage: true,
+          submitLabel: 'Nhận báo giá',
+          successTitle: 'Đã nhận yêu cầu báo giá',
+          successMessage: 'Kiến trúc sư sẽ gọi lại để hỏi thêm về căn nhà của bạn.',
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'o-to-lai-thu',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Đăng ký lái thử',
+    description: 'Mẫu xe và lịch lái thử, điểm nổi bật, các bước tham gia và form giữ suất lái.',
+    details:
+      'Cho đại lý ô tô hay xe máy điện tổ chức lái thử: mẫu xe và thời gian ngay đầu trang, điểm nổi bật của xe, một buổi lái thử diễn ra thế nào và form đăng ký giữ suất.',
+    goal: 'event',
+    industry: 'automotive',
+    style: 'bold',
+    motion: 'lively',
+    sections: [
+      navbar('Đăng ký lái thử', 'Thanh điều hướng · nút đăng ký'),
+      {
+        type: 'hero',
+        variant: 'split',
+        label: 'Hero · mẫu xe và lịch lái thử',
+        sample: {
+          eyebrow: 'Lái thử cuối tuần · [ngày] · [Đại lý]',
+          heading: 'Lái thử mẫu SUV điện mới ngay cuối tuần này',
+          subheading:
+            'Mỗi lượt 30 phút trên cung đường quanh [khu vực], có chuyên viên đi cùng giải thích tính năng. Mang theo giấy phép lái xe hạng [B].',
+          primaryCta: cta('Giữ suất lái thử'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'grid',
+        label: 'Điểm nổi bật của mẫu xe',
+        sample: {
+          heading: 'Điểm nổi bật của mẫu xe',
+          items: [
+            benefit(
+              'clock',
+              '[Số] km mỗi lần sạc',
+              'Theo công bố của hãng, đủ cho đi lại trong phố cả tuần.',
+            ),
+            benefit(
+              'smile',
+              'Không gian 5 chỗ',
+              'Hàng ghế sau rộng, cốp [số] lít cho chuyến đi gia đình.',
+            ),
+            benefit('shield', 'Hỗ trợ lái', 'Giữ làn, phanh khẩn cấp và camera 360 độ.'),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'steps',
+        label: 'Một buổi lái thử',
+        sample: {
+          heading: 'Một buổi lái thử',
+          items: [
+            benefit('check', 'Đăng ký', 'Chọn khung giờ trên form, đại lý gọi lại xác nhận.'),
+            benefit(
+              'check',
+              'Nghe giới thiệu',
+              'Chuyên viên giới thiệu xe và hướng dẫn trước khi lái.',
+            ),
+            benefit(
+              'check',
+              'Lái thử 30 phút',
+              'Lái trên cung đường có phố, có đường nhanh, chuyên viên ngồi cùng.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'cta_band',
+        variant: 'band',
+        label: 'Dải kêu gọi · giữ suất',
+        sample: {
+          heading: 'Mỗi khung giờ chỉ có [số] suất lái thử',
+          text: 'Khách lái thử nhận [quà tặng] và ưu đãi riêng khi đặt cọc trong ngày.',
+          cta: cta('Chọn giờ lái thử'),
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq('Lái thử có mất phí không?', 'Không. Bạn chỉ cần mang giấy phép lái xe còn hạn.'),
+            faq(
+              'Tôi có thể đi cùng gia đình không?',
+              'Được, xe còn [số] chỗ cho người đi cùng trong lượt lái thử.',
+            ),
+            faq(
+              'Tôi chưa có bằng lái thì sao?',
+              'Bạn vẫn có thể ngồi ghế phụ để trải nghiệm, chuyên viên sẽ lái.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form đăng ký lái thử',
+        sample: {
+          heading: 'Đăng ký lái thử',
+          description: 'Để lại tên, số điện thoại và khung giờ bạn muốn, đại lý gọi lại xác nhận.',
+          showMessage: true,
+          submitLabel: 'Giữ suất lái thử',
+          successTitle: 'Đã nhận đăng ký lái thử',
+          successMessage: 'Đại lý sẽ gọi lại xác nhận khung giờ trong ngày làm việc.',
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'workshop-cuoi-tuan',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Workshop kỹ năng cuối tuần',
+    description: 'Buổi học thực hành, chương trình theo giờ, người hướng dẫn và form giữ chỗ.',
+    details:
+      'Cho lớp học ngắn ngày hay workshop trực tiếp: thời gian, địa điểm và số chỗ ngay đầu trang, chương trình theo giờ, người hướng dẫn, học phí và form giữ chỗ có email để gửi thư xác nhận.',
+    goal: 'event',
+    industry: 'education',
+    style: 'calm',
+    motion: 'lively',
+    sections: [
+      navbar('Giữ chỗ', 'Thanh điều hướng · nút giữ chỗ'),
+      {
+        type: 'hero',
+        variant: 'centered',
+        label: 'Hero · thời gian, địa điểm, số chỗ',
+        sample: {
+          eyebrow: 'Sáng thứ Bảy, [ngày] · [Địa điểm] · [số] chỗ',
+          heading: 'Workshop chụp ảnh sản phẩm bằng điện thoại',
+          subheading:
+            'Ba giờ thực hành với đèn và phông có sẵn. Mang điện thoại của bạn, về nhà với bộ ảnh dùng được cho cửa hàng.',
+          primaryCta: cta('Giữ chỗ'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'steps',
+        label: 'Chương trình theo giờ',
+        sample: {
+          heading: 'Chương trình buổi học',
+          items: [
+            benefit('check', '9:00 · Ánh sáng', 'Bố trí đèn và tận dụng ánh sáng cửa sổ.'),
+            benefit(
+              'check',
+              '10:00 · Bố cục',
+              'Góc chụp, phông nền và đạo cụ cho từng loại sản phẩm.',
+            ),
+            benefit(
+              'check',
+              '11:00 · Chỉnh ảnh',
+              'Chỉnh màu trên điện thoại và xuất ảnh cho sàn thương mại điện tử.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'alternate',
+        label: 'Người hướng dẫn',
+        sample: {
+          heading: 'Người hướng dẫn',
+          items: [
+            benefit(
+              'star',
+              '[Họ tên người hướng dẫn]',
+              '[Số] năm chụp ảnh sản phẩm cho [thương hiệu, cửa hàng].',
+            ),
+            benefit('star', '[Họ tên trợ giảng]', 'Hỗ trợ từng bàn trong giờ thực hành.'),
+          ],
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Học phí và câu hỏi',
+        sample: {
+          heading: 'Học phí và câu hỏi',
+          items: [
+            faq(
+              'Học phí bao nhiêu?',
+              '[Số tiền] một người, đã gồm dụng cụ, tài liệu và trà bánh giữa giờ.',
+            ),
+            faq('Tôi cần mang theo gì?', 'Điện thoại đã sạc đầy và hai ba sản phẩm bạn muốn chụp.'),
+            faq(
+              'Nếu tôi bận vào phút chót?',
+              'Báo trước [số] ngày để chuyển sang buổi sau, hoặc nhường chỗ cho người khác.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form giữ chỗ',
+        sample: {
+          heading: 'Giữ chỗ workshop',
+          description: 'Còn [số] chỗ. Thư xác nhận và hướng dẫn thanh toán được gửi qua email.',
+          showEmail: true,
+          submitLabel: 'Giữ chỗ',
+          successTitle: 'Đã giữ chỗ cho bạn',
+          successMessage: 'Thư xác nhận sẽ được gửi tới email của bạn.',
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'hoi-thao-du-hoc',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Hội thảo du học',
+    description: 'Thời gian, số liệu, quốc gia và trường tham dự, chương trình và form nhận vé.',
+    details:
+      'Cho công ty tư vấn du học tổ chức hội thảo: thời gian và địa điểm, những con số của công ty, các quốc gia và trường tham dự, chương trình buổi gặp và form đăng ký nhận vé qua email.',
+    goal: 'event',
+    industry: 'education',
+    style: 'minimal',
+    motion: 'smooth',
+    sections: [
+      navbar('Nhận vé', 'Thanh điều hướng · nút nhận vé'),
+      {
+        type: 'hero',
+        variant: 'split',
+        label: 'Hero · thời gian và địa điểm',
+        sample: {
+          eyebrow: 'Chủ nhật, [ngày] · [Giờ] · [Địa điểm]',
+          heading: 'Gặp đại diện trường Úc, Canada và Anh trong một buổi sáng',
+          subheading:
+            'Hỏi trực tiếp về ngành học, học phí và học bổng năm [năm]. Mang theo bảng điểm để được tư vấn lộ trình riêng.',
+          primaryCta: cta('Nhận vé tham dự'),
+        },
+      },
+      {
+        type: 'stats',
+        variant: 'row',
+        label: 'Số liệu · công ty tư vấn',
+        sample: {
+          heading: 'Đồng hành cùng học sinh từ năm [năm]',
+          items: [stat('trường đối tác'), stat('năm tư vấn du học'), stat('học sinh đã nhập học')],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'grid',
+        label: 'Quốc gia và trường tham dự',
+        sample: {
+          heading: 'Quốc gia và trường tham dự',
+          items: [
+            benefit('star', 'Úc', '[Số] trường đại học và cao đẳng, có đại diện tuyển sinh.'),
+            benefit('leaf', 'Canada', '[Số] trường, tư vấn chương trình vừa học vừa làm.'),
+            benefit('sparkles', 'Anh', '[Số] trường, tư vấn dự bị đại học và thạc sĩ một năm.'),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'steps',
+        label: 'Chương trình hội thảo',
+        sample: {
+          heading: 'Chương trình hội thảo',
+          items: [
+            benefit('check', '9:00 · Đón khách', 'Nhận vé, tài liệu và chọn bàn trường muốn gặp.'),
+            benefit('check', '9:30 · Chia sẻ chung', 'Học bổng và thủ tục visa năm [năm].'),
+            benefit(
+              'check',
+              '10:30 · Gặp trường',
+              'Hỏi riêng đại diện trường, có phiên dịch khi cần.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form nhận vé',
+        sample: {
+          heading: 'Đăng ký nhận vé tham dự',
+          description: 'Vé miễn phí, gửi qua email kèm sơ đồ chỗ gửi xe.',
+          showEmail: true,
+          showMessage: true,
+          submitLabel: 'Nhận vé',
+          successTitle: 'Đã nhận đăng ký của bạn',
+          successMessage: 'Vé tham dự sẽ được gửi tới email của bạn trước ngày hội thảo.',
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Câu hỏi thường gặp',
+        sample: {
+          items: [
+            faq(
+              'Phụ huynh có đi cùng được không?',
+              'Được. Mỗi vé dành cho một học sinh và [số] người đi cùng.',
+            ),
+            faq(
+              'Tôi cần chuẩn bị gì?',
+              'Bảng điểm gần đây và chứng chỉ tiếng Anh nếu có, để được tư vấn sát hơn.',
+            ),
+            faq(
+              'Có học bổng không?',
+              'Đại diện trường sẽ nói về học bổng năm [năm] và điều kiện của từng loại.',
+            ),
+          ],
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'can-ho-bang-gia',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Nhận bảng giá căn hộ',
+    description: 'Loại căn và giá từ, tiện ích, chính sách thanh toán và form nhận bảng giá.',
+    details:
+      'Cho dự án đang bán: các loại căn với diện tích và giá từ, tiện ích nội khu, câu hỏi về thanh toán và pháp lý, và form để khách nhận bảng giá chi tiết qua Zalo hoặc email.',
+    goal: 'lead',
+    industry: 'real_estate',
+    style: 'calm',
+    motion: 'luxe',
+    sections: [
+      navbar('Nhận bảng giá', 'Thanh điều hướng · nút nhận bảng giá'),
+      {
+        type: 'hero',
+        variant: 'split',
+        label: 'Hero · loại căn và lời mời',
+        sample: {
+          eyebrow: '[Tên dự án] · [Quận]',
+          heading: 'Căn hộ 1–3 phòng ngủ, thanh toán theo tiến độ',
+          subheading:
+            'Bảng giá từng căn, mặt bằng tầng và chính sách tháng [tháng] được gửi qua Zalo hoặc email trong giờ làm việc.',
+          primaryCta: cta('Nhận bảng giá'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'grid',
+        label: 'Loại căn và giá từ',
+        sample: {
+          heading: 'Loại căn và giá từ',
+          intro: 'Giá đã gồm VAT, chưa gồm phí bảo trì. Bảng giá chi tiết theo tầng và hướng.',
+          items: [
+            benefit(
+              'star',
+              '1 phòng ngủ · [diện tích] m²',
+              'Giá từ [số tiền]. Hợp người độc thân và cặp đôi trẻ.',
+            ),
+            benefit(
+              'heart',
+              '2 phòng ngủ · [diện tích] m²',
+              'Giá từ [số tiền]. Hai phòng ngủ, hai phòng tắm.',
+            ),
+            benefit(
+              'smile',
+              '3 phòng ngủ · [diện tích] m²',
+              'Giá từ [số tiền]. Căn góc, ban công hai mặt.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'alternate',
+        label: 'Tiện ích và kết nối',
+        sample: {
+          heading: 'Sống ở [Tên dự án]',
+          items: [
+            benefit(
+              'leaf',
+              'Tiện ích nội khu',
+              'Hồ bơi, phòng gym, sân chơi trẻ em và vườn trên mái.',
+            ),
+            benefit(
+              'clock',
+              'Kết nối',
+              '[Số] phút tới trung tâm, gần trường học, siêu thị và bệnh viện.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'cta_band',
+        variant: 'band',
+        label: 'Dải kêu gọi · bảng giá chi tiết',
+        sample: {
+          heading: 'Xem bảng giá từng căn trước khi đến nhà mẫu',
+          text: 'Chọn căn và hướng bạn thích, chuyên viên giữ lịch xem nhà mẫu cho bạn.',
+          cta: cta('Nhận bảng giá chi tiết'),
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Thanh toán và pháp lý',
+        sample: {
+          heading: 'Thanh toán và pháp lý',
+          items: [
+            faq(
+              'Thanh toán như thế nào?',
+              'Thanh toán theo [số] đợt theo tiến độ xây dựng. Ngân hàng [tên] hỗ trợ vay theo hồ sơ của bạn.',
+            ),
+            faq(
+              'Khi nào nhận nhà?',
+              'Bàn giao dự kiến [quý/năm], hoàn thiện theo danh mục vật liệu trong hợp đồng.',
+            ),
+            faq(
+              'Pháp lý dự án thế nào?',
+              'Dự án đã có [giấy phép xây dựng, giấy tờ đất]. Chuyên viên gửi bản sao khi bạn cần.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form nhận bảng giá',
+        sample: {
+          heading: 'Nhận bảng giá chi tiết',
+          description:
+            'Để lại số điện thoại hoặc email, chuyên viên gửi bảng giá và mặt bằng cho bạn.',
+          showEmail: true,
+          submitLabel: 'Nhận bảng giá',
+          successTitle: 'Đã nhận yêu cầu của bạn',
+          successMessage: 'Chuyên viên sẽ gửi bảng giá qua Zalo hoặc email trong giờ làm việc.',
+        },
+      },
+      footer,
+    ],
+  },
+  {
+    id: 'tour-tet-tron-goi',
+    version: 1,
+    updatedOn: UPDATED_ON,
+    name: 'Tour Tết trọn gói',
+    description: 'Giá tour và hạn đặt, lịch trình theo ngày, giá đã gồm gì và form giữ chỗ.',
+    details:
+      'Cho công ty du lịch bán tour dịp lễ Tết: giá và hạn đặt chỗ ngay đầu trang, lịch trình từng ngày, những gì đã gồm trong giá, điều kiện hủy đổi và form giữ chỗ.',
+    goal: 'promo',
+    industry: 'travel',
+    style: 'bold',
+    motion: 'playful',
+    sections: [
+      navbar('Giữ chỗ', 'Thanh điều hướng · nút giữ chỗ'),
+      {
+        type: 'hero',
+        variant: 'centered',
+        label: 'Hero · giá tour và hạn đặt',
+        sample: {
+          eyebrow: 'Khởi hành [ngày] · Còn [số] chỗ',
+          heading: 'Tour Đà Lạt 3 ngày 2 đêm dịp Tết, giá từ [số tiền]',
+          subheading:
+            'Xe đưa đón từ [thành phố], khách sạn trung tâm và hướng dẫn viên suốt chuyến. Đặt trước [ngày] để giữ giá này.',
+          primaryCta: cta('Giữ chỗ tour Tết'),
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'steps',
+        label: 'Lịch trình theo ngày',
+        sample: {
+          heading: 'Lịch trình 3 ngày',
+          items: [
+            benefit(
+              'check',
+              'Ngày 1 · Đến Đà Lạt',
+              'Khởi hành sáng sớm, nhận phòng buổi chiều, dạo chợ đêm.',
+            ),
+            benefit(
+              'check',
+              'Ngày 2 · Đồi chè và thác',
+              'Tham quan đồi chè, thác nước và làng hoa.',
+            ),
+            benefit('check', 'Ngày 3 · Trở về', 'Mua đặc sản, ăn trưa và xe đưa về trong ngày.'),
+          ],
+        },
+      },
+      {
+        type: 'benefits',
+        variant: 'grid',
+        label: 'Giá đã gồm',
+        sample: {
+          heading: 'Giá tour đã gồm',
+          items: [
+            benefit(
+              'heart',
+              'Xe và khách sạn',
+              'Xe khứ hồi, 2 đêm khách sạn [số] sao, phòng 2 người.',
+            ),
+            benefit('smile', 'Ăn uống', '[Số] bữa chính và bữa sáng tại khách sạn.'),
+            benefit('shield', 'Hướng dẫn viên', 'Đi cùng đoàn suốt chuyến, kèm bảo hiểm du lịch.'),
+          ],
+        },
+      },
+      {
+        type: 'cta_band',
+        variant: 'band',
+        label: 'Dải kêu gọi · giữ giá',
+        sample: {
+          heading: 'Đặt trước [ngày] để giữ giá Tết',
+          text: 'Đặt cọc [số tiền] mỗi khách, phần còn lại thanh toán trước ngày khởi hành [số] ngày.',
+          cta: cta('Giữ chỗ ngay'),
+        },
+      },
+      {
+        type: 'faq',
+        variant: 'accordion',
+        label: 'Điều kiện hủy đổi',
+        sample: {
+          heading: 'Điều kiện hủy đổi',
+          items: [
+            faq(
+              'Tôi có đổi ngày được không?',
+              'Được, nếu báo trước [số] ngày và chuyến khác còn chỗ. Phí đổi [số tiền] mỗi khách.',
+            ),
+            faq(
+              'Hủy tour thì sao?',
+              'Hủy trước [số] ngày được hoàn [tỷ lệ] tiền cọc. Hủy sát ngày khởi hành không hoàn cọc.',
+            ),
+            faq(
+              'Trẻ em tính giá thế nào?',
+              'Trẻ dưới [số] tuổi tính [tỷ lệ] giá tour, ngủ chung giường với bố mẹ.',
+            ),
+          ],
+        },
+      },
+      {
+        type: 'lead_form',
+        variant: 'stacked',
+        label: 'Form giữ chỗ',
+        sample: {
+          heading: 'Giữ chỗ tour Tết',
+          description:
+            'Để lại tên, số điện thoại và số khách, chúng tôi gọi lại hướng dẫn đặt cọc.',
+          showMessage: true,
+          submitLabel: 'Giữ chỗ',
+          successTitle: 'Đã nhận yêu cầu giữ chỗ',
+          successMessage: 'Chúng tôi sẽ gọi lại để xác nhận số chỗ và hướng dẫn đặt cọc.',
         },
       },
       footer,

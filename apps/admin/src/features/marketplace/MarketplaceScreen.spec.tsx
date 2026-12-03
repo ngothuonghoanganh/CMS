@@ -127,7 +127,7 @@ describe('MarketplaceScreen (board 30)', () => {
     expect(cardNames()).toHaveLength(3);
   });
 
-  it('has one chip for "Tất cả" and each of the six industries, pressed one at a time', async () => {
+  it('has one chip for "Tất cả" and each industry, pressed one at a time', async () => {
     const user = userEvent.setup();
     renderScreen();
     const chips = screen.getByRole('group', { name: 'Ngành' });
@@ -143,6 +143,10 @@ describe('MarketplaceScreen (board 30)', () => {
       'Bất động sản',
       'Nhà hàng & F&B',
       'Thể hình',
+      'Nội thất & xây dựng',
+      'Ô tô & xe',
+      'Dịch vụ tại nhà',
+      'Du lịch & lưu trú',
     ]);
     expect(within(chips).getByRole('button', { name: 'Tất cả' })).toHaveAttribute(
       'aria-pressed',
