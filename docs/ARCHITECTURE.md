@@ -89,6 +89,11 @@ Mọi agent và contributor đọc `AGENTS.md` rồi đọc tài liệu này tr�
 - Chữ mẫu dùng được, không hứa kết quả, cảm nhận khách là khung chờ lời thật; kiểm tra câu quảng cáo rủi ro khi xuất bản.
 - Bốn ngành mới và 7 mẫu mới chỉ dùng section đã có. Lát và trạng thái ở §5.
 
+**Thư viện mẫu v2, đợt B** (chủ sản phẩm chốt ngày 2026-12-02, ADR-038):
+
+- Phong cách quốc gia (Nhật Bản, Hàn Quốc, Trung Hoa, Bắc Âu, Mỹ, Mỹ Latinh & Trung Đông), mỗi phong cách là mẫu riêng có theme riêng; theme của mẫu áp cho cả site khi Chủ sở hữu đồng ý.
+- 14 theme preset, variant và section mới, ảnh mẫu minh họa, 12 mẫu đợt B. Lát và trạng thái ở §5.
+
 **Ngoài phạm vi MVP B và Phase 1–4:**
 
 - Google Sheets, Meta Conversions API, Zalo OA; "Form + bản đồ", section Bảng giá, "Section đã lưu".
@@ -339,6 +344,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
 - **Amended 2026-10-31 (vòng test thứ ba, rate limit `/auth/*`):** throttle theo địa chỉ đếm theo cùng khóa với giới hạn khách của ADR-016 (`addressNetwork`, trong `shared/`): một địa chỉ IPv4, hoặc một mạng IPv6 /64, và mỗi địa chỉ chỉ có một cách viết. Trước đây một client IPv6 đổi địa chỉ trong /64 của mình là có bucket mới.
   - Sau proxy tin cậy (`TRUST_PROXY_HOPS` ≥ 1), Express lấy `req.ip` từ `X-Forwarded-For` mà không kiểm tra. Địa chỉ không phải IP được đếm vào bucket của địa chỉ socket (proxy): mọi người gửi chuỗi rác chung một bucket, không đổi chuỗi để thoát được. Chỉ khi cả hai địa chỉ đều không phải IP thì mới ném lỗi. Trước đây `X-Forwarded-For: foo` làm `/auth/login` trả 500.
   - Một số load balancer ghi cả cổng vào `X-Forwarded-For` (`ip:port`, `[v6]:port`). Trước khi kiểm tra địa chỉ, API bỏ cổng của IPv4, bỏ ngoặc vuông và cổng của IPv6 (`withoutPort`, trong `shared/`), nên `203.0.113.7:51234` và `203.0.113.7` là một bucket. Chỉ giá trị vẫn không phải IP sau bước đó mới đếm vào bucket của proxy. Trước đây mọi client sau một load balancer như vậy chung bucket của proxy.
+- **Amended 2026-12-02 (ADR-038):** Màn tạo trang từ mẫu và áp mẫu cho người có quyền `sites.manage` (Chủ sở hữu, Quản trị) đổi theme của site sang theme của mẫu: một ô xác nhận, rồi gọi `PATCH /sites/:siteId`. Vai trò khác không đổi được.
 
 ### ADR-005 — Mô hình miền Draft/Release và trạng thái suy ra
 
@@ -2180,7 +2186,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
 - **Chi tiết khi làm (lát G1):**
   - **Mẫu hệ thống** (`systemTemplates` trong `@plp/sections/schema`):
     - `id` kebab-case luôn có dấu gạch ngang (`systemTemplateIdSchema`), nên không bao giờ đọc như ObjectId: một đoạn đường dẫn gọi được cả mẫu hệ thống lẫn template của workspace (G2). `version` bắt đầu từ 1; `updatedOn` là ngày của phiên bản.
-    - Ngành nằm trong contracts (`templateIndustries`, 6 ngành của bộ lọc màn 17), mục tiêu là `pageGoalIds`. Mỗi ngành 2 mẫu, mục tiêu nào cũng có mẫu. Sửa ngày 2026-12-02 (ADR-037): 10 ngành, mỗi ngành ít nhất một mẫu.
+    - Ngành nằm trong contracts (`templateIndustries`, 6 ngành của bộ lọc màn 17), mục tiêu là `pageGoalIds`. Mỗi ngành 2 mẫu, mục tiêu nào cũng có mẫu. Sửa ngày 2026-12-02 (ADR-037): 10 ngành, mỗi ngành ít nhất một mẫu. Từ ADR-038, mẫu hệ thống có thêm `themePresetId` (theme gợi ý) và `style` (phong cách).
     - Mỗi mẫu có một nhịp màu (`PageStyle` của S6) thay cho color scheme ghi tay. Ảnh thu nhỏ và preview vẽ bằng theme của site chọn ở "Tạo trang cho" (ADR-004); không có site thì theme mặc định.
     - Nút của thanh điều hướng và nút chính của Hero dẫn tới form của trang, không có form thì tới "Gọi / Zalo nhanh", như blueprint (ADR-016).
     - Helper chữ mẫu (`benefit`, `faq`, `testimonial`, `SampleSection`) tách ra `sample-sections.ts`, dùng chung với blueprint, không export khỏi package.
@@ -3437,6 +3443,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
 ### ADR-037 — Thư viện mẫu v2: chữ mẫu dùng được, kiểm tra câu quảng cáo, ngành mới
 
 - **Date:** 2026-12-02 · **Status:** Accepted cho đợt A; đợt B và C là đề xuất, mỗi lát chốt bằng một lần bổ sung ADR này.
+- **Amended 2026-12-02 (ADR-038):** Đợt B chốt ở ADR-038 (phong cách quốc gia, theme đi theo mẫu, section và mẫu đợt B).
 - **Context:**
   - Chủ sản phẩm yêu cầu ngày 2026-12-02: tối ưu template trước, thêm nhiều mẫu miễn phí. Đề xuất và nghiên cứu nằm ở tài liệu "PLP · Tối ưu template" (artifact của chủ sản phẩm).
   - 12 mẫu hệ thống (ADR-030) đúng về kỹ thuật nhưng nghèo về hình thức: không có ảnh; 12/12 dòng mô tả của Hero và 20/23 câu trả lời FAQ là câu hướng dẫn ("Một hai câu về…", "Ghi rõ…"); khối Lợi ích dạng lưới ở 11/12 mẫu, chưa mẫu nào dùng Số liệu nổi bật, Logo đối tác, dải CTA hay Hero ảnh nền, nên ảnh thu nhỏ gần như giống nhau; có câu hứa kết quả ("tự tin giao tiếp sau 6 tháng") và cảm nhận khách viết sẵn như lời khách thật.
@@ -3465,6 +3472,77 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
   - Thư viện có 19 mẫu hệ thống; số đếm ở test của admin, API và E2E đổi theo.
   - `CheckItem.code` thêm `claim_review`; màn 05 hiện nó như mọi cảnh báo, bỏ qua được theo từng mục.
   - Trang đã tạo từ phiên bản cũ của mẫu không đổi (ADR-030); người đang xem phiên bản 2 nhận 409 `template_changed` như mọi lần đổi phiên bản.
+
+### ADR-038 — Thư viện mẫu v2, đợt B: phong cách quốc gia, theme đi theo mẫu
+
+- **Date:** 2026-12-02 · **Status:** Accepted. Mốc 1 chốt chi tiết ở đây; Mốc 2 chốt hướng, chi tiết bổ sung khi làm lát.
+- **Context:**
+  - Xem demo đợt A (ADR-037, 19 mẫu), chủ sản phẩm thấy ít mẫu và chưa có phong cách các nước của đề xuất "PLP · Tối ưu template" ("Cùng một trang, 6 phong cách quốc gia").
+  - Chủ sản phẩm chốt ngày 2026-12-02:
+    1. Mỗi phong cách là một mẫu riêng, không phải lớp áp lên mẫu bất kỳ.
+    2. Màu và chữ của mẫu áp cho cả site, có hỏi xác nhận.
+    3. Ảnh mẫu là minh họa, chưa có ảnh người.
+    4. Làm phong cách quốc gia và mẫu đợt B cùng lúc.
+  - Các phong cách khác nhau ở màu, font, bo góc, khoảng cách và kiểu khối, không chỉ ở chữ. Preset hiện chỉ có màu và hai font, bo góc nằm cứng trong CSS của section, và mẫu luôn vẽ bằng theme của site (ADR-004, ADR-030).
+- **Decision (Mốc 1):**
+  - **Theme preset v2.** Mỗi preset gói thêm hình khối và kiểu chữ:
+    - bo góc của thẻ, nút, ảnh và ô nhập;
+    - độ đậm, kiểu chữ hoa, giãn chữ và khoảng cách dòng của tiêu đề. Khoảng cách dòng tiêu đề từ 1,15, chữ in hoa từ 1,2, vì dấu chồng như "ẩ", "ỗ".
+    - CSS của section đọc các biến này thay cho giá trị cứng.
+    - Người dùng vẫn chỉ chọn preset, không chỉnh từng biến (ADR-007).
+  - **11 preset mới, tổng 14.** Font đều có bộ ký tự tiếng Việt của Google Fonts, tải bằng `next/font` ở admin và renderer, không preload (chỉ Be Vietnam Pro được preload). Anton của đề xuất không có tiếng Việt nên thay bằng Barlow Condensed.
+
+    | Preset         | Phong cách             | Font tiêu đề + nội dung             |
+    | -------------- | ---------------------- | ----------------------------------- |
+    | Lam Sứ         | Y khoa, lam dịu        | Plus Jakarta Sans + Be Vietnam Pro  |
+    | Cát & Đất nung | Hữu cơ ấm              | Fraunces + Be Vietnam Pro           |
+    | Ấn bản         | Biên tập, góc vuông    | Playfair Display + Manrope          |
+    | Đêm vàng       | Tối, vàng sâm panh     | Cormorant Garamond + Be Vietnam Pro |
+    | Lửa thép       | Đen đỏ, chữ in hoa     | Barlow Condensed + Barlow           |
+    | Mộc Bắc Âu     | Bắc Âu, be và gỗ       | Manrope                             |
+    | Tuyên ngôn     | Mỹ, chữ cỡ lớn         | Bricolage Grotesque + Inter         |
+    | Giấy dó        | Nhật Bản, mực và son   | Noto Serif + Be Vietnam Pro         |
+    | Phấn hồng      | Hàn Quốc, thoáng, dịu  | Lexend + Be Vietnam Pro             |
+    | Hồng phúc      | Trung Hoa, đỏ và vàng  | Noto Serif + Be Vietnam Pro         |
+    | Nắng ấm        | Mỹ Latinh & Trung Đông | Baloo 2 + Be Vietnam Pro            |
+
+    Mọi cặp màu của 4 color scheme vẫn đạt WCAG AA như ADR-007 (`themes.spec.ts`).
+
+  - **Phong cách** là thuộc tính mới của mẫu hệ thống: `templateStyles` = `vietnam` (Việt Nam), `japan` (Nhật Bản), `korea` (Hàn Quốc), `china` (Trung Hoa), `nordic` (Bắc Âu), `america` (Mỹ), `latin_mideast` (Mỹ Latinh & Trung Đông).
+    - 19 mẫu của ADR-037 là `vietnam`.
+    - Màn 17 có thêm nhóm lọc "Phong cách".
+    - Mỗi phong cách là một chọn lựa để agency thử, không phải luật "khách nước X thích kiểu Y".
+  - **Theme đi theo mẫu.** Mỗi mẫu hệ thống có `themePresetId`.
+    - Ảnh thu nhỏ ở màn 17 và bản xem trước ở màn 18 vẽ mẫu bằng theme đó.
+    - Theme vẫn thuộc site (ADR-004), không lưu theo trang.
+    - Khi tạo trang từ mẫu hoặc áp mẫu vào trang mà theme của mẫu khác theme của site, người có quyền `sites.manage` (Chủ sở hữu, Quản trị, ADR-020) thấy ô "Dùng màu và chữ của mẫu cho cả site", bật sẵn. Ô này ghi rõ: các trang khác của site đổi theo khi xuất bản lại.
+    - Khi tạo hoặc áp xong, admin gọi `PATCH /sites/:siteId` đã có. Vai trò khác chỉ thấy ghi chú rằng Chủ sở hữu hoặc Quản trị đổi được theme.
+    - Bản đã xuất bản giữ theme đã chụp trong release (ADR-005) tới lần xuất bản sau.
+    - Template của workspace và của Marketplace không có theme gợi ý, vẫn vẽ bằng theme của site.
+  - **Variant mới (Mốc 1).** Field mới đều có giá trị mặc định, nên nội dung đã lưu vẫn hợp lệ.
+    - `hero: statement`: tiêu đề cỡ lớn, không ảnh.
+    - `benefits: bento`: ô lớn nhỏ xen nhau.
+    - `benefits: problems`: khối "Bạn đang gặp…?", mỗi mục là một vấn đề của khách.
+    - `stats: big`: số cỡ lớn, mỗi số có dòng nguồn.
+    - `testimonials: story`: một câu chuyện dài, kèm tên và chi tiết.
+    - `navbar: announcement`: một dòng ưu đãi phía trên thanh điều hướng.
+    - `quick_contact: sticky_bar`: trên điện thoại, nút Gọi, Zalo dính đáy màn hình.
+    - `footer: legal`: tên pháp nhân, mã số doanh nghiệp, số giấy phép và nơi cấp, người chịu trách nhiệm chuyên môn.
+  - **12 mẫu phong cách**, mỗi phong cách 2 mẫu, chữ theo chuẩn ADR-037.
+- **Decision (Mốc 2, chi tiết bổ sung khi làm lát):**
+  - Section mới `offer` (ưu đãi, kiểu vé, hạn chót là ngày thật), `pricing` (bảng giá, trả góp bắt buộc hiện tổng chi phí), `team`, `credentials`, `location`, `gallery`.
+  - Ảnh mẫu là minh họa PLP tự vẽ, không có người, chỉ dùng trên site của PLP. Editor gắn nhãn "Ảnh mẫu", checklist nhắc thay như chữ mẫu.
+  - 12 mẫu đợt B của đề xuất.
+- **Ngoài phạm vi:** form có câu hỏi chọn nhanh (cần sửa ADR-016, chưa chốt), mã QR, bộ đếm số đăng ký, mẫu theo mùa, đợt C.
+- **Reason:**
+  - Một phong cách khác ở hình khối và kiểu chữ chứ không chỉ ở màu. Gói những thứ đó vào preset thì đa dạng mà vẫn không có styling tự do.
+  - Áp theme cho cả site giữ nguyên bất biến "theme thuộc site" và snapshot của release.
+  - Hỏi xác nhận vì đổi theme chạm cả các trang khác của site.
+- **Consequences:**
+  - `ThemePreset` thêm `shape` và `type`; mọi section đọc biến CSS mới.
+  - `templateSummarySchema` thêm `themePresetId` và `style`, đều nullable cho template của workspace và Marketplace.
+  - Admin và renderer tải thêm 11 font. Font không preload nên trang chỉ tải font của theme mình dùng.
+  - Thư viện có 31 mẫu hệ thống sau Mốc 1, khoảng 43 mẫu sau Mốc 2.
 
 ---
 
@@ -3644,18 +3722,30 @@ MP2 đi trước MP3: giấy phép miễn phí đủ để làm và kiểm thử
 
 **Thư viện mẫu v2** (chủ sản phẩm yêu cầu ngày 2026-12-02, ADR-037):
 
-| Lát  | Nội dung                                                                                                                       | Màn        | Trạng thái |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------ | ---------- | ---------- |
-| TP0  | ADR-037, bổ sung ADR-006, 030, 032                                                                                             | —          | Xong       |
-| TP1  | Chữ mẫu dùng được cho 12 mẫu (phiên bản 3), bỏ Trước & sau ở mẫu thẩm mỹ, nút dải CTA dẫn tới liên hệ, kiểm tra `claim_review` | 17, 18, 05 | Xong       |
-| TP2  | Bốn ngành mới, 7 mẫu mới chỉ dùng section đã có                                                                                | 17, 18     | Xong       |
-| TP3+ | Section, variant, theme preset, ảnh mẫu và mẫu của đợt B, C: mỗi lát bổ sung ADR-037 trước                                     | —          | Chưa làm   |
+| Lát | Nội dung                                                                                                                        | Màn        | Trạng thái |
+| --- | ------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- |
+| TP0 | ADR-037, bổ sung ADR-006, 030, 032                                                                                              | —          | Xong       |
+| TP1 | Chữ mẫu dùng được cho 12 mẫu (phiên bản 3), bỏ Trước & sau ở mẫu thẩm mỹ, nút dải CTA dẫn tới liên hệ, kiểm tra `claim_review`  | 17, 18, 05 | Xong       |
+| TP2 | Bốn ngành mới, 7 mẫu mới chỉ dùng section đã có                                                                                 | 17, 18     | Xong       |
+| TP3 | Theme preset v2 (hình khối, kiểu chữ), 11 preset mới có font tiếng Việt (ADR-038)                                               | 11, 17     | Chưa làm   |
+| TP4 | Mẫu có theme và phong cách, lọc "Phong cách", áp theme của mẫu cho site khi tạo trang hay áp mẫu                                | 17, 18, 03 | Chưa làm   |
+| TP5 | Variant phong cách: hero chữ lớn, bento, "Bạn đang gặp…?", số lớn, câu chuyện, thanh ưu đãi, thanh dính đáy, chân trang pháp lý | 04, 03     | Chưa làm   |
+| TP6 | 12 mẫu phong cách quốc gia                                                                                                      | 17, 18     | Chưa làm   |
+| TP7 | Section `offer`, `pricing`, `team`, `credentials`, `location`, `gallery` (Mốc 2)                                                | 04, 03     | Chưa làm   |
+| TP8 | Ảnh mẫu minh họa (Mốc 2)                                                                                                        | 03, 05     | Chưa làm   |
+| TP9 | 12 mẫu đợt B (Mốc 2)                                                                                                            | 17, 18     | Chưa làm   |
 
 **Hoàn thành đợt A** khi một E2E chạy xanh toàn bộ chuỗi:
 
 1. Thư viện template có 19 mẫu hệ thống; lọc ngành "Nội thất & xây dựng" ra "Nhận báo giá thiết kế nội thất".
 2. Tạo trang từ mẫu đó: Hero, dải CTA và thanh điều hướng dẫn tới form; không còn câu hướng dẫn.
 3. Sửa tiêu đề Hero thành câu có "tốt nhất" → màn 05 có cảnh báo `claim_review`; bỏ qua cảnh báo đó cùng các cảnh báo chữ mẫu → xuất bản được.
+
+**Hoàn thành Mốc 1 của đợt B** khi một E2E chạy xanh toàn bộ chuỗi:
+
+1. Thư viện lọc "Phong cách: Nhật Bản" ra đúng 2 mẫu, mỗi ảnh thu nhỏ vẽ bằng theme "Giấy dó".
+2. Chủ sở hữu tạo trang từ một mẫu Nhật Bản, giữ ô "Dùng màu và chữ của mẫu cho cả site" → site đổi theme, editor vẽ bằng theme mới.
+3. Xuất bản → trang live dùng font và màu của theme mới; một trang đã xuất bản trước đó vẫn giữ theme cũ.
 
 ## 6. Trước khi phát hành
 

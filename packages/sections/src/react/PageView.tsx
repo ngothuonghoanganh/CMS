@@ -8,7 +8,7 @@ import { MotionRuntime } from './motion/MotionRuntime.js';
 import motionStyles from './motion/motion.module.css';
 import { renderSectionContent } from './render.js';
 import { SectionFrame } from './SectionFrame.js';
-import { fontStyle, motionLevelStyle } from './theme-style.js';
+import { motionLevelStyle, themeStyle } from './theme-style.js';
 
 /** Id of the page's <main> in live mode, the target of the renderer's skip link. */
 export const MAIN_CONTENT_ID = 'main-content';
@@ -62,7 +62,7 @@ export function PageView({ composition, themePresetId, ctx, wrapSection }: PageV
   return (
     <div
       className={moving ? `${frame.page} ${motionStyles.root}` : frame.page}
-      style={{ ...fontStyle(theme), ...(moving ? motionLevelStyle(motion) : {}) }}
+      style={{ ...themeStyle(theme), ...(moving ? motionLevelStyle(motion) : {}) }}
       {...(moving && {
         'data-motion-root': '',
         ...(motion.reduceOnMobile && { 'data-motion-reduce-mobile': '' }),

@@ -10,9 +10,10 @@
   min-width: 0;
   color: var(--plp-link);
   font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
   font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: var(--plp-heading-weight, 700);
+  letter-spacing: calc(-0.01em + var(--plp-heading-tracking, 0em));
   overflow-wrap: anywhere;
 }
 

@@ -10,10 +10,11 @@
   margin: 0;
   color: var(--plp-muted);
   font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
   font-size: 14px;
-  line-height: 1.4;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  line-height: max(1.4, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 600);
+  letter-spacing: calc(0.04em + var(--plp-heading-tracking, 0em));
   text-transform: uppercase;
 }
 
@@ -56,7 +57,7 @@
   min-height: 0;
   height: 56px;
   padding: 8px;
-  border-radius: 8px;
+  border-radius: var(--plp-radius-card, 8px);
   font-size: 12px;
   filter: none;
 }
