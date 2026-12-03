@@ -760,6 +760,50 @@ describe('evaluateChecks: offer, pricing and location (ADR-038)', () => {
   });
 });
 
+describe('evaluateChecks: team, credentials and gallery (ADR-038)', () => {
+  function section(type: SectionInstance['type'], variant: string, id: string): SectionInstance {
+    return { ...sampleSection(type, variant, id), samplePaths: [] };
+  }
+
+  function change(target: SectionInstance, changes: Record<string, unknown>): SectionInstance {
+    let content = target.content;
+    for (const [path, value] of Object.entries(changes)) {
+      content = setAtPath(content, path, value);
+    }
+    return { ...target, content };
+  }
+
+  it('blocks a rating without its source, and asks nothing without a rating', () => {
+    const badges = section('credentials', 'badges', 'cred00000001');
+    expect(run([badges]).blocking).toEqual([]);
+    const rated = change(badges, { rating: '4,9/5' });
+    const blocked = only(run([rated]).blocking, 'required_field_empty');
+    expect(blocked.title).toBe('Section “Giấy phép & chứng nhận” chưa có nguồn của điểm');
+    expect(blocked.target).toEqual({
+      kind: 'section',
+      sectionId: rated.id,
+      fieldPath: 'ratingSource',
+    });
+    expect(run([change(rated, { ratingSource: '1.200 đánh giá trên Google' })]).blocking).toEqual(
+      [],
+    );
+  });
+
+  it('needs the name of every person and every licence', () => {
+    const team = change(section('team', 'cards', 'team00000001'), { 'items.1.name': '' });
+    expect(run([team]).blocking.map((item) => item.title)).toEqual([
+      'Người 2 trong section “Đội ngũ” chưa có họ và tên',
+    ]);
+  });
+
+  it('needs every photo of a gallery', () => {
+    const gallery = section('gallery', 'carousel', 'gall00000001');
+    expect(codes(run([gallery]).blocking)).toEqual(
+      Array.from({ length: 6 }, () => 'required_field_empty'),
+    );
+  });
+});
+
 describe('evaluateChecks: fingerprints', () => {
   it('are stable across evaluations and unique within one result', () => {
     const sections = [

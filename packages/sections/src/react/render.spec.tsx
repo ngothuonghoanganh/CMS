@@ -31,6 +31,7 @@ import locationStyles from './sections/Location.module.css';
 import logosStyles from './sections/Logos.module.css';
 import quickContactStyles from './sections/QuickContact.module.css';
 import statsStyles from './sections/Stats.module.css';
+import teamStyles from './sections/Team.module.css';
 
 const ASSET_ID = 'a1'.repeat(12);
 const PAGE_ID = 'b2'.repeat(12);
@@ -257,6 +258,7 @@ describe('section components', () => {
       'hero:split': cls(heroStyles.mediaFirst),
       'benefits:alternate': cls(benefitsStyles.mediaFirst),
       'location:map_hours': cls(locationStyles.mediaFirst),
+      'team:featured': cls(teamStyles.mediaFirst),
     };
     for (const { type, variant, info } of variants) {
       const target = section(type, variant);
@@ -1287,6 +1289,65 @@ describe('style variants (ADR-038)', () => {
       expect(markup).not.toContain('<script');
       // Without a link, the button is not drawn.
       expect(render(section('location', 'branches'), liveCtx())).not.toContain('Chỉ đường');
+    });
+  });
+
+  describe('team, credentials and gallery (ADR-038)', () => {
+    const PHOTO = { assetId: ASSET_ID, alt: 'Không gian phòng khám', decorative: false };
+
+    function gallery(variant: string): SectionInstance {
+      let target = section('gallery', variant);
+      for (let index = 0; index < 3; index += 1) {
+        target = withContent(target, `items.${index}.image`, PHOTO);
+      }
+      return target;
+    }
+
+    it('scrolls a carousel with the keyboard and no script, and skips photos not chosen', () => {
+      const markup = render(gallery('carousel'), liveCtx());
+      expect(markup).toContain('tabindex="0" aria-label="Hình ảnh thực tế, cuộn ngang"');
+      expect(markup).not.toContain('<script');
+      expect(count(markup, 'alt="Không gian phòng khám"')).toBe(3);
+      expect(markup).not.toContain('Chưa chọn ảnh');
+      // A grid does not take focus; the canvas keeps a slot for every photo.
+      expect(render(gallery('grid'), liveCtx())).not.toContain('tabindex');
+      expect(count(render(gallery('grid'), editCtx()), 'Chưa chọn ảnh')).toBe(3);
+    });
+
+    it('draws a licence strip without a heading', () => {
+      const strip = section('credentials', 'license_strip');
+      expect(render(strip, liveCtx())).not.toContain('Giấy phép và chứng nhận</h2>');
+      expect(render(strip, liveCtx())).toContain('Giấy phép hoạt động');
+      expect(render(section('credentials', 'badges'), liveCtx())).toContain(
+        'Giấy phép và chứng nhận</h2>',
+      );
+    });
+
+    it('shows a rating with its source, and nothing without a rating', () => {
+      let badges = section('credentials', 'badges');
+      expect(render(badges, liveCtx())).not.toContain('4,9/5');
+      badges = withContent(badges, 'rating', '4,9/5');
+      badges = withContent(badges, 'ratingSource', '1.200 đánh giá trên Google');
+      const markup = render(badges, liveCtx());
+      expect(markup).toContain('4,9/5');
+      expect(markup).toContain('1.200 đánh giá trên Google');
+    });
+
+    it('writes the issuer, number and year of a licence on one line', () => {
+      let badges = section('credentials', 'badges');
+      badges = withContent(badges, 'items.0.issuer', 'Sở Y tế TP.HCM');
+      badges = withContent(badges, 'items.0.year', 2021);
+      const markup = render(badges, liveCtx());
+      expect(markup).toContain('Sở Y tế TP.HCM · 2021');
+    });
+
+    it('names every person of a team', () => {
+      let team = section('team', 'cards');
+      team = withContent(team, 'items.0.name', 'BS. Nguyễn Văn An');
+      team = withContent(team, 'items.0.licence', '012345/HCM-CCHN');
+      const markup = render(team, liveCtx());
+      expect(markup).toContain('BS. Nguyễn Văn An');
+      expect(markup).toContain('012345/HCM-CCHN');
     });
   });
 });

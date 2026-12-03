@@ -1,0 +1,152 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.heading {
+  margin: 0;
+  color: var(--plp-heading);
+  font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
+  letter-spacing: calc(-0.01em + var(--plp-heading-tracking, 0em));
+  font-size: 26px;
+  line-height: max(1.25, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 700);
+}
+
+.intro {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  color: var(--plp-text);
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--plp-radius-image, 12px);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  color: var(--plp-heading);
+  font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
+  letter-spacing: var(--plp-heading-tracking, normal);
+  font-size: 17px;
+  line-height: max(1.35, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 600);
+}
+
+.role {
+  margin: 0;
+  color: var(--plp-heading);
+  font-size: 15px;
+}
+
+.degree,
+.licence {
+  margin: 0;
+  color: var(--plp-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.bio {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* "Một người nổi bật": the first person large, the others listed below in rows. */
+.featured .people {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.featured .person:not(:first-child) {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.featured .person:not(:first-child) .photoWrap {
+  flex: none;
+  width: 72px;
+}
+
+.featured .person:not(:first-child) .photo {
+  aspect-ratio: 1;
+  border-radius: 999px;
+}
+
+.featured .person:first-child .name {
+  font-size: 22px;
+}
+
+/* On a phone the featured person's details come first unless the owner asks for the photo. */
+@container plp-page (width < 768px) {
+  .featured:not(.mediaFirst) .person:first-child .photoWrap {
+    order: 1;
+  }
+}
+
+@container plp-page (width >= 768px) {
+  .heading {
+    font-size: 32px;
+  }
+
+  .people {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  .featured .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featured .person:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 40px;
+  }
+}
+
+@container plp-page (width >= 1024px) {
+  .people {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -17,9 +17,11 @@ import { storedPageMotion, storedSectionMotion } from './motion-storage.js';
 import { getAtPath } from './paths.js';
 import { beforeAfterSection } from './sections/before-after.js';
 import { benefitsSection } from './sections/benefits.js';
+import { credentialsSection } from './sections/credentials.js';
 import { ctaBandSection } from './sections/cta-band.js';
 import { faqSection } from './sections/faq.js';
 import { footerSection } from './sections/footer.js';
+import { gallerySection } from './sections/gallery.js';
 import { heroSection } from './sections/hero.js';
 import { leadFormSection } from './sections/lead-form.js';
 import { locationSection } from './sections/location.js';
@@ -29,6 +31,7 @@ import { offerSection } from './sections/offer.js';
 import { pricingSection } from './sections/pricing.js';
 import { quickContactSection } from './sections/quick-contact.js';
 import { statsSection } from './sections/stats.js';
+import { teamSection } from './sections/team.js';
 import { testimonialsSection } from './sections/testimonials.js';
 
 function widen<C extends Record<string, unknown>>(
@@ -46,6 +49,9 @@ const sectionDefinitions: { readonly [T in SectionType]: AnySectionDefinition } 
   logos: widen(logosSection),
   before_after: widen(beforeAfterSection),
   stats: widen(statsSection),
+  team: widen(teamSection),
+  credentials: widen(credentialsSection),
+  gallery: widen(gallerySection),
   offer: widen(offerSection),
   pricing: widen(pricingSection),
   faq: widen(faqSection),

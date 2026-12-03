@@ -14,9 +14,15 @@ export * from './templates.js';
 export * from './themes.js';
 export type { BeforeAfterContent } from './sections/before-after.js';
 export type { BenefitsContent } from './sections/benefits.js';
+export {
+  type Credential,
+  credentialKindLabels,
+  type CredentialsContent,
+} from './sections/credentials.js';
 export type { CtaBandContent } from './sections/cta-band.js';
 export type { FaqContent } from './sections/faq.js';
 export type { FooterContent } from './sections/footer.js';
+export type { GalleryContent } from './sections/gallery.js';
 export type { HeroContent } from './sections/hero.js';
 export { leadFormContentSchema, type LeadFormContent } from './sections/lead-form.js';
 export type { LocationContent, LocationPlace } from './sections/location.js';
@@ -31,4 +37,5 @@ export {
 export type { PricingContent, PricingItem } from './sections/pricing.js';
 export type { QuickContactContent } from './sections/quick-contact.js';
 export type { StatsContent } from './sections/stats.js';
+export type { TeamContent, TeamPerson } from './sections/team.js';
 export type { TestimonialsContent } from './sections/testimonials.js';

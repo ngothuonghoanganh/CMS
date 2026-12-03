@@ -1,0 +1,115 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.heading {
+  margin: 0;
+  color: var(--plp-heading);
+  font-family: var(--plp-font-heading);
+  text-transform: var(--plp-heading-case, none);
+  letter-spacing: calc(-0.01em + var(--plp-heading-tracking, 0em));
+  font-size: 26px;
+  line-height: max(1.25, var(--plp-heading-leading, 0));
+  font-weight: var(--plp-heading-weight, 700);
+  text-align: center;
+}
+
+.photos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.photo {
+  min-width: 0;
+}
+
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--plp-radius-image, 12px);
+}
+
+.caption {
+  color: var(--plp-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* "Cuộn ngang": one row that snaps photo by photo; focusable, so arrow keys scroll it. */
+.carousel .photos {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  padding-bottom: 8px;
+}
+
+.carousel .photos:focus-visible {
+  outline: 2px solid var(--plp-link);
+  outline-offset: 4px;
+}
+
+.carousel .photo {
+  flex: 0 0 82%;
+  scroll-snap-align: start;
+}
+
+/* "Bento": the first photo large, the others around it. */
+.bento .photo:first-child {
+  grid-column: 1 / -1;
+}
+
+.bento .photo:first-child .image {
+  aspect-ratio: 16 / 9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel .photos {
+    scroll-behavior: smooth;
+  }
+}
+
+@container plp-page (width >= 768px) {
+  .heading {
+    font-size: 32px;
+  }
+
+  .photos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .carousel .photo {
+    flex-basis: 40%;
+  }
+
+  .bento .photos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .bento .photo:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .bento .photo:first-child .image {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
