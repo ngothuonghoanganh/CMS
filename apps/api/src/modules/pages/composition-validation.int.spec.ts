@@ -546,7 +546,22 @@ describe('composition validation on the server', () => {
             ],
           }),
         ],
-        [{ path: ['composition', 'sections', 0, 'content', 'links', 0, 'link', 'link', 'kind'] }],
+        [
+          { path: ['composition', 'sections', 0, 'content', 'links', 0, 'link', 'link', 'kind'] },
+          {
+            path: [
+              'composition',
+              'sections',
+              0,
+              'content',
+              'links',
+              0,
+              'link',
+              'link',
+              'sectionId',
+            ],
+          },
+        ],
       );
     });
 
