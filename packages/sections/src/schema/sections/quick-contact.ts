@@ -31,6 +31,14 @@ export const quickContactSection = defineSection<QuickContactContent>({
       hasMedia: false,
       motion: { accents: ['lines'] },
     },
+    {
+      id: 'sticky_bar',
+      label: 'Thanh dính đáy',
+      description:
+        'Trên điện thoại, nút Gọi và Zalo luôn nằm ở đáy màn hình; trên máy tính như hai nút thường.',
+      hasMedia: false,
+      motion: { accents: ['lines'] },
+    },
   ],
   defaultVariant: 'buttons',
   defaultColorScheme: 'soft',

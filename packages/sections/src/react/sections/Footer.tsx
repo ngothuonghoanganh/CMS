@@ -8,6 +8,18 @@ import styles from './Footer.module.css';
 
 const POLICY_LABEL = 'Chính sách quyền riêng tư';
 
+/** "Có thông tin pháp lý" (ADR-038): who stands behind the page, one line each. */
+const LEGAL_LINES = [
+  { key: 'legalName', label: null, placeholder: 'Tên pháp nhân' },
+  { key: 'taxCode', label: 'Mã số doanh nghiệp', placeholder: 'Mã số doanh nghiệp' },
+  { key: 'license', label: 'Giấy phép', placeholder: 'Số giấy phép, nơi cấp, ngày cấp' },
+  {
+    key: 'responsible',
+    label: 'Người chịu trách nhiệm chuyên môn',
+    placeholder: 'Họ tên, chức danh',
+  },
+] as const;
+
 function filled(value: string): boolean {
   return value.trim() !== '';
 }
@@ -38,6 +50,10 @@ export function FooterSection({ section, content, ctx }: SectionProps<FooterCont
   // A page with a form always links its privacy policy (ADR-007, ADR-017), after the owner's own
   // links and only once: an owner's link to the same address already is that link.
   const policyUrl = ctx.leadCapture?.policyUrl ?? null;
+  const legalLines =
+    section.variant === 'legal'
+      ? LEGAL_LINES.filter(({ key }) => editing || filled(content[key] ?? ''))
+      : [];
   const showPolicy =
     policyUrl !== null &&
     !links.some(({ cta }) => {
@@ -130,6 +146,23 @@ export function FooterSection({ section, content, ctx }: SectionProps<FooterCont
           </ul>
         )}
       </div>
+      {legalLines.length > 0 && (
+        <div className={styles.legal} {...MOTION_TEXT}>
+          {legalLines.map(({ key, label, placeholder }) => (
+            <p key={key} className={styles.line}>
+              {label !== null && <span className={styles.legalLabel}>{label}: </span>}
+              <Text
+                ctx={ctx}
+                sectionId={section.id}
+                path={key}
+                value={content[key] ?? ''}
+                multiline={key === 'license'}
+                placeholder={placeholder}
+              />
+            </p>
+          ))}
+        </div>
+      )}
       <Text
         ctx={ctx}
         sectionId={section.id}

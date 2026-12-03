@@ -216,3 +216,15 @@ describe('motion presets', () => {
     }
   });
 });
+
+describe('sticky contact bar (ADR-038)', () => {
+  it('sticks to the bottom of a phone screen only', () => {
+    const selector = ".section[data-section-type='quick_contact'][data-variant='sticky_bar']";
+    const blocks = conditionalBlocks('./frame.module.css').filter(({ rules }) =>
+      rules.includes(selector),
+    );
+    expect(blocks.map(({ condition }) => condition)).toEqual(['plp-page (width < 768px)']);
+    expect(blocks[0]?.rules).toMatch(/position:\s*sticky;/);
+    expect(blocks[0]?.rules).toMatch(/bottom:\s*0;/);
+  });
+});

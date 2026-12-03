@@ -8,8 +8,11 @@ import styles from './QuickContact.module.css';
 /** A call button and a Zalo button; a button without a label is not shown. */
 export function QuickContactSection({ section, content, ctx }: SectionProps<QuickContactContent>) {
   const hasButton = isCtaUsed(content.call) || isCtaUsed(content.zalo);
+  // "Thanh dính đáy" (ADR-038): on a phone the frame sticks to the bottom (frame.module.css) and
+  // only the buttons show, side by side.
+  const sticky = section.variant === 'sticky_bar';
   return (
-    <div className={styles.root}>
+    <div className={sticky ? [styles.root, styles.sticky].join(' ') : styles.root}>
       <Text
         ctx={ctx}
         sectionId={section.id}

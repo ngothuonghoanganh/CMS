@@ -33,6 +33,7 @@ const BENEFITS_MAX = 6;
 const STEPS_MIN = 3;
 const STEPS_MAX = 5;
 const STEPS_LABELS = { label: 'Các bước', itemLabel: 'Bước' };
+const PROBLEMS_LABELS = { label: 'Các vấn đề', itemLabel: 'Vấn đề' };
 
 const benefitItemSchema = z.object({
   icon: z.enum(benefitIcons),
@@ -88,6 +89,26 @@ export const benefitsSection = defineSection<BenefitsContent>({
       listMax: { items: STEPS_MAX },
       listLabels: { items: STEPS_LABELS },
     },
+    {
+      id: 'bento',
+      label: 'Ô bento',
+      description: 'Ô lớn nhỏ xen nhau, ô đầu tiên nổi bật bằng màu nhấn.',
+      hasMedia: false,
+      motion: { grid: true, accents: ['lines'] },
+      hiddenFields: ['items.image'],
+      listMin: { items: BENEFITS_GRID_MIN },
+    },
+    {
+      id: 'problems',
+      label: 'Bạn đang gặp…?',
+      description: 'Những điều khách đang gặp, mở đầu cho cách bạn giúp họ.',
+      hasMedia: false,
+      motion: { grid: true, accents: ['lines'] },
+      // A question mark takes the place of the icon.
+      hiddenFields: ['items.icon', 'items.image'],
+      listMin: { items: BENEFITS_GRID_MIN },
+      listLabels: { items: PROBLEMS_LABELS },
+    },
   ],
   defaultVariant: 'grid',
   defaultColorScheme: 'light',
@@ -131,39 +152,57 @@ export const benefitsSection = defineSection<BenefitsContent>({
       newItem: (variant) =>
         variant === 'steps'
           ? sampleItem('check', 'Bước tiếp theo', 'Một câu mô tả điều khách nhận được ở bước này.')
-          : sampleItem('check', 'Lợi ích mới', 'Một câu mô tả ngắn về lợi ích này.'),
+          : variant === 'problems'
+            ? sampleItem('check', 'Một điều khách đang gặp', 'Điều đó làm khách khó chịu ra sao.')
+            : sampleItem('check', 'Lợi ích mới', 'Một câu mô tả ngắn về lợi ích này.'),
     },
   ],
   sampleContent: (variant) =>
-    variant === 'steps'
+    variant === 'problems'
       ? {
-          heading: 'Bắt đầu chỉ với 3 bước',
+          heading: 'Bạn đang gặp những điều này?',
           intro: '',
           items: [
-            sampleItem('check', 'Để lại thông tin', 'Điền tên và số điện thoại, chỉ mất một phút.'),
-            sampleItem(
-              'check',
-              'Nhận cuộc gọi tư vấn',
-              'Chúng tôi gọi lại trong giờ làm việc để hiểu nhu cầu của bạn.',
-            ),
-            sampleItem(
-              'check',
-              'Bắt đầu sử dụng dịch vụ',
-              'Chọn thời gian phù hợp và bắt đầu cùng chúng tôi.',
-            ),
+            sampleItem('check', 'Điều khách lo nhất', 'Một câu kể lại đúng như khách hay nói.'),
+            sampleItem('check', 'Điều khách đã thử', 'Vì sao cách cũ chưa giải quyết được.'),
+            sampleItem('check', 'Điều khách ngại hỏi', 'Chi phí, thời gian hay một nỗi lo khác.'),
           ],
         }
-      : {
-          heading: 'Vì sao khách hàng chọn chúng tôi',
-          intro: '',
-          items: [
-            sampleItem('sparkles', 'Lợi ích thứ nhất', 'Mô tả ngắn: điều khách hàng nhận được.'),
-            sampleItem('shield', 'Lợi ích thứ hai', 'Mô tả ngắn: vì sao điều này quan trọng.'),
-            sampleItem('clock', 'Lợi ích thứ ba', 'Mô tả ngắn: bạn khác đối thủ ở đâu.'),
-          ],
-        },
+      : variant === 'steps'
+        ? {
+            heading: 'Bắt đầu chỉ với 3 bước',
+            intro: '',
+            items: [
+              sampleItem(
+                'check',
+                'Để lại thông tin',
+                'Điền tên và số điện thoại, chỉ mất một phút.',
+              ),
+              sampleItem(
+                'check',
+                'Nhận cuộc gọi tư vấn',
+                'Chúng tôi gọi lại trong giờ làm việc để hiểu nhu cầu của bạn.',
+              ),
+              sampleItem(
+                'check',
+                'Bắt đầu sử dụng dịch vụ',
+                'Chọn thời gian phù hợp và bắt đầu cùng chúng tôi.',
+              ),
+            ],
+          }
+        : {
+            heading: 'Vì sao khách hàng chọn chúng tôi',
+            intro: '',
+            items: [
+              sampleItem('sparkles', 'Lợi ích thứ nhất', 'Mô tả ngắn: điều khách hàng nhận được.'),
+              sampleItem('shield', 'Lợi ích thứ hai', 'Mô tả ngắn: vì sao điều này quan trọng.'),
+              sampleItem('clock', 'Lợi ích thứ ba', 'Mô tả ngắn: bạn khác đối thủ ở đâu.'),
+            ],
+          },
   summarize: (content, variant) =>
     content.heading.trim() === ''
-      ? `${content.items.length} ${variant === 'steps' ? 'bước' : 'lợi ích'}`
+      ? `${content.items.length} ${
+          variant === 'steps' ? 'bước' : variant === 'problems' ? 'vấn đề' : 'lợi ích'
+        }`
       : `“${content.heading}”`,
 });

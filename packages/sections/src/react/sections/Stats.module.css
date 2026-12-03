@@ -52,6 +52,47 @@
   line-height: 1.45;
 }
 
+.meaning {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.source {
+  color: var(--plp-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* "Số cỡ lớn" (ADR-038): one figure per row, left-aligned, the figure large. */
+.big {
+  text-align: start;
+}
+
+.big .items {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.big .item {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 16px;
+  border-top: 1px solid var(--plp-border);
+}
+
+.big .item:last-child {
+  border-bottom: 1px solid var(--plp-border);
+}
+
+.big .value {
+  flex: none;
+  min-width: 4ch;
+  font-size: 44px;
+}
+
 /* The figure screen readers read: the real value, while the one drawn counts up. */
 .spoken {
   position: absolute;
@@ -67,16 +108,16 @@
 
 /* Three figures share one row on a phone too, a little smaller, as on the boards. */
 @container plp-page (width < 768px) {
-  .items:has(> :nth-child(3):last-child) {
+  .root:not(.big) .items:has(> :nth-child(3):last-child) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px 10px;
   }
 
-  .items:has(> :nth-child(3):last-child) .value {
+  .root:not(.big) .items:has(> :nth-child(3):last-child) .value {
     font-size: 24px;
   }
 
-  .items:has(> :nth-child(3):last-child) .label {
+  .root:not(.big) .items:has(> :nth-child(3):last-child) .label {
     font-size: 13px;
   }
 }
@@ -99,5 +140,25 @@
 
   .label {
     font-size: 16px;
+  }
+
+  .big .items {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .big .item {
+    gap: 32px;
+    padding-block: 22px;
+  }
+
+  .big .value {
+    min-width: 5ch;
+    font-size: 72px;
+  }
+
+  .big .label {
+    font-size: 18px;
   }
 }

@@ -6,6 +6,30 @@
   min-height: 44px;
 }
 
+.withAnnouncement {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* "Thanh ưu đãi" (ADR-038): the offer in the button's colors, above the bar. */
+.announcement {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: var(--plp-radius-button, 999px);
+  background: var(--plp-accent);
+  color: var(--plp-accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Two classes so this wins over the shared placeholder color, which is below AA on the accent. */
+.withAnnouncement .announcement:empty::before {
+  color: inherit;
+}
+
 .brand {
   min-width: 0;
   color: var(--plp-link);

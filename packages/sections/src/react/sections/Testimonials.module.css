@@ -104,6 +104,60 @@
   font-size: 14px;
 }
 
+/* Story (ADR-038): numbered, one after another, the words in the heading font. */
+.stories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 22px;
+  border-top: 1px solid var(--plp-border);
+}
+
+.storyNumber {
+  color: var(--plp-link);
+  font-family: var(--plp-font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.storyFigure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.storyQuote {
+  margin: 0;
+  color: var(--plp-heading);
+  font-family: var(--plp-font-heading);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.storyQuote:not(:empty)::before {
+  content: '“';
+}
+
+.storyQuote:not(:empty)::after {
+  content: '”';
+}
+
+.storyCaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 /* Featured quote */
 .featured {
   display: flex;
@@ -179,6 +233,22 @@
 
   .featuredQuote {
     font-size: 22px;
+  }
+
+  .story {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 32px;
+  }
+
+  .storyNumber {
+    font-size: 40px;
+    line-height: 1;
+  }
+
+  .storyQuote {
+    max-width: 760px;
+    font-size: 24px;
   }
 }
 

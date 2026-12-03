@@ -64,6 +64,18 @@
   column-gap: 20px;
 }
 
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--plp-muted);
+  font-size: 13px;
+}
+
+.legalLabel {
+  font-weight: 600;
+}
+
 .copyright {
   margin: 0;
   padding-top: 16px;

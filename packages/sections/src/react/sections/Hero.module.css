@@ -70,6 +70,22 @@
   justify-content: center;
 }
 
+/* Statement: one large sentence on the left, read before anything else (ADR-038). */
+.statement .text {
+  max-width: 880px;
+  gap: 20px;
+}
+
+.statement .heading {
+  font-size: 38px;
+  line-height: max(1.15, var(--plp-heading-leading, 0));
+  letter-spacing: calc(-0.03em + var(--plp-heading-tracking, 0em));
+}
+
+.statement .subheading {
+  font-size: 18px;
+}
+
 /* Background image: the overlay keeps white text readable on any photo. */
 .background {
   position: relative;
@@ -154,6 +170,18 @@
 @container plp-page (width >= 768px) {
   .heading {
     font-size: 44px;
+  }
+
+  .statement {
+    padding-block: 24px;
+  }
+
+  .statement .heading {
+    font-size: 68px;
+  }
+
+  .statement .subheading {
+    font-size: 20px;
   }
 
   .split {

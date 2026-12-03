@@ -7,7 +7,7 @@ export function NavbarSection({ section, content, ctx }: SectionProps<NavbarCont
   // An empty brand text means "use the site name" (see the field's help text).
   const brandName = content.brandText.trim() === '' ? ctx.site.name : content.brandText;
   const logo = content.showLogo ? ctx.site.logo : null;
-  return (
+  const bar = (
     <div className={styles.bar}>
       {logo ? (
         <img
@@ -36,6 +36,24 @@ export function NavbarSection({ section, content, ctx }: SectionProps<NavbarCont
         cta={content.cta}
         className={styles.cta}
       />
+    </div>
+  );
+  if (section.variant !== 'announcement') {
+    return bar;
+  }
+  // "Thanh ưu đãi" (ADR-038): one line of offer above the logo and the button.
+  return (
+    <div className={styles.withAnnouncement}>
+      <Text
+        ctx={ctx}
+        sectionId={section.id}
+        path="announcement"
+        value={content.announcement ?? ''}
+        as="p"
+        className={styles.announcement}
+        placeholder="Dòng ưu đãi"
+      />
+      {bar}
     </div>
   );
 }

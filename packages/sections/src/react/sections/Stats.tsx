@@ -10,8 +10,10 @@ import styles from './Stats.module.css';
  */
 export function StatsSection({ section, content, ctx }: SectionProps<StatsContent>) {
   const editing = ctx.mode === 'edit' && ctx.onTextChange !== undefined;
+  // "Số cỡ lớn" (ADR-038): one figure per row, large, with where it comes from.
+  const big = section.variant === 'big';
   return (
-    <div className={styles.root}>
+    <div className={big ? [styles.root, styles.big].join(' ') : styles.root}>
       <Text
         ctx={ctx}
         sectionId={section.id}
@@ -34,24 +36,40 @@ export function StatsSection({ section, content, ctx }: SectionProps<StatsConten
                 className={styles.value}
                 placeholder="Con số"
               />
+            ) : item.value.trim() === '' ? (
+              // Only a preview has no figure yet: publishing needs one (ADR-031). A dash holds
+              // its place, so the label does not read as the figure.
+              <span className={styles.value} aria-hidden="true">
+                —
+              </span>
             ) : (
-              item.value.trim() !== '' && (
-                <span className={styles.value}>
-                  <span aria-hidden="true" data-m-count="">
-                    {item.value}
-                  </span>
-                  <span className={styles.spoken}>{item.value}</span>
+              <span className={styles.value}>
+                <span aria-hidden="true" data-m-count="">
+                  {item.value}
                 </span>
-              )
+                <span className={styles.spoken}>{item.value}</span>
+              </span>
             )}
-            <Text
-              ctx={ctx}
-              sectionId={section.id}
-              path={`items.${index}.label`}
-              value={item.label}
-              className={styles.label}
-              placeholder="Ý nghĩa của con số"
-            />
+            <span className={styles.meaning}>
+              <Text
+                ctx={ctx}
+                sectionId={section.id}
+                path={`items.${index}.label`}
+                value={item.label}
+                className={styles.label}
+                placeholder="Ý nghĩa của con số"
+              />
+              {big && (editing || (item.source ?? '').trim() !== '') ? (
+                <Text
+                  ctx={ctx}
+                  sectionId={section.id}
+                  path={`items.${index}.source`}
+                  value={item.source ?? ''}
+                  className={styles.source}
+                  placeholder="Nguồn của con số"
+                />
+              ) : null}
+            </span>
           </li>
         ))}
       </ul>

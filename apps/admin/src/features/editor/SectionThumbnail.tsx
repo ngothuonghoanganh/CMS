@@ -91,42 +91,118 @@ const layouts = {
   quick: [blk('40%', 18, 'accent', 99), blk('40%', 18, 'white', 99)],
   ctaBand: [blk('100%', 56, 'dark', 6)],
   footer: [blk('22%', 30), blk('22%', 30), blk('22%', 30), blk('100%', 4)],
+  // Wave B variants (ADR-038).
+  navbarAnnouncement: [
+    blk('100%', 8, 'accent'),
+    blk('100%', 0),
+    blk('30%', 10, 'dark'),
+    blk('36%', 0),
+    blk('22%', 14, 'accent', 99),
+  ],
+  heroStatement: [
+    blk('92%', 14, 'dark'),
+    blk('70%', 14, 'dark'),
+    blk('100%', 0),
+    blk('44%', 6),
+    blk('100%', 0),
+    blk('24%', 12, 'accent', 6),
+  ],
+  bento: [
+    blk('62%', 48, 'accent', 6),
+    blk('30%', 48, 'white', 6),
+    blk('100%', 0),
+    blk('30%', 22, 'white', 6),
+    blk('30%', 22, 'white', 6),
+    blk('30%', 22, 'white', 6),
+  ],
+  problems: [
+    blk('50%', 7, 'dark'),
+    blk('100%', 0),
+    blk('45%', 18, 'white', 4),
+    blk('45%', 18, 'white', 4),
+    blk('45%', 18, 'white', 4),
+    blk('45%', 18, 'white', 4),
+  ],
+  statsBig: [
+    blk('24%', 16, 'dark'),
+    blk('56%', 5),
+    blk('100%', 0),
+    blk('24%', 16, 'dark'),
+    blk('56%', 5),
+    blk('100%', 0),
+    blk('24%', 16, 'dark'),
+    blk('56%', 5),
+  ],
+  story: [
+    blk('10%', 10, 'accent'),
+    blk('80%', 8, 'dark'),
+    blk('100%', 0),
+    blk('10%', 10, 'accent'),
+    blk('80%', 8, 'dark'),
+    blk('100%', 0),
+    blk('10%', 10, 'accent'),
+    blk('80%', 8, 'dark'),
+  ],
+  stickyBar: [
+    blk('100%', 44, 'light', 4),
+    blk('100%', 0),
+    blk('46%', 16, 'accent', 99),
+    blk('46%', 16, 'white', 99),
+  ],
+  footerLegal: [
+    blk('22%', 30),
+    blk('22%', 30),
+    blk('22%', 30),
+    blk('100%', 0),
+    blk('60%', 4),
+    blk('46%', 4),
+  ],
 } satisfies Record<string, Block[]>;
 
 function layoutOf(type: SectionType, variant: string): Block[] {
   switch (type) {
     case 'navbar':
-      return layouts.navbar;
+      return variant === 'announcement' ? layouts.navbarAnnouncement : layouts.navbar;
     case 'hero':
-      return variant === 'centered'
-        ? layouts.heroCenter
-        : variant === 'background'
-          ? layouts.heroBg
-          : layouts.heroSplit;
+      return variant === 'statement'
+        ? layouts.heroStatement
+        : variant === 'centered'
+          ? layouts.heroCenter
+          : variant === 'background'
+            ? layouts.heroBg
+            : layouts.heroSplit;
     case 'benefits':
       return variant === 'alternate'
         ? layouts.alternate
         : variant === 'steps'
           ? layouts.steps
-          : layouts.cards3;
+          : variant === 'bento'
+            ? layouts.bento
+            : variant === 'problems'
+              ? layouts.problems
+              : layouts.cards3;
     case 'testimonials':
-      return variant === 'quote' ? layouts.quote : layouts.cards3;
+      return variant === 'quote'
+        ? layouts.quote
+        : variant === 'story'
+          ? layouts.story
+          : layouts.cards3;
     case 'logos':
       return layouts.logos;
     case 'before_after':
       return layouts.beforeAfter;
     case 'stats':
-      return layouts.stats;
+      return variant === 'big' ? layouts.statsBig : layouts.stats;
     case 'faq':
       return layouts.faq;
     case 'lead_form':
       return layouts.form;
     case 'quick_contact':
-      return layouts.quick;
+      return variant === 'sticky_bar' ? layouts.stickyBar : layouts.quick;
     case 'cta_band':
       return layouts.ctaBand;
     case 'footer':
-      return layouts.footer;
+      return variant === 'legal' ? layouts.footerLegal : layouts.footer;
   }
 }
 

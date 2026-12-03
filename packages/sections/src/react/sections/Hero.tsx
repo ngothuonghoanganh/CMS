@@ -73,6 +73,11 @@ export function HeroSection({ section, content, ctx, leading }: SectionProps<Her
     return <div className={[styles.root, styles.centered].join(' ')}>{text}</div>;
   }
 
+  if (variant === 'statement') {
+    // "Chữ cỡ lớn" (ADR-038): the heading is the picture; the variant hides the image.
+    return <div className={[styles.root, styles.statement].join(' ')}>{text}</div>;
+  }
+
   if (variant === 'background') {
     return (
       <div

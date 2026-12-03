@@ -47,14 +47,33 @@ function cards(count: number, child: ReactNode = null) {
 /** A schematic of one section, by its type and variant. */
 function bandContent({ type, variant }: TemplateSection): ReactNode {
   switch (type) {
-    case 'navbar':
-      return (
+    case 'navbar': {
+      const bar = (
         <span className={styles.row}>
           <span className={styles.title} style={{ width: '24%' }} />
           <span className={styles.pillSmall} />
         </span>
       );
+      return variant === 'announcement' ? (
+        <span className={styles.stack}>
+          <span className={styles.announce} />
+          {bar}
+        </span>
+      ) : (
+        bar
+      );
+    }
     case 'hero':
+      if (variant === 'statement') {
+        return (
+          <span className={styles.stack}>
+            <span className={styles.titleBig} style={{ width: '92%' }} />
+            <span className={styles.titleBig} style={{ width: '70%' }} />
+            <span className={styles.text} style={{ width: '50%' }} />
+            {pill}
+          </span>
+        );
+      }
       return variant === 'split' ? (
         <span className={styles.split}>
           <span className={styles.stack}>
@@ -80,6 +99,32 @@ function bandContent({ type, variant }: TemplateSection): ReactNode {
           </span>
         );
       }
+      if (variant === 'bento') {
+        return (
+          <span className={styles.stack}>
+            <Lines widths={['40%']} center />
+            <span className={styles.bento}>
+              <span className={styles.bentoMain} />
+              <span className={styles.card} />
+              <span className={styles.card} />
+            </span>
+          </span>
+        );
+      }
+      if (variant === 'problems') {
+        return (
+          <span className={styles.stack}>
+            <Lines widths={['50%']} center />
+            <span className={styles.problems}>
+              {Array.from({ length: 4 }, (_value, index) => (
+                <span key={index} className={styles.problem}>
+                  <span className={styles.text} style={{ width: '80%' }} />
+                </span>
+              ))}
+            </span>
+          </span>
+        );
+      }
       return (
         <span className={styles.stack}>
           <Lines widths={['40%']} center />
@@ -95,6 +140,18 @@ function bandContent({ type, variant }: TemplateSection): ReactNode {
         </span>
       );
     case 'testimonials':
+      if (variant === 'story') {
+        return (
+          <span className={styles.stack}>
+            {Array.from({ length: 2 }, (_value, index) => (
+              <span key={index} className={styles.storyRow}>
+                <span className={styles.number} />
+                <Lines widths={['90%', '30%']} />
+              </span>
+            ))}
+          </span>
+        );
+      }
       return variant === 'quote' ? (
         <Lines widths={['76%', '56%', '24%']} center />
       ) : (
@@ -122,6 +179,18 @@ function bandContent({ type, variant }: TemplateSection): ReactNode {
         </span>
       );
     case 'stats':
+      if (variant === 'big') {
+        return (
+          <span className={styles.stack}>
+            {Array.from({ length: 3 }, (_value, index) => (
+              <span key={index} className={styles.bigStat}>
+                <span className={styles.titleBig} style={{ width: '22%' }} />
+                <span className={styles.text} style={{ width: '50%' }} />
+              </span>
+            ))}
+          </span>
+        );
+      }
       return (
         <span className={styles.stack}>
           <Lines widths={['44%']} center />
@@ -151,6 +220,14 @@ function bandContent({ type, variant }: TemplateSection): ReactNode {
         </span>
       );
     case 'quick_contact':
+      if (variant === 'sticky_bar') {
+        return (
+          <span className={styles.row}>
+            <span className={styles.pill} style={{ width: '48%' }} />
+            <span className={styles.pillOutline} style={{ width: '48%' }} />
+          </span>
+        );
+      }
       return (
         <span className={`${styles.stack} ${styles.center}`}>
           <Lines widths={['50%']} center />
@@ -167,14 +244,23 @@ function bandContent({ type, variant }: TemplateSection): ReactNode {
           {pill}
         </span>
       );
-    case 'footer':
-      return (
+    case 'footer': {
+      const columns = (
         <span className={styles.footer}>
           <Lines widths={['80%', '60%']} />
           <Lines widths={['70%', '50%']} />
           <Lines widths={['60%', '40%']} />
         </span>
       );
+      return variant === 'legal' ? (
+        <span className={styles.stack}>
+          {columns}
+          <Lines widths={['5%', '46%', '38%']} />
+        </span>
+      ) : (
+        columns
+      );
+    }
   }
 }
 

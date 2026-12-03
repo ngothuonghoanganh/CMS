@@ -17,8 +17,8 @@ describe('AddSectionDialog', () => {
     const dialog = screen.getByRole('dialog', { name: 'Thêm section' });
     expect(dialog).toHaveAccessibleDescription('Chèn sau Hero · vị trí 3 / 6');
     const hero = categoryNav().getByRole('button', { name: /^Thanh điều hướng/ });
-    expect(hero).toHaveTextContent('1');
-    expect(categoryNav().getByRole('button', { name: /^Hero/ })).toHaveTextContent('3');
+    expect(hero).toHaveTextContent('2');
+    expect(categoryNav().getByRole('button', { name: /^Hero/ })).toHaveTextContent('4');
     expect(
       screen.getByText(
         'Section mới có nội dung mẫu được đánh dấu. Trang sẽ nhắc nếu còn nội dung mẫu khi xuất bản.',
@@ -139,16 +139,16 @@ describe('AddSectionDialog', () => {
       store: makeStore(),
     });
     const cards = [
-      ['Lợi ích & tính năng', 3, 'Quy trình 3 bước', 'Khách biết điều gì xảy ra sau khi đăng ký.'],
-      ['Bằng chứng xã hội', 5, 'Logo đối tác', 'Hàng logo đơn sắc, tự xuống dòng trên điện thoại.'],
-      ['Bằng chứng xã hội', 5, 'Trước & sau', 'Hai ảnh so sánh, có chú thích và mô tả ảnh.'],
+      ['Lợi ích & tính năng', 5, 'Quy trình 3 bước', 'Khách biết điều gì xảy ra sau khi đăng ký.'],
+      ['Bằng chứng xã hội', 7, 'Logo đối tác', 'Hàng logo đơn sắc, tự xuống dòng trên điện thoại.'],
+      ['Bằng chứng xã hội', 7, 'Trước & sau', 'Hai ảnh so sánh, có chú thích và mô tả ảnh.'],
       [
         'Bằng chứng xã hội',
-        5,
+        7,
         'Số liệu nổi bật',
         'Các con số lớn xếp thành hàng, hai cột trên điện thoại.',
       ],
-      ['Form & liên hệ', 2, 'Gọi / Zalo nhanh', 'Hai nút liên hệ trực tiếp, không cần form.'],
+      ['Form & liên hệ', 3, 'Gọi / Zalo nhanh', 'Hai nút liên hệ trực tiếp, không cần form.'],
     ] as const;
     for (const [category, count, name, description] of cards) {
       const group = categoryNav().getByRole('button', { name: new RegExp(`^${category}`) });

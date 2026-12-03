@@ -73,6 +73,40 @@ export function TestimonialsSection({
     );
   }
 
+  if (section.variant === 'story') {
+    // "Câu chuyện" (ADR-038): numbered stories in the heading font, without photos.
+    return (
+      <div className={styles.root}>
+        <Text
+          ctx={ctx}
+          sectionId={section.id}
+          path="heading"
+          part
+          value={content.heading}
+          as="h2"
+          className={styles.heading}
+          placeholder="Tiêu đề (không bắt buộc)"
+        />
+        <ol className={styles.stories} role="list">
+          {content.items.map((item, index) => (
+            <li key={index} className={styles.story} {...MOTION_TEXT}>
+              <span className={styles.storyNumber} aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <figure className={styles.storyFigure}>
+                {quoteText(item, index, styles.storyQuote)}
+                <figcaption className={styles.storyCaption}>
+                  {name(item, index)}
+                  {detail(item, index)}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.root}>
       <Text

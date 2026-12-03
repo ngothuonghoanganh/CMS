@@ -6,6 +6,8 @@ import { defineSection } from '../define.js';
 const TESTIMONIALS_MIN = 1;
 const TESTIMONIALS_CARDS_MIN = 3;
 const TESTIMONIALS_MAX = 6;
+/** Stories are long: at most three, read one after another. */
+const TESTIMONIALS_STORY_MAX = 3;
 
 const testimonialSchema = z.object({
   quote: textSchema(300),
@@ -47,6 +49,15 @@ export const testimonialsSection = defineSection<TestimonialsContent>({
       hasMedia: false,
       motion: { accents: ['lines'] },
       hiddenFields: ['heading'],
+    },
+    {
+      id: 'story',
+      label: 'Câu chuyện',
+      description: 'Mỗi cảm nhận là một câu chuyện có đánh số, chữ lớn, không ảnh.',
+      hasMedia: false,
+      motion: { grid: true, accents: ['lines'] },
+      hiddenFields: ['items.avatar'],
+      listMax: { items: TESTIMONIALS_STORY_MAX },
     },
   ],
   defaultVariant: 'cards',
