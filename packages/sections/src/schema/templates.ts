@@ -17,10 +17,17 @@ import { pageStyleSchemes } from './blueprints.js';
 import { setAtPath } from './paths.js';
 import { collectLeaves, createSectionInstance, samplePathsOf } from './registry.js';
 import { sampleImage } from './sample-images.js';
-import { benefit, faq, type SampleSection, testimonial } from './sample-sections.js';
+import {
+  benefit,
+  faq,
+  type SampleMenuItem,
+  type SampleSection,
+  testimonial,
+} from './sample-sections.js';
 import type { Credential } from './sections/credentials.js';
 import type { GalleryContent } from './sections/gallery.js';
 import type { LocationPlace } from './sections/location.js';
+import type { NavbarContent } from './sections/navbar.js';
 import type { OfferContent } from './sections/offer.js';
 import type { PricingItem } from './sections/pricing.js';
 import type { TeamPerson } from './sections/team.js';
@@ -67,15 +74,33 @@ function navbar(label: string, role: string): SampleSection {
   return { type: 'navbar', variant: 'logo-cta', label: role, sample: { cta: cta(label) } };
 }
 
+const FOOTER_SAMPLE = {
+  address: '[Số nhà, đường, phường, quận, tỉnh/thành]',
+  phone: '[Số điện thoại]',
+  hours: '8:00–20:00 mỗi ngày',
+};
+
+/** The navigation bar with a menu to the page's sections (ADR-039). */
+function navbarMenu(
+  variant: 'menu' | 'centered' | 'info_strip',
+  label: string,
+  role: string,
+  menu: readonly SampleMenuItem[],
+  sample: Partial<NavbarContent> = {},
+): SampleSection {
+  return { type: 'navbar', variant, label: role, sample: { cta: cta(label), ...sample }, menu };
+}
+
+/** A menu item to the `nth` section of a type (ADR-039). */
+function to(label: string, target: SectionType, nth = 1): SampleMenuItem {
+  return { label, target, nth };
+}
+
 const footer: SampleSection = {
   type: 'footer',
   variant: 'basic',
   label: 'Chân trang · địa chỉ, giờ mở cửa',
-  sample: {
-    address: '[Số nhà, đường, phường, quận, tỉnh/thành]',
-    phone: '[Số điện thoại]',
-    hours: '8:00–20:00 mỗi ngày',
-  },
+  sample: FOOTER_SAMPLE,
 };
 
 /**
@@ -120,7 +145,7 @@ function legalFooter(label: string, medical: boolean): SampleSection {
     variant: 'legal',
     label,
     sample: {
-      ...footer.sample,
+      ...FOOTER_SAMPLE,
       legalName: '[Tên công ty hoặc hộ kinh doanh]',
       taxCode: '[Mã số doanh nghiệp]',
       license: medical
@@ -207,6 +232,8 @@ function offer(
 const UPDATED_ON = '2026-12-02';
 /** The Hero of a template with a split layout got its sample image (TP8). */
 const SAMPLE_IMAGES_ON = '2026-12-03';
+/** Templates whose navbar got a menu (ADR-039). */
+const MENU_UPDATED_ON = '2026-12-03';
 
 /*
  * Every text is sample text the publish checks remind to replace. A Hero with a split layout shows
@@ -221,8 +248,8 @@ const SAMPLE_IMAGES_ON = '2026-12-03';
 export const systemTemplates: readonly SystemTemplate[] = [
   {
     id: 'nha-khoa-uu-dai',
-    version: 4,
-    updatedOn: SAMPLE_IMAGES_ON,
+    version: 5,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Ưu đãi dịch vụ nha khoa',
     description: 'Hero ưu đãi, bác sĩ, cảm nhận khách, form đặt lịch tư vấn.',
     details:
@@ -234,7 +261,18 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'mint',
     designStyle: 'vietnam',
     sections: [
-      navbar('Đặt lịch', 'Thanh điều hướng · nút đặt lịch'),
+      navbarMenu(
+        'menu',
+        'Đặt lịch',
+        'Thanh điều hướng · menu · nút đặt lịch',
+        [
+          to('Dịch vụ', 'benefits'),
+          to('Bác sĩ', 'benefits', 2),
+          to('Cảm nhận', 'testimonials'),
+          to('Hỏi đáp', 'faq'),
+        ],
+        { sticky: true },
+      ),
       {
         type: 'hero',
         variant: 'split',
@@ -345,8 +383,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'phong-kham-gioi-thieu',
-    version: 4,
-    updatedOn: SAMPLE_IMAGES_ON,
+    version: 5,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Giới thiệu phòng khám',
     description: 'Câu chuyện phòng khám, dịch vụ, quy trình khám và nút gọi, nhắn Zalo.',
     details:
@@ -358,7 +396,18 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'mint',
     designStyle: 'vietnam',
     sections: [
-      navbar('Liên hệ', 'Thanh điều hướng · nút liên hệ'),
+      navbarMenu(
+        'menu',
+        'Liên hệ',
+        'Thanh điều hướng · menu · nút liên hệ',
+        [
+          to('Giới thiệu', 'benefits'),
+          to('Dịch vụ', 'benefits', 2),
+          to('Quy trình', 'benefits', 3),
+          to('Cảm nhận', 'testimonials'),
+        ],
+        { sticky: true },
+      ),
       {
         type: 'hero',
         variant: 'split',
@@ -468,8 +517,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'spa-dat-lich',
-    version: 3,
-    updatedOn: UPDATED_ON,
+    version: 4,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Đặt lịch spa & làm đẹp',
     description: 'Gói liệu trình, buổi chăm sóc đầu tiên, câu hỏi thường gặp và form đặt lịch.',
     details:
@@ -481,7 +530,18 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'sunset',
     designStyle: 'vietnam',
     sections: [
-      navbar('Đặt lịch', 'Thanh điều hướng · nút đặt lịch'),
+      navbarMenu(
+        'centered',
+        'Đặt lịch',
+        'Thanh điều hướng · logo giữa · nút đặt lịch',
+        [
+          to('Liệu trình', 'benefits'),
+          to('Buổi đầu', 'benefits', 2),
+          to('Cảm nhận', 'testimonials'),
+          to('Hỏi đáp', 'faq'),
+        ],
+        { sticky: true, mobileMenu: 'burger' },
+      ),
       {
         type: 'hero',
         variant: 'centered',
@@ -685,8 +745,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'tieng-anh-hoc-thu',
-    version: 4,
-    updatedOn: SAMPLE_IMAGES_ON,
+    version: 5,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Khóa học tiếng Anh trẻ em',
     description: 'Lộ trình học, giáo viên, cảm nhận phụ huynh và form đăng ký học thử.',
     details:
@@ -698,7 +758,18 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'indigo',
     designStyle: 'vietnam',
     sections: [
-      navbar('Học thử', 'Thanh điều hướng · nút học thử'),
+      navbarMenu(
+        'menu',
+        'Học thử',
+        'Thanh điều hướng · menu · nút học thử',
+        [
+          to('Lộ trình', 'benefits'),
+          to('Giáo viên', 'benefits', 2),
+          to('Phụ huynh nói', 'testimonials'),
+          to('Hỏi đáp', 'faq'),
+        ],
+        { sticky: true },
+      ),
       {
         type: 'hero',
         variant: 'split',
@@ -1482,8 +1553,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'goi-tho-trong-ngay',
-    version: 2,
-    updatedOn: SAMPLE_IMAGES_ON,
+    version: 3,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Gọi thợ trong ngày',
     description: 'Dịch vụ và giá tham khảo, quy trình thợ đến, số liệu thật và form gọi thợ.',
     details:
@@ -1495,7 +1566,13 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'mint',
     designStyle: 'vietnam',
     sections: [
-      navbar('Gọi thợ', 'Thanh điều hướng · nút gọi thợ'),
+      navbarMenu(
+        'info_strip',
+        'Gọi thợ',
+        'Thanh điều hướng · dải hotline · nút gọi thợ',
+        [to('Dịch vụ & giá', 'benefits'), to('Quy trình', 'benefits', 2), to('Hỏi đáp', 'faq')],
+        { hotline: '[Số hotline]', hours: '7:00–21:00 mỗi ngày', address: '[Khu vực phục vụ]' },
+      ),
       {
         type: 'hero',
         variant: 'split',
@@ -1618,8 +1695,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'noi-that-bao-gia',
-    version: 2,
-    updatedOn: SAMPLE_IMAGES_ON,
+    version: 3,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Nhận báo giá thiết kế nội thất',
     description: 'Phong cách thiết kế, quy trình 4 bước, dải kêu gọi và form nhận báo giá sơ bộ.',
     details:
@@ -1631,7 +1708,13 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'indigo',
     designStyle: 'vietnam',
     sections: [
-      navbar('Nhận báo giá', 'Thanh điều hướng · nút nhận báo giá'),
+      navbarMenu(
+        'menu',
+        'Nhận báo giá',
+        'Thanh điều hướng · menu · nút nhận báo giá',
+        [to('Phong cách', 'benefits'), to('Quy trình', 'benefits', 2), to('Chi phí', 'faq')],
+        { sticky: true },
+      ),
       {
         type: 'hero',
         variant: 'split',
@@ -1748,8 +1831,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'o-to-lai-thu',
-    version: 2,
-    updatedOn: SAMPLE_IMAGES_ON,
+    version: 3,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Đăng ký lái thử',
     description: 'Mẫu xe và lịch lái thử, điểm nổi bật, các bước tham gia và form giữ suất lái.',
     details:
@@ -1761,7 +1844,13 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'indigo',
     designStyle: 'vietnam',
     sections: [
-      navbar('Đăng ký lái thử', 'Thanh điều hướng · nút đăng ký'),
+      navbarMenu(
+        'menu',
+        'Đăng ký lái thử',
+        'Thanh điều hướng · menu · nút đăng ký',
+        [to('Mẫu xe', 'benefits'), to('Lái thử', 'benefits', 2), to('Hỏi đáp', 'faq')],
+        { sticky: true },
+      ),
       {
         type: 'hero',
         variant: 'split',
@@ -1963,8 +2052,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'hoi-thao-du-hoc',
-    version: 2,
-    updatedOn: SAMPLE_IMAGES_ON,
+    version: 3,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Hội thảo du học',
     description: 'Thời gian, số liệu, quốc gia và trường tham dự, chương trình và form nhận vé.',
     details:
@@ -1976,7 +2065,13 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'mint',
     designStyle: 'vietnam',
     sections: [
-      navbar('Nhận vé', 'Thanh điều hướng · nút nhận vé'),
+      navbarMenu(
+        'menu',
+        'Nhận vé',
+        'Thanh điều hướng · menu · nút nhận vé',
+        [to('Trường tham dự', 'benefits'), to('Chương trình', 'benefits', 2), to('Hỏi đáp', 'faq')],
+        { sticky: true },
+      ),
       {
         type: 'hero',
         variant: 'split',
@@ -2069,8 +2164,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'can-ho-bang-gia',
-    version: 2,
-    updatedOn: SAMPLE_IMAGES_ON,
+    version: 3,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Nhận bảng giá căn hộ',
     description: 'Loại căn và giá từ, tiện ích, chính sách thanh toán và form nhận bảng giá.',
     details:
@@ -2082,7 +2177,13 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'indigo',
     designStyle: 'vietnam',
     sections: [
-      navbar('Nhận bảng giá', 'Thanh điều hướng · nút nhận bảng giá'),
+      navbarMenu(
+        'menu',
+        'Nhận bảng giá',
+        'Thanh điều hướng · menu · nút nhận bảng giá',
+        [to('Loại căn', 'benefits'), to('Tiện ích', 'benefits', 2), to('Pháp lý', 'faq')],
+        { sticky: true },
+      ),
       {
         type: 'hero',
         variant: 'split',
@@ -2309,8 +2410,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   // Wave B, milestone 1 (ADR-038): two templates per design style, each drawn with its own theme.
   {
     id: 'nha-hang-nhat-omakase',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Nhà hàng Nhật · đặt chỗ omakase',
     description: 'Tiêu đề chữ lớn, một bữa omakase diễn ra thế nào, điều nên biết và form đặt chỗ.',
     details:
@@ -2322,7 +2423,18 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'washi',
     designStyle: 'japan',
     sections: [
-      navbar('Đặt chỗ', 'Thanh điều hướng · nút đặt chỗ'),
+      navbarMenu(
+        'centered',
+        'Đặt chỗ',
+        'Thanh điều hướng · logo giữa · nút đặt chỗ',
+        [
+          to('Thực đơn', 'benefits'),
+          to('Lưu ý', 'benefits', 2),
+          to('Thực khách', 'testimonials'),
+          to('Hỏi đáp', 'faq'),
+        ],
+        { sticky: true, mobileMenu: 'burger' },
+      ),
       {
         type: 'hero',
         variant: 'statement',
@@ -2421,8 +2533,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'homestay-kieu-nhat',
-    version: 2,
-    updatedOn: SAMPLE_IMAGES_ON,
+    version: 3,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Homestay kiểu Nhật · đặt phòng',
     description: 'Phòng tatami, một ngày ở homestay, số liệu có nguồn và form đặt phòng.',
     details:
@@ -2434,7 +2546,18 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'washi',
     designStyle: 'japan',
     sections: [
-      navbar('Đặt phòng', 'Thanh điều hướng · nút đặt phòng'),
+      navbarMenu(
+        'centered',
+        'Đặt phòng',
+        'Thanh điều hướng · logo giữa · nút đặt phòng',
+        [
+          to('Phòng', 'benefits'),
+          to('Một ngày', 'benefits', 2),
+          to('Câu chuyện', 'testimonials'),
+          to('Hỏi đáp', 'faq'),
+        ],
+        { sticky: true, mobileMenu: 'burger' },
+      ),
       {
         type: 'hero',
         variant: 'split',
@@ -2859,8 +2982,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'phong-kham-dong-y',
-    version: 2,
-    updatedOn: SAMPLE_IMAGES_ON,
+    version: 3,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Phòng khám Đông y',
     description:
       'Những điều bệnh nhân đang gặp, một lần khám, số liệu có nguồn và thông tin pháp lý.',
@@ -2873,7 +2996,18 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'lucky_red',
     designStyle: 'china',
     sections: [
-      navbar('Đặt lịch khám', 'Thanh điều hướng · nút đặt lịch'),
+      navbarMenu(
+        'info_strip',
+        'Đặt lịch khám',
+        'Thanh điều hướng · dải hotline · nút đặt lịch',
+        [
+          to('Bệnh thường gặp', 'benefits'),
+          to('Một lần khám', 'benefits', 2),
+          to('Câu chuyện', 'testimonials'),
+          to('Hỏi đáp', 'faq'),
+        ],
+        { hotline: '[Số hotline]', hours: '8:00–20:00 mỗi ngày', address: '[Địa chỉ ngắn]' },
+      ),
       {
         type: 'hero',
         variant: 'split',
@@ -2995,8 +3129,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'noi-that-go-bac-au',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Nội thất gỗ đóng theo đơn',
     description: 'Tiêu đề chữ lớn, bộ sưu tập dạng bento, các bước đặt đóng và form nhận báo giá.',
     details:
@@ -3008,7 +3142,18 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'nordic',
     designStyle: 'nordic',
     sections: [
-      navbar('Nhận báo giá', 'Thanh điều hướng · nút nhận báo giá'),
+      navbarMenu(
+        'centered',
+        'Nhận báo giá',
+        'Thanh điều hướng · logo giữa · nút nhận báo giá',
+        [
+          to('Bộ sưu tập', 'benefits'),
+          to('Đặt hàng', 'benefits', 2),
+          to('Khách hàng', 'testimonials'),
+          to('Hỏi đáp', 'faq'),
+        ],
+        { sticky: true, mobileMenu: 'burger' },
+      ),
       {
         type: 'hero',
         variant: 'statement',
@@ -3106,8 +3251,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'studio-yoga-lop-thu',
-    version: 2,
-    updatedOn: SAMPLE_IMAGES_ON,
+    version: 3,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Studio yoga · lớp thử',
     description:
       'Các lớp và giờ tập, số cỡ lớn có nguồn, câu chuyện học viên và form đăng ký lớp thử.',
@@ -3120,7 +3265,13 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'nordic',
     designStyle: 'nordic',
     sections: [
-      navbar('Đăng ký lớp thử', 'Thanh điều hướng · nút lớp thử'),
+      navbarMenu(
+        'centered',
+        'Đăng ký lớp thử',
+        'Thanh điều hướng · logo giữa · nút lớp thử',
+        [to('Các lớp', 'benefits'), to('Học viên', 'testimonials'), to('Hỏi đáp', 'faq')],
+        { sticky: true, mobileMenu: 'burger' },
+      ),
       {
         type: 'hero',
         variant: 'split',
@@ -3346,8 +3497,8 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'sua-nha-tron-goi',
-    version: 1,
-    updatedOn: UPDATED_ON,
+    version: 2,
+    updatedOn: MENU_UPDATED_ON,
     name: 'Sửa nhà trọn gói · báo giá',
     description:
       'Tiêu đề chữ lớn, số cỡ lớn có nguồn, các bước thi công, dải khảo sát và form báo giá.',
@@ -3360,7 +3511,13 @@ export const systemTemplates: readonly SystemTemplate[] = [
     themePresetId: 'manifesto',
     designStyle: 'america',
     sections: [
-      navbar('Nhận báo giá', 'Thanh điều hướng · nút nhận báo giá'),
+      navbarMenu(
+        'menu',
+        'Nhận báo giá',
+        'Thanh điều hướng · menu · nút nhận báo giá',
+        [to('Quy trình', 'benefits'), to('Cảm nhận', 'testimonials'), to('Hỏi đáp', 'faq')],
+        { sticky: true },
+      ),
       {
         type: 'hero',
         variant: 'statement',
@@ -5095,6 +5252,13 @@ export function buildCompositionFromTemplate(
   );
   const contactIndex = template.sections.findIndex((section) => section.type === contactType);
   const contactId = contactIndex === -1 ? null : (ids[contactIndex] ?? null);
+  // A menu item names its section by type and place among that type's sections (ADR-039).
+  const idOf = (target: SectionType, nth: number): string => {
+    const index = template.sections
+      .map((section, position) => (section.type === target ? position : -1))
+      .filter((position) => position !== -1)[nth - 1];
+    return index === undefined ? '' : (ids[index] ?? '');
+  };
   return {
     version: 1,
     motion: { ...DEFAULT_PAGE_MOTION, style: template.motion },
@@ -5108,6 +5272,17 @@ export function buildCompositionFromTemplate(
       const buttonPath = CONTACT_BUTTON_PATHS[entry.type];
       if (contactId !== null && buttonPath !== undefined) {
         content = setAtPath(content, buttonPath, { kind: 'section', sectionId: contactId });
+      }
+      if (entry.menu !== undefined) {
+        content = {
+          ...content,
+          links: entry.menu.map((item) => ({
+            link: {
+              label: item.label,
+              link: { kind: 'section', sectionId: idOf(item.target, item.nth ?? 1) },
+            },
+          })),
+        };
       }
       return {
         ...instance,

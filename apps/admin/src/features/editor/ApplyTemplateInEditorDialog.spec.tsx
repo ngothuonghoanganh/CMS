@@ -54,7 +54,7 @@ describe('ApplyTemplateInEditorDialog ("Áp dụng mẫu…", ADR-030)', () => {
         return Promise.resolve({
           composition: dentalComposition(),
           assets: [image],
-          template: { name: 'Ưu đãi dịch vụ nha khoa', version: 3 },
+          template: { name: 'Ưu đãi dịch vụ nha khoa', version: 4 },
         });
       }
       return Promise.reject(new Error('unexpected call'));
@@ -127,7 +127,7 @@ describe('ApplyTemplateInEditorDialog ("Áp dụng mẫu…", ADR-030)', () => {
     answer({
       composition: dentalComposition(),
       assets: [],
-      template: { name: 'Ưu đãi dịch vụ nha khoa', version: 3 },
+      template: { name: 'Ưu đãi dịch vụ nha khoa', version: 4 },
     });
     await vi.waitFor(() => {
       expect(onOpenChange).toHaveBeenCalledWith(false);

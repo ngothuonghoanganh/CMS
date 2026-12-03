@@ -225,6 +225,20 @@ describe.each(ids)('template "%s"', (id) => {
     }
   });
 
+  it('leads every menu item to a section of the page, never back to the bar (ADR-039)', () => {
+    const { sections } = build(id);
+    const navbar = only(sections, 'navbar');
+    const links = getAtPath(navbar.content, 'links');
+    const menu = templateOf(id).sections[0]?.menu ?? [];
+    expect(Array.isArray(links) ? links.length : 0).toBe(menu.length);
+    menu.forEach((item, index) => {
+      const sectionId = getAtPath(navbar.content, `links.${index}.link.link.sectionId`);
+      const target = sections.find((section) => section.id === sectionId);
+      expect(target?.type, item.label).toBe(item.target);
+      expect(target?.id).not.toBe(navbar.id);
+    });
+  });
+
   it('writes copy a business can keep: no instruction, no restricted wording (ADR-037)', () => {
     for (const section of build(id).sections) {
       for (const text of visibleTexts(section)) {
@@ -265,7 +279,7 @@ describe('the board’s template', () => {
   it('“Ưu đãi dịch vụ nha khoa” follows board 18: offer, doctors, reviews, FAQ, form', () => {
     const template = templateOf('nha-khoa-uu-dai');
     expect(templateSections(template).map((section) => section.label)).toEqual([
-      'Thanh điều hướng · nút đặt lịch',
+      'Thanh điều hướng · menu · nút đặt lịch',
       'Hero · ưu đãi và nút đặt lịch',
       'Lợi ích · 3 lý do chọn phòng khám',
       'Giới thiệu bác sĩ',
@@ -325,6 +339,40 @@ describe('design styles (ADR-038)', () => {
     ]) {
       expect(used, variant).toContain(variant);
     }
+  });
+
+  it('gives fifteen templates a menu: in a bar, around a centered logo or under a strip', () => {
+    const variants = systemTemplates.map((template) => template.sections[0]?.variant);
+    expect(variants.filter((variant) => variant === 'menu')).toHaveLength(8);
+    expect(variants.filter((variant) => variant === 'centered')).toHaveLength(5);
+    expect(variants.filter((variant) => variant === 'info_strip')).toHaveLength(2);
+    // No template has a Hero "Ảnh nền" yet, so none lies see-through over one (ADR-039).
+    expect(variants).not.toContain('overlay');
+  });
+
+  it('resolves the nth section of a type for a menu item, and none past the last', () => {
+    const template = {
+      style: 'calm' as const,
+      motion: 'none' as const,
+      sections: [
+        {
+          type: 'navbar' as const,
+          variant: 'menu',
+          label: 'Thanh',
+          menu: [
+            { label: 'Hai', target: 'faq' as const, nth: 2 },
+            { label: 'Ba', target: 'faq' as const, nth: 3 },
+          ],
+        },
+        { type: 'faq' as const, variant: 'accordion', label: 'Một' },
+        { type: 'faq' as const, variant: 'accordion', label: 'Hai' },
+        { type: 'footer' as const, variant: 'basic', label: 'Chân trang' },
+      ],
+    };
+    const { sections } = buildCompositionFromTemplate(template, idGenerator());
+    const navbar = only(sections, 'navbar');
+    expect(getAtPath(navbar.content, 'links.0.link.link.sectionId')).toBe(sections[2]?.id);
+    expect(getAtPath(navbar.content, 'links.1.link.link.sectionId')).toBe('');
   });
 
   it('names who answers for a clinic in its legal footer', () => {

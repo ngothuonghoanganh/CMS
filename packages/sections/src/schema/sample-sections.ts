@@ -53,8 +53,20 @@ export type SampleSection = {
     label: string;
     /** Page-specific sample copy replacing the section's generic sample content. */
     sample?: Partial<ContentByType[T]>;
+    /** The navbar's menu: each item scrolls to a section of the same page (ADR-039). */
+    menu?: readonly SampleMenuItem[];
   };
 }[SectionType];
+
+/**
+ * A menu item of a template's navbar. The section it scrolls to is named by type and by its place
+ * among the sections of that type (`nth`, from 1), since ids are made when a page is created.
+ */
+export interface SampleMenuItem {
+  label: string;
+  target: SectionType;
+  nth?: number;
+}
 
 type BenefitItem = BenefitsContent['items'][number];
 type FaqItem = FaqContent['items'][number];

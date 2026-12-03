@@ -88,7 +88,7 @@ describe('TemplateDetailScreen', () => {
         .getAllByRole('listitem')
         .map((item) => item.textContent),
     ).toEqual([
-      'Thanh điều hướng · nút đặt lịch',
+      'Thanh điều hướng · menu · nút đặt lịch',
       'Hero · ưu đãi và nút đặt lịch',
       'Lợi ích · 3 lý do chọn phòng khám',
       'Giới thiệu bác sĩ',
