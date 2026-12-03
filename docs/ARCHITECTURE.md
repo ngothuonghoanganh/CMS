@@ -3627,7 +3627,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
   - **Bốn variant mới của `navbar`:**
     - `menu` "Logo · menu · nút": 2–5 link tới section trong trang.
     - `centered` "Logo giữa": cũng 2–5 link, chia hai bên logo; trên điện thoại logo ở giữa.
-    - `overlay` "Trong suốt trên Hero": header nằm trên ảnh của Hero `background`, chữ trắng, có nền của scheme khi cuộn. Section ngay sau không phải Hero `background` thì header được vẽ như `menu`, và panel nói lý do. Không thêm mã kiểm tra mới.
+    - `overlay` "Trong suốt trên Hero": header nằm trên ảnh của Hero `background`, chữ trắng, có nền của scheme khi cuộn; Hero đó tràn hết bề ngang. Chỉ khi Hero đã có ảnh: chữ trắng giữ AA nhờ lớp phủ tối của ảnh. Section ngay sau không phải Hero `background` có ảnh thì header được vẽ như `menu`, và panel nói lý do. Trên canvas header luôn vẽ như `menu` (mỗi section nằm trong khung riêng); xem trước và trang live mới trong suốt. Không thêm mã kiểm tra mới.
     - `info_strip` "Dải thông tin": một dải hotline, giờ mở cửa, địa chỉ ngắn phía trên logo, menu và nút. Trên điện thoại dải chỉ còn hotline và giờ.
   - **Field mới của `navbar`, đều `.optional()`, không `.default()`** (hash Marketplace, ADR-036; như `announcement` của Mốc 1):
     - `links`: danh sách 0–5 mục, mỗi mục là một nút chỉ nhận link `section` (`linkKinds: ['section']`). `menu`, `centered`, `overlay` cần tối thiểu 2 (`listMin`); `logo-cta` và `announcement` ẩn nó. Không có link trang khác hay link ngoài: khách không rời landing page.
@@ -3636,7 +3636,7 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
     - `phoneIcon` (boolean) "Trên điện thoại, nút thành biểu tượng gọi": chỉ có tác dụng khi link của nút là `phone`; panel nói điều đó.
     - `hotline`, `hours`, `address` (chữ, chỉ `info_strip` hiện). Hotline hiện là link `tel:`.
   - **JavaScript:** link là thẻ `<a href="#section-…">` và chạy khi tắt JavaScript. Một client component nhỏ của `@plp/sections` (như `MotionRuntime`, đồng hồ của `offer`) chỉ thêm hai việc: đánh dấu link của section đang xem (`aria-current="location"`) và lớp "đã cuộn" để co nhỏ và đổi nền `overlay`. Không có script của bên thứ ba.
-  - **Mẫu dùng các kiểu mới** (mỗi mẫu đổi thì tăng `version`, ADR-030): mẫu hệ thống chỉ định link menu theo loại section đích; `buildCompositionFromTemplate` đổi thành id thật, như nút dẫn tới liên hệ. `overlay` chưa có mẫu nào dùng vì chưa mẫu nào có Hero `background`; 12 mẫu đợt B (TP9) dùng được.
+  - **Mẫu dùng các kiểu mới** (mỗi mẫu đổi thì tăng `version`, ADR-030): mẫu hệ thống chỉ định link menu theo loại section đích và thứ tự của nó trong các section cùng loại; `buildCompositionFromTemplate` đổi thành id thật, như nút dẫn tới liên hệ. Mẫu `menu` và `centered` bật "Dính khi cuộn" (`centered` dùng ☰ trên điện thoại); mẫu `info_strip` không dính vì dải thông tin làm header cao. `overlay` chưa có mẫu nào dùng vì chưa mẫu nào có Hero `background`; 12 mẫu đợt B (TP9) dùng được.
 - **Reason:**
   - Menu trong trang giúp khách tìm giá, bác sĩ, địa chỉ mà không rời trang; nút chính luôn trong tầm tay khi header dính.
   - Variant và field tùy chọn, không có styling tự do (bất biến của editor).

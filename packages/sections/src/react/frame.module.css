@@ -64,6 +64,76 @@
   padding-block: 20px;
 }
 
+/*
+ * "Dính khi cuộn" (ADR-039): the bar stays at the top of the screen, and a section a menu link
+ * jumps to starts below it. The script shrinks it once the visitor scrolls. Live pages and
+ * previews only: PageView sets the attribute there, never on the canvas.
+ */
+.page[data-navbar-sticky] > header.section {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  transition:
+    padding-block 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.page[data-navbar-sticky] > header.section[data-scrolled] {
+  padding-block: 6px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
+}
+
+.page[data-navbar-sticky] .section {
+  scroll-margin-top: var(--plp-navbar-h, 72px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page[data-navbar-sticky] > header.section {
+    transition: none;
+  }
+}
+
+/*
+ * "Trong suốt trên Hero" (ADR-039): the bar lies over the photo of the Hero "Ảnh nền" right after
+ * it, which then reaches the page edges. PageView sets the attribute only when that Hero has a
+ * photo. Without the script the bar scrolls away with the page; with it, a sticky bar sticks and
+ * takes its scheme's background once the visitor scrolls.
+ */
+.page[data-navbar-overlay] {
+  position: relative;
+}
+
+.page[data-navbar-overlay] > header.section {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  z-index: 30;
+  border-bottom-color: transparent;
+  background: transparent;
+}
+
+.page[data-navbar-overlay][data-navbar-ready][data-navbar-sticky] > header.section {
+  position: sticky;
+}
+
+.page[data-navbar-overlay][data-navbar-ready][data-navbar-sticky] > main > .section:first-child {
+  margin-top: calc(-1 * var(--plp-navbar-h, 0px));
+}
+
+.page[data-navbar-overlay] > header.section[data-scrolled] {
+  border-bottom-color: var(--plp-border);
+  background: var(--plp-bg);
+}
+
+.page[data-navbar-overlay] > main > .section:first-child {
+  padding: 0;
+}
+
+.page[data-navbar-overlay] > main > .section:first-child > .inner {
+  max-width: none;
+}
+
 .preLine {
   white-space: pre-line;
 }

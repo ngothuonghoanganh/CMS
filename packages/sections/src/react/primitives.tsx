@@ -1,4 +1,5 @@
 import type { Cta, ImageRef } from '@plp/contracts';
+import type { ReactNode } from 'react';
 import { isCtaUsed, isExternalHref, linkHref } from '../schema/links.js';
 import type { RenderContext } from './context.js';
 import { EditableText } from './EditableText.js';
@@ -116,6 +117,12 @@ export interface CtaButtonProps {
   className?: string | undefined;
   /** The button enters on its own when the section moves (ADR-032). */
   part?: boolean;
+  /**
+   * A decorative icon before the label, which then sits in its own span with `labelClassName`
+   * (the navbar's call button hides its label on a phone, ADR-039).
+   */
+  icon?: ReactNode;
+  labelClassName?: string | undefined;
 }
 
 const ctaVariantClasses = {
@@ -136,6 +143,8 @@ export function CtaButton({
   variant = 'primary',
   className,
   part = false,
+  icon,
+  labelClassName,
 }: CtaButtonProps) {
   if (!isCtaUsed(cta)) {
     return null;
@@ -145,21 +154,32 @@ export function CtaButton({
   if (ctx.mode === 'edit') {
     return (
       <span className={classes} {...motion}>
+        {icon}
         <Text
           ctx={ctx}
           sectionId={sectionId}
           path={`${path}.label`}
           value={cta.label}
+          className={icon === undefined ? undefined : labelClassName}
           placeholder={variant === 'link' ? 'Chữ của liên kết' : 'Chữ trên nút'}
         />
       </span>
     );
   }
+  const label =
+    icon === undefined ? (
+      cta.label
+    ) : (
+      <>
+        {icon}
+        <span className={labelClassName}>{cta.label}</span>
+      </>
+    );
   const href = linkHref(cta.link, ctx.pagePaths);
   if (!href) {
     return (
       <span className={classes} {...motion}>
-        {cta.label}
+        {label}
       </span>
     );
   }
@@ -171,7 +191,7 @@ export function CtaButton({
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       {...motion}
     >
-      {cta.label}
+      {label}
     </a>
   );
 }

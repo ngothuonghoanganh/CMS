@@ -368,9 +368,13 @@ function checkSections(
       }
       singletonsSeen.add(section.type);
     }
+    const parsed = definition.contentSchema.safeParse(section.content);
     for (const [listKey, minimum] of Object.entries(variant?.listMin ?? {})) {
       const field = definition.fields.find((candidate) => candidate.key === listKey);
-      const items = getAtPath(section.content, listKey);
+      // An optional list that is absent holds no items: a navbar "menu" without `links` is short.
+      // A required one is reported once, by the schema below.
+      const stored = getAtPath(section.content, listKey);
+      const items = stored === undefined && parsed.success ? [] : stored;
       if (field?.kind === 'list' && Array.isArray(items) && items.length < minimum) {
         issues.push({
           path: ['sections', index, 'content', listKey],
@@ -396,7 +400,7 @@ function checkSections(
         });
       }
     }
-    const result = definition.contentSchema.safeParse(section.content);
+    const result = parsed;
     if (!result.success) {
       for (const issue of result.error.issues) {
         issues.push({
