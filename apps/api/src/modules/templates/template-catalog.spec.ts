@@ -91,7 +91,7 @@ describe('systemTemplateForRef', () => {
         status: 409,
         code: 'template_changed',
         title: 'Mẫu “Ưu đãi dịch vụ nha khoa” đã có phiên bản mới (v5)',
-        context: { currentVersion: 4 },
+        context: { currentVersion: 5 },
       });
     }
   });
