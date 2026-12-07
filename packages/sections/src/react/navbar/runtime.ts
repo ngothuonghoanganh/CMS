@@ -57,13 +57,18 @@ export function startNavbar(root: HTMLElement): () => void {
   }
 
   let frame = 0;
+  // The bar's full height, measured only while it is not shrunk: sections scroll to sit under it
+  // (scroll-margin-top), so the line that marks one must not move up when the bar shrinks.
+  let height = 0;
   function update() {
     frame = 0;
     if (!header || !view) {
       return;
     }
-    const height = header.getBoundingClientRect().height;
-    root.style.setProperty(HEIGHT_PROPERTY, `${Math.round(height)}px`);
+    if (height === 0 || !header.hasAttribute(SCROLLED_ATTRIBUTE)) {
+      height = Math.round(header.getBoundingClientRect().height);
+      root.style.setProperty(HEIGHT_PROPERTY, `${height}px`);
+    }
     header.toggleAttribute(SCROLLED_ATTRIBUTE, view.scrollY > SCROLLED_AFTER_PX);
     const tops = Array.from(targets, ([id, element]) => ({
       id,

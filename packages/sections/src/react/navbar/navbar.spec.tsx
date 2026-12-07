@@ -254,6 +254,34 @@ describe('navbar runtime', () => {
     expect(root.hasAttribute(READY_ATTRIBUTE)).toBe(false);
   });
 
+  it('keeps the line under the full bar once the bar shrinks, where a menu link left its section', async () => {
+    const { composition, faq } = page('menu', (navbar) => withContent(navbar, 'sticky', true));
+    document.body.innerHTML = html(composition);
+    const root = document.querySelector<HTMLElement>('[data-navbar-root]');
+    const header = root?.querySelector('header');
+    if (!root || !header) {
+      throw new Error('No navbar');
+    }
+    const faqElement = document.getElementById(`section-${faq.id}`);
+    let barHeight = 72;
+    header.getBoundingClientRect = () => ({ height: barHeight }) as DOMRect;
+    // The menu link scrolled the section to sit under the full bar (scroll-margin-top).
+    for (const element of document.querySelectorAll('section')) {
+      element.getBoundingClientRect = () => ({ top: element === faqElement ? 72 : 900 }) as DOMRect;
+    }
+    Object.defineProperty(window, 'scrollY', { value: 1700, configurable: true });
+    const stop = startNavbar(root);
+    expect(header.hasAttribute(SCROLLED_ATTRIBUTE)).toBe(true);
+    barHeight = 58;
+    window.dispatchEvent(new Event('scroll'));
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    expect(root.style.getPropertyValue(HEIGHT_PROPERTY)).toBe('72px');
+    const current = [...root.querySelectorAll('a[aria-current="location"]')];
+    expect(current.length).toBeGreaterThan(0);
+    expect(current.every((link) => link.getAttribute('href') === `#section-${faq.id}`)).toBe(true);
+    stop();
+  });
+
   it('closes the ☰ menu when a link in it is chosen', () => {
     const { composition } = page('menu', (navbar) => withContent(navbar, 'mobileMenu', 'burger'));
     document.body.innerHTML = html(composition);
