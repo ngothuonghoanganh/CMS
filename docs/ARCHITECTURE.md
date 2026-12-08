@@ -3600,7 +3600,8 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
 
   - **Chi tiết khi làm (TP9, 2026-12-08):**
     - 12 mẫu nằm cuối `systemTemplates`, sau đợt A, tổng cộng 43 mẫu. Mẫu nào cũng dùng ít nhất một section của TP7: `offer`, `pricing` (`installment` ghi tổng chi phí và lãi suất cạnh số tiền mỗi tháng), `team`, `credentials` (`license_strip` ở hai mẫu nha khoa), `location`, `gallery`.
-    - Thêm 2 ảnh mẫu `spa` và `dien-mat-troi`, nâng danh mục lên 16 ảnh. Hero `background` ("Ưu đãi theo mùa cao cấp", "Tham quan nhà mẫu") và khung ảnh của section mới để trống chờ ảnh thật của doanh nghiệp.
+    - Thêm 2 ảnh mẫu `spa` và `dien-mat-troi`, nâng danh mục lên 16 ảnh. Hero `background` ("Ưu đãi theo mùa cao cấp", "Tham quan nhà mẫu") cũng có ảnh mẫu, thumbnail vẽ ảnh làm nền dải Hero. Khung ảnh của các section mới để trống chờ ảnh thật của doanh nghiệp.
+    - Chữ giữ chỗ của bảng trả góp ngắn (`[Số tiền]`, `[Tổng chi phí]`, `[Lãi suất]`) để không xuống dòng trong thẻ hẹp.
     - Nút của section `offer` dẫn tới form, hoặc tới nút Gọi / Zalo, như nút Hero, thanh điều hướng và dải kêu gọi.
     - "Thực đơn và đặt bàn" có mục tiêu `product` (nhãn "Giới thiệu dịch vụ") và không có form; nút dẫn tới thanh Gọi / Zalo. Chuyển động theo ngành (ADR-032).
 - **Ngoài phạm vi:** form có câu hỏi chọn nhanh (cần sửa ADR-016, chưa chốt), mã QR, bộ đếm số đăng ký, mẫu theo mùa, đợt C.
