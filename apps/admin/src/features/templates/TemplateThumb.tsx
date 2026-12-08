@@ -86,6 +86,24 @@ function bandContent({ type, variant, image }: TemplateSection): ReactNode {
           </span>
         );
       }
+      if (variant === 'background') {
+        // The photo fills the band, darkened like the Hero's own overlay.
+        return (
+          <span
+            className={`${styles.stack} ${styles.center} ${styles.backdrop}`}
+            style={
+              image === undefined
+                ? undefined
+                : {
+                    backgroundImage: `linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 35%)), url(${JSON.stringify(image.url)})`,
+                  }
+            }
+          >
+            <Lines widths={['70%', '50%', '60%']} center />
+            {pill}
+          </span>
+        );
+      }
       return variant === 'split' ? (
         <span className={styles.split}>
           <span className={styles.stack}>

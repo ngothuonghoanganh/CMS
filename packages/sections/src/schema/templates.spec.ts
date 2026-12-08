@@ -62,6 +62,9 @@ function only(sections: readonly SectionInstance[], type: SectionInstance['type'
 
 const ids = systemTemplates.map((template) => template.id);
 
+/** The Hero variants that show a sample image (TP8; background since the fixes after TP9). */
+const WITH_SAMPLE_IMAGE: ReadonlySet<string> = new Set(['split', 'background']);
+
 /** How the copy of earlier versions told the user what to write ("Một hai câu về…", "Ghi rõ…"). */
 const INSTRUCTION =
   /^(Một hai câu|Một câu|Ghi rõ|Ghi |Nêu |Giải thích|Mô tả|Giới thiệu ngắn|Cho biết|Nói rõ|Tóm tắt|Tên )/u;
@@ -162,7 +165,7 @@ describe.each(ids)('template "%s"', (id) => {
     }
   });
 
-  it('shows sample images only, in a split Hero, each marked as sample; other frames are empty', () => {
+  it('shows sample images only in a split or background Hero, each marked as sample; other frames are empty', () => {
     const template = templateOf(id);
     for (const section of build(id).sections) {
       for (const leaf of collectLeaves(section, { includeHidden: true })) {
@@ -171,7 +174,11 @@ describe.each(ids)('template "%s"', (id) => {
         }
         const assetId = getAtPath(leaf.value, 'assetId');
         const where = `${section.type} ${leaf.path}`;
-        if (section.type === 'hero' && section.variant === 'split' && leaf.path === 'image') {
+        if (
+          section.type === 'hero' &&
+          WITH_SAMPLE_IMAGE.has(section.variant) &&
+          leaf.path === 'image'
+        ) {
           expect(isSampleAssetId(typeof assetId === 'string' ? assetId : null), where).toBe(true);
           expect(getAtPath(leaf.value, 'alt'), where).not.toBe('');
           expect(section.samplePaths, where).toContain('image');
@@ -183,7 +190,7 @@ describe.each(ids)('template "%s"', (id) => {
     const heroIndex = template.sections.findIndex((section) => section.type === 'hero');
     const imageIds = templateSampleImageIds(template);
     expect(imageIds.filter((imageId) => imageId !== null)).toHaveLength(
-      template.sections[heroIndex]?.variant === 'split' ? 1 : 0,
+      WITH_SAMPLE_IMAGE.has(template.sections[heroIndex]?.variant ?? '') ? 1 : 0,
     );
   });
 
@@ -409,7 +416,6 @@ describe('wave B (ADR-038, TP9)', () => {
         goal,
         themePresetId: theme,
         designStyle: 'vietnam',
-        version: 1,
       });
     }
   });
@@ -430,6 +436,13 @@ describe('wave B (ADR-038, TP9)', () => {
     }
     const heroes = WAVE_B.map(([id]) => only(build(id).sections, 'hero').variant);
     expect(heroes).toContain('background');
+    // Every Hero of wave B shows a sample image, so no card or preview starts with an empty frame.
+    for (const [id] of WAVE_B) {
+      expect(
+        templateSampleImageIds(templateOf(id)).filter((imageId) => imageId !== null),
+        id,
+      ).toHaveLength(1);
+    }
   });
 
   it('puts the licence strip on the dental pages, and the total cost beside every instalment', () => {

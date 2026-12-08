@@ -181,9 +181,9 @@ function priceItem(name: string, unit: string, includes: string, featured = fals
 function installmentItem(name: string, includes: string, featured = false): PricingItem {
   return {
     ...priceItem(name, 'trọn gói', includes, featured),
-    perPeriod: '[Số tiền mỗi tháng]',
-    total: '[Tổng chi phí khi trả góp]',
-    rate: '[Lãi suất, đơn vị cho trả góp]',
+    perPeriod: '[Số tiền]',
+    total: '[Tổng chi phí]',
+    rate: '[Lãi suất]',
   };
 }
 
@@ -236,9 +236,9 @@ const SAMPLE_IMAGES_ON = '2026-12-03';
 const MENU_UPDATED_ON = '2026-12-03';
 
 /*
- * Every text is sample text the publish checks remind to replace. A Hero with a split layout shows
- * a sample image, an illustration PLP drew (ADR-038); every other image frame stays empty until the
- * user picks the site's own photos (ADR-030). Only section types and variants of the registry are
+ * Every text is sample text the publish checks remind to replace. A Hero with a split layout or a
+ * background photo shows a sample image, an illustration PLP drew (ADR-038); every other image
+ * frame stays empty until the user picks the site's own photos (ADR-030). Only section types and variants of the registry are
  * used; `templates.spec.ts` parses each template with it.
  *
  * The copy is usable as it stands (ADR-037): what only the business knows sits in square brackets,
@@ -3848,7 +3848,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
   // Wave B (ADR-038, TP9).
   {
     id: 'nieng-rang-tra-gop',
-    version: 1,
+    version: 2,
     updatedOn: WAVE_B_ON,
     name: 'Niềng răng trả góp',
     description: 'Ưu đãi niềng răng, bảng trả góp minh bạch, bác sĩ, giấy phép và form tư vấn.',
@@ -4209,7 +4209,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'spa-uu-dai-mua',
-    version: 1,
+    version: 2,
     updatedOn: WAVE_B_ON,
     name: 'Ưu đãi theo mùa cao cấp',
     description:
@@ -4238,6 +4238,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Các gói liệu trình mùa này, làm trong phòng riêng, có trà và thời gian nghỉ sau buổi.',
           primaryCta: cta('Giữ suất'),
+          image: sampleImage('spa'),
         },
       },
       offer('slots', 'Ưu đãi · số suất có hạn', {
@@ -4421,7 +4422,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'nha-mau-tham-quan',
-    version: 1,
+    version: 2,
     updatedOn: WAVE_B_ON,
     name: 'Tham quan nhà mẫu',
     description: 'Hero ảnh nền, lịch tham quan, hình nhà mẫu, địa điểm và form đăng ký tham quan.',
@@ -4449,6 +4450,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
           subheading:
             'Đi thử từng phòng, chạm vào vật liệu và hỏi trực tiếp kiến trúc sư của [Tên công ty].',
           primaryCta: cta('Đăng ký tham quan'),
+          image: sampleImage('phong-khach'),
         },
       },
       {
@@ -4519,7 +4521,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'o-to-lai-thu-bao-gia',
-    version: 1,
+    version: 2,
     updatedOn: WAVE_B_ON,
     name: 'Lái thử và báo giá lăn bánh',
     description: 'Giá lăn bánh từng phiên bản, trả góp, ưu đãi, đại lý và form đăng ký lái thử.',
@@ -4937,7 +4939,7 @@ export const systemTemplates: readonly SystemTemplate[] = [
   },
   {
     id: 'dien-mat-troi-khao-sat',
-    version: 1,
+    version: 2,
     updatedOn: WAVE_B_ON,
     name: 'Khảo sát điện mặt trời áp mái',
     description:
