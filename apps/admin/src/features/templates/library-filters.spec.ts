@@ -34,10 +34,11 @@ const EVENTS = [
   'Workshop kỹ năng cuối tuần',
   'Hội thảo du học',
   'Lớp tiếng Hàn khai giảng',
+  'Tham quan nhà mẫu',
 ];
 
 /** Templates per industry, in the order of the filter: the six of board 17, then ADR-037's four. */
-const INDUSTRY_COUNTS = [3, 3, 6, 3, 5, 3, 2, 1, 2, 3];
+const INDUSTRY_COUNTS = [5, 5, 7, 4, 6, 4, 4, 2, 3, 3];
 
 function names(query: Partial<LibraryQuery>): string[] {
   return visibleTemplates(templateSummaries, { ...ALL, ...query }).map((item) => item.name);
@@ -53,19 +54,19 @@ describe('tabs', () => {
 
   it('counts the templates of each tab', () => {
     expect(tabCounts(templateSummaries)).toEqual({
-      all: 31,
-      system: 31,
+      all: 43,
+      system: 43,
       workspace: 0,
       marketplace: 0,
     });
-    expect(names({ tab: 'system' })).toHaveLength(31);
+    expect(names({ tab: 'system' })).toHaveLength(43);
   });
 
   it('lists the workspace’s own templates in “Tất cả” and in “Của workspace” (G2)', () => {
     const own = workspaceSummaryFixture();
     const library = [...templateSummaries, own];
     expect(tabOf('workspace')).toBe('workspace');
-    expect(tabCounts(library)).toEqual({ all: 32, system: 31, workspace: 1, marketplace: 0 });
+    expect(tabCounts(library)).toEqual({ all: 44, system: 43, workspace: 1, marketplace: 0 });
     expect(visibleTemplates(library, { ...ALL, tab: 'workspace' })).toEqual([own]);
     expect(visibleTemplates(library, ALL)).toContain(own);
   });
@@ -79,7 +80,7 @@ describe('tabs', () => {
     });
     const library = [...templateSummaries, owned, unowned];
     expect(tabOf('marketplace')).toBe('marketplace');
-    expect(tabCounts(library)).toEqual({ all: 33, system: 31, workspace: 0, marketplace: 1 });
+    expect(tabCounts(library)).toEqual({ all: 45, system: 43, workspace: 0, marketplace: 1 });
     expect(visibleTemplates(library, { ...ALL, tab: 'marketplace' })).toEqual([owned]);
     expect(visibleTemplates(library, ALL)).toEqual(expect.arrayContaining([owned, unowned]));
     expect(visibleTemplates(library, { ...ALL, tab: 'system' })).not.toContain(owned);
@@ -126,7 +127,13 @@ describe('search', () => {
   it('matches whole words, the last one as it is being typed', () => {
     // "cảm nhận" and "Khóa học" hold "nha" and "khoa", but not as words.
     // "Phòng khám Đông y" is found by its industry, "Nha khoa & y tế".
-    const dental = ['Ưu đãi dịch vụ nha khoa', 'Giới thiệu phòng khám', 'Phòng khám Đông y'];
+    const dental = [
+      'Ưu đãi dịch vụ nha khoa',
+      'Giới thiệu phòng khám',
+      'Phòng khám Đông y',
+      'Niềng răng trả góp',
+      'Phòng khám minh bạch',
+    ];
     expect(names({ query: 'nha khoa' })).toEqual(dental);
     expect(names({ query: 'nha kho' })).toEqual(dental);
     // The goal "Sự kiện / webinar" holds the word too.
@@ -137,6 +144,7 @@ describe('search', () => {
       'Nhà hàng Nhật · đặt chỗ omakase',
       'Tiệm dimsum khai trương',
       'Tiệm bánh và cà phê',
+      'Thực đơn và đặt bàn',
     ]);
   });
 
@@ -145,6 +153,7 @@ describe('search', () => {
       'Ưu đãi khai trương phòng tập',
       'Gói tập cá nhân với huấn luyện viên',
       'Studio yoga · lớp thử',
+      'Tập thử 3 buổi',
     ]);
   });
 });
@@ -153,10 +162,15 @@ describe('filters', () => {
   it('keeps any checked goal and any checked industry, and both groups at once', () => {
     expect(names({ filters: withGoal(NO_FILTERS, 'event', true) })).toEqual(EVENTS);
     const both = withIndustry(withGoal(NO_FILTERS, 'lead', true), 'spa_beauty', true);
-    expect(names({ filters: both })).toEqual(['Đặt lịch spa & làm đẹp']);
+    expect(names({ filters: both })).toEqual([
+      'Đặt lịch spa & làm đẹp',
+      'Buổi trải nghiệm đầu tiên',
+    ]);
     expect(names({ filters: withIndustry(both, 'education', true) })).toEqual([
       'Đặt lịch spa & làm đẹp',
       'Khóa học tiếng Anh trẻ em',
+      'Buổi trải nghiệm đầu tiên',
+      'Kiểm tra trình độ miễn phí',
     ]);
   });
 
@@ -172,10 +186,10 @@ describe('filters', () => {
   it('counts each option with the choices of the other groups', () => {
     const groups = filterGroups(templateSummaries, ALL);
     expect(groups.goals.map(({ label, count }) => [label, count])).toEqual([
-      ['Thu lead tư vấn', 10],
-      ['Ưu đãi có thời hạn', 6],
-      ['Sự kiện / webinar', 6],
-      ['Giới thiệu dịch vụ', 4],
+      ['Thu lead tư vấn', 17],
+      ['Ưu đãi có thời hạn', 9],
+      ['Sự kiện / webinar', 7],
+      ['Giới thiệu dịch vụ', 5],
       ['Danh sách chờ', 3],
       ['Giới thiệu doanh nghiệp', 2],
     ]);
@@ -193,12 +207,12 @@ describe('filters', () => {
     ]);
     expect(realEstate.industries.find((option) => option.checked)?.value).toBe('real_estate');
     expect(realEstate.industries.map(({ count }) => count)).toEqual(INDUSTRY_COUNTS);
-    expect(realEstate.withForm).toEqual({ count: 3, checked: false });
+    expect(realEstate.withForm).toEqual({ count: 4, checked: false });
   });
 
   it('counts within the search', () => {
     const groups = filterGroups(templateSummaries, { ...ALL, query: 'spa' });
-    expect(groups.industries.find((option) => option.value === 'spa_beauty')?.count).toBe(3);
+    expect(groups.industries.find((option) => option.value === 'spa_beauty')?.count).toBe(5);
     expect(groups.industries.find((option) => option.value === 'fitness')?.count).toBe(0);
   });
 });
@@ -311,7 +325,7 @@ describe('style (ADR-038)', () => {
   it('counts each style, leaves out templates without one, and filters by it', () => {
     const groups = filterGroups(library, ALL);
     expect(groups.designStyles.map(({ label, count }) => [label, count])).toEqual([
-      ['Việt Nam', 19],
+      ['Việt Nam', 31],
       ['Nhật Bản', 3],
       ['Hàn Quốc', 2],
       ['Trung Hoa', 2],
