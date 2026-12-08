@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#dcefff"/>
+  <circle cx="1020" cy="150" r="80" fill="#ffd25a"/>
+  <g stroke="#ffd25a" stroke-width="10" stroke-linecap="round"><path d="M1020 30 v-20 M1020 290 v20 M900 150 h-20 M1140 150 h20 M935 65 l-14 -14 M1105 235 l14 14 M935 235 l-14 14 M1105 65 l14 -14"/></g>
+  <path d="M0 700 q300 -60 600 -20 q300 40 600 -10 V900 H0z" fill="#9ccf8a"/>
+  <rect y="790" width="1200" height="110" fill="#86bb74"/>
+  <!-- house body -->
+  <rect x="260" y="470" width="620" height="300" fill="#f7efe3"/>
+  <rect x="300" y="540" width="120" height="110" rx="6" fill="#bfe0f2" stroke="#ffffff" stroke-width="10"/>
+  <rect x="720" y="540" width="120" height="110" rx="6" fill="#bfe0f2" stroke="#ffffff" stroke-width="10"/>
+  <rect x="510" y="570" width="120" height="200" rx="6" fill="#a7744f"/>
+  <circle cx="610" cy="675" r="7" fill="#f2c94c"/>
+  <!-- roof: long side, panels on its face -->
+  <path d="M200 480 L330 260 H810 L940 480z" fill="#c9604a"/>
+  <path d="M200 480 L330 260 H810 L940 480z" stroke="#a94d3a" stroke-width="14" fill="none" stroke-linejoin="round"/>
+  <rect x="340" y="285" width="500" height="180" rx="8" fill="#9aa6ad"/>
+  <g fill="#23466e" stroke="#7fa6d1" stroke-width="3"><rect x="350" y="295" width="74" height="49" rx="3"/><rect x="430" y="295" width="74" height="49" rx="3"/><rect x="510" y="295" width="74" height="49" rx="3"/><rect x="590" y="295" width="74" height="49" rx="3"/><rect x="670" y="295" width="74" height="49" rx="3"/><rect x="750" y="295" width="74" height="49" rx="3"/><rect x="350" y="350" width="74" height="49" rx="3"/><rect x="430" y="350" width="74" height="49" rx="3"/><rect x="510" y="350" width="74" height="49" rx="3"/><rect x="590" y="350" width="74" height="49" rx="3"/><rect x="670" y="350" width="74" height="49" rx="3"/><rect x="750" y="350" width="74" height="49" rx="3"/><rect x="350" y="405" width="74" height="49" rx="3"/><rect x="430" y="405" width="74" height="49" rx="3"/><rect x="510" y="405" width="74" height="49" rx="3"/><rect x="590" y="405" width="74" height="49" rx="3"/><rect x="670" y="405" width="74" height="49" rx="3"/><rect x="750" y="405" width="74" height="49" rx="3"/></g>
+  <path d="M350 295 l120 0 l-60 160 h-60z" fill="#ffffff" opacity="0.12"/>
+  <!-- inverter box on wall -->
+  <rect x="790" y="680" width="60" height="80" rx="8" fill="#e0e6ea" stroke="#9aa6ad" stroke-width="4"/>
+  <circle cx="820" cy="705" r="8" fill="#5bbf6a"/>
+  <!-- tree -->
+  <rect x="1040" y="600" width="26" height="160" fill="#8a5a3b"/>
+  <circle cx="1053" cy="570" r="80" fill="#6fae5c"/>
+  <circle cx="1010" cy="610" r="50" fill="#7dbd69"/>
+  <circle cx="1100" cy="610" r="50" fill="#7dbd69"/>
+</svg>
