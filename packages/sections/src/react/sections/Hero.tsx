@@ -81,7 +81,13 @@ export function HeroSection({ section, content, ctx, leading }: SectionProps<Her
   if (variant === 'background') {
     return (
       <div
-        className={[styles.root, styles.background, overPhoto ? styles.overPhoto : undefined]
+        className={[
+          styles.root,
+          styles.background,
+          overPhoto ? styles.overPhoto : undefined,
+          // The first section of the page: a see-through navbar may lie over it (ADR-039).
+          leading ? styles.leading : undefined,
+        ]
           .filter(Boolean)
           .join(' ')}
       >

@@ -519,6 +519,89 @@ describe('composition validation on the server', () => {
     });
   });
 
+  describe('navigation bar menus (ADR-039)', () => {
+    function navbar(variant: string, content: object = {}): SectionInstance {
+      const section = sampleSection('navbar', variant);
+      return { ...section, content: { ...section.content, ...content }, samplePaths: [] };
+    }
+
+    it('needs two menu items in a menu layout and leads each only to a section', async () => {
+      const { links: _links, ...withoutLinks } = navbar('menu').content;
+      await expectRejected(
+        [{ ...navbar('menu'), content: withoutLinks }],
+        [
+          {
+            path: ['composition', 'sections', 0, 'content', 'links'],
+            code: 'too_small',
+            message: 'Bố cục “Logo · menu · nút” cần ít nhất 2 mục menu',
+          },
+        ],
+      );
+      await expectRejected(
+        [
+          navbar('menu', {
+            links: [
+              { link: { label: 'Giá', link: { kind: 'url', url: 'https://smilecare.vn' } } },
+              { link: { label: 'Liên hệ', link: { kind: 'section', sectionId: '' } } },
+            ],
+          }),
+        ],
+        [
+          { path: ['composition', 'sections', 0, 'content', 'links', 0, 'link', 'link', 'kind'] },
+          {
+            path: [
+              'composition',
+              'sections',
+              0,
+              'content',
+              'links',
+              0,
+              'link',
+              'link',
+              'sectionId',
+            ],
+          },
+        ],
+      );
+    });
+
+    it('stores, publishes and serves the menu, and leaves an older bar as it was', async () => {
+      const hero = heroSection();
+      const menu = navbar('menu', {
+        links: [
+          { link: { label: 'Đặt lịch', link: { kind: 'section', sectionId: hero.id } } },
+          { link: { label: 'Ưu đãi', link: { kind: 'section', sectionId: hero.id } } },
+        ],
+        cta: { label: 'Gọi ngay', link: { kind: 'phone', phone: '0901 234 567' } },
+        sticky: true,
+        mobileMenu: 'burger',
+        phoneIcon: true,
+      });
+      const page = await createPage(client, site.id);
+      await saveDraft(client, site.id, page.page.id, {
+        baseRevision: 0,
+        slug: page.page.slug,
+        composition: composition([menu, hero]),
+        seo: cleanSeo(),
+      });
+      const published = await publish(client, site.id, page.page.id);
+      const release = await t
+        .workspaceDb(workspaceId)
+        .collection<{ composition: Composition }>('releases')
+        .findOne({ _id: new Types.ObjectId(published.release.id) });
+      expect(release?.composition.sections[0]?.content).toEqual(menu.content);
+
+      // A bar stored before the menu keeps exactly its keys: no new field is filled in for it.
+      const older = navbar('logo-cta');
+      const { pageId, response } = await put([older]);
+      expect(response.status).toBe(200);
+      const stored = await storedDraft(pageId);
+      expect(
+        Object.keys((stored.composition as Composition).sections[0]?.content ?? {}).sort(),
+      ).toEqual(['brandText', 'cta', 'showLogo']);
+    });
+  });
+
   describe('fields the variant hides', () => {
     it('validates them like any field, since switching variants shows them again', async () => {
       await expectRejected(

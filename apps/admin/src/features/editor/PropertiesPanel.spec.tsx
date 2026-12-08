@@ -49,6 +49,35 @@ describe('PropertiesPanel', () => {
     expect(motionTab).toHaveAttribute('aria-selected', 'true');
   });
 
+  it('edits a navbar menu: section targets only, the phone menu, and why it is not see-through', async () => {
+    const user = userEvent.setup();
+    const store = makeStore();
+    const navbar = 'navbar000001';
+    store.getState().setVariant(navbar, 'overlay');
+    store.getState().select(navbar, 'links.0.link.label');
+    renderEditor(<PropertiesPanel />, { store });
+
+    // The next section is not a Hero "Ảnh nền" with a photo: the panel says how the bar draws.
+    expect(
+      screen.getByText(/Thanh chỉ trong suốt khi section ngay sau là Hero “Ảnh nền” đã có ảnh/),
+    ).toBeInTheDocument();
+    // A menu item only leads to a section: there is no kind to choose, only the section.
+    const item = within(fieldBox('links.0.link.link'));
+    expect(item.queryByLabelText(/^Khi bấm, đưa tới/)).toBeNull();
+    await user.selectOptions(item.getByLabelText(/^Section đích/), FAQ);
+    expect(getAtPath(sectionById(store, navbar).content, 'links.0.link.link')).toEqual({
+      kind: 'section',
+      sectionId: FAQ,
+    });
+    // An absent choice shows its first option, the chips.
+    const phoneMenu = within(fieldBox('mobileMenu')).getByRole('combobox');
+    expect(phoneMenu).toHaveValue('chips');
+    await user.selectOptions(phoneMenu, 'burger');
+    expect(getAtPath(sectionById(store, navbar).content, 'mobileMenu')).toBe('burger');
+    // The strip's own fields belong to "Dải thông tin" only.
+    expect(document.querySelector('[data-field-path="hotline"]')).toBeNull();
+  });
+
   it('folds a group away, keeps it folded on the next section, and opens it for a field', async () => {
     const user = userEvent.setup();
     const store = makeStore();

@@ -78,19 +78,20 @@ describe('the system catalog as the API serves it', () => {
 
 describe('systemTemplateForRef', () => {
   it('returns the template at the version the user previewed', () => {
-    const template = systemTemplateForRef({ ...start, version: 4 });
+    const template = systemTemplateForRef({ ...start, version: 5 });
     expect(template.id).toBe('nha-khoa-uu-dai');
   });
 
   it('refuses any other version with the current one, rather than make it unseen', () => {
     // Version 1 is the one before motion styles (ADR-032), version 2 the one before usable copy
-    // (ADR-037), version 3 the one before sample images (ADR-038).
-    for (const version of [1, 2, 3, 99]) {
+    // (ADR-037), version 3 the one before sample images (ADR-038), version 4 the one before its
+    // menu (ADR-039).
+    for (const version of [1, 2, 3, 4, 99]) {
       expect(errorOf(() => systemTemplateForRef({ ...start, version }))).toMatchObject({
         status: 409,
         code: 'template_changed',
-        title: 'Mẫu “Ưu đãi dịch vụ nha khoa” đã có phiên bản mới (v4)',
-        context: { currentVersion: 4 },
+        title: 'Mẫu “Ưu đãi dịch vụ nha khoa” đã có phiên bản mới (v5)',
+        context: { currentVersion: 5 },
       });
     }
   });

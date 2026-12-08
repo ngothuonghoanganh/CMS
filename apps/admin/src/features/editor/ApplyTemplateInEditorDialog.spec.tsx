@@ -54,7 +54,7 @@ describe('ApplyTemplateInEditorDialog ("Áp dụng mẫu…", ADR-030)', () => {
         return Promise.resolve({
           composition: dentalComposition(),
           assets: [image],
-          template: { name: 'Ưu đãi dịch vụ nha khoa', version: 3 },
+          template: { name: 'Ưu đãi dịch vụ nha khoa', version: 5 },
         });
       }
       return Promise.reject(new Error('unexpected call'));
@@ -79,7 +79,7 @@ describe('ApplyTemplateInEditorDialog ("Áp dụng mẫu…", ADR-030)', () => {
 
     await user.click(within(dialog).getByRole('button', { name: 'Áp dụng mẫu' }));
     expect(apiMock).toHaveBeenCalledWith(endpoints.templateComposition, [SITE_ID, PAGE_ID], {
-      body: { source: 'system', templateId: 'nha-khoa-uu-dai', version: 4 },
+      body: { source: 'system', templateId: 'nha-khoa-uu-dai', version: 5 },
     });
     await vi.waitFor(() => {
       expect(onOpenChange).toHaveBeenCalledWith(false);
@@ -127,7 +127,7 @@ describe('ApplyTemplateInEditorDialog ("Áp dụng mẫu…", ADR-030)', () => {
     answer({
       composition: dentalComposition(),
       assets: [],
-      template: { name: 'Ưu đãi dịch vụ nha khoa', version: 3 },
+      template: { name: 'Ưu đãi dịch vụ nha khoa', version: 5 },
     });
     await vi.waitFor(() => {
       expect(onOpenChange).toHaveBeenCalledWith(false);

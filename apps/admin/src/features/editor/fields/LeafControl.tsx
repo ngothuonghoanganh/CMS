@@ -56,11 +56,13 @@ function SelectControl({
 }: ControlProps<Extract<LeafField, { kind: 'select' }>>) {
   const store = useEditorStoreApi();
   const raw = getAtPath(section.content, path);
+  // An optional choice that is absent means its first option (the navbar's chips, ADR-039).
+  const value = typeof raw === 'string' ? raw : (field.options[0]?.value ?? '');
   return (
     <div data-field-path={path}>
       <Field label={field.label} help={field.help}>
         <Select
-          value={typeof raw === 'string' ? raw : ''}
+          value={value}
           onChange={(event) => {
             store.getState().updateContent(section.id, path, event.target.value);
           }}

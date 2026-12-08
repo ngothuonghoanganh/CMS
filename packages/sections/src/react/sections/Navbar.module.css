@@ -67,3 +67,315 @@
     max-width: 220px;
   }
 }
+
+/*
+ * Menu variants (ADR-039): "Logo · menu · nút", "Logo giữa", "Trong suốt trên Hero" and
+ * "Dải thông tin". One menu for wide screens, one for phones (chips or ☰); CSS shows one.
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menuBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'brand actions'
+    'chips chips';
+  align-items: center;
+  column-gap: 12px;
+  min-height: 44px;
+}
+
+.brandSlot {
+  grid-area: brand;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menuBar .cta {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.desktopNav {
+  display: none;
+}
+
+.menuList,
+.chipList,
+.burgerList {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menuList {
+  align-items: center;
+  gap: 4px;
+}
+
+.menuLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--plp-text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menuLink:hover,
+.menuLink[aria-current='location'] {
+  color: var(--plp-link);
+}
+
+.menuLink[aria-current='location'] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.menuLink:focus-visible,
+.chip:focus-visible,
+.burgerLink:focus-visible,
+.burgerButton:focus-visible,
+.stripItem:focus-visible {
+  outline: 3px solid var(--plp-link);
+  outline-offset: 2px;
+}
+
+/* Phones: a row of chips that scrolls sideways under the bar. */
+.chipsNav {
+  grid-area: chips;
+  margin-top: 8px;
+  margin-inline: -4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chipList {
+  gap: 8px;
+  padding: 2px 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--plp-border);
+  border-radius: 999px;
+  color: var(--plp-text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.chip[aria-current='location'] {
+  border-color: var(--plp-link);
+  color: var(--plp-link);
+}
+
+/* Phones: a ☰ button that opens the menu below the bar, without JavaScript. */
+.burgerButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--plp-border);
+  border-radius: 10px;
+  color: var(--plp-text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.burgerButton::-webkit-details-marker {
+  display: none;
+}
+
+.burger[open] .burgerButton {
+  color: var(--plp-link);
+  border-color: currentColor;
+}
+
+.menuBar.withBurger {
+  position: relative;
+}
+
+.burgerPanel {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline: 0;
+  z-index: 5;
+  padding: 8px;
+  border: 1px solid var(--plp-border);
+  border-radius: var(--plp-radius-card, 12px);
+  background: var(--plp-bg);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.12);
+}
+
+.burgerList {
+  flex-direction: column;
+}
+
+.burgerLink {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--plp-text);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.burgerLink[aria-current='location'] {
+  color: var(--plp-link);
+  background: var(--plp-surface);
+}
+
+.phoneGlyph {
+  flex: none;
+}
+
+.phoneCta {
+  gap: 8px;
+}
+
+/* "Dải thông tin": hotline, hours and a short address above the bar. */
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--plp-border);
+  font-size: 13px;
+}
+
+.stripItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--plp-text);
+  text-decoration: none;
+}
+
+a.stripItem {
+  color: var(--plp-link);
+  font-weight: 600;
+}
+
+@container plp-page (width < 768px) {
+  /* "Trên điện thoại, nút thành biểu tượng gọi": a square call button, its label for screen readers. */
+  .menuBar .phoneCta,
+  .bar .phoneCta {
+    width: 44px;
+    padding: 0;
+  }
+
+  .phoneLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /*
+   * "Logo giữa" keeps the logo on the left on phones: a centred logo leaves the button and ☰
+   * less than half the width, and a long brand name would run under them.
+   */
+  .stripAddress {
+    display: none;
+  }
+}
+
+@container plp-page (width >= 768px) {
+  .menuBar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'brand nav actions';
+    column-gap: 24px;
+  }
+
+  .desktopNav {
+    grid-area: nav;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .chipsNav,
+  .burger {
+    display: none;
+  }
+
+  .centered {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+    grid-template-areas: 'left brand right actions';
+  }
+
+  .centered .desktopNav {
+    display: contents;
+  }
+
+  .centered .menuList:first-child {
+    grid-area: left;
+    justify-content: flex-end;
+  }
+
+  .centered .menuList:last-child {
+    grid-area: right;
+    justify-content: flex-start;
+  }
+
+  .centered .brandSlot {
+    justify-content: center;
+  }
+}
+
+/*
+ * "Trong suốt trên Hero": over the Hero's photo and its dark overlay the bar's text turns white,
+ * which keeps AA whatever the photo, until the visitor scrolls and the bar takes its scheme back.
+ * The ☰ panel keeps its own background and colors.
+ */
+[data-navbar-overlay] header:not([data-scrolled]) .brand,
+[data-navbar-overlay] header:not([data-scrolled]) .menuLink,
+[data-navbar-overlay] header:not([data-scrolled]) .chip,
+[data-navbar-overlay] header:not([data-scrolled]) .burgerButton {
+  color: #ffffff;
+}
+
+[data-navbar-overlay] header:not([data-scrolled]) .chip,
+[data-navbar-overlay] header:not([data-scrolled]) .burgerButton {
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+[data-navbar-overlay] header:not([data-scrolled]) .menuLink:focus-visible,
+[data-navbar-overlay] header:not([data-scrolled]) .chip:focus-visible,
+[data-navbar-overlay] header:not([data-scrolled]) .burgerButton:focus-visible,
+[data-navbar-overlay] header:not([data-scrolled]) .cta:focus-visible {
+  outline-color: #ffffff;
+}

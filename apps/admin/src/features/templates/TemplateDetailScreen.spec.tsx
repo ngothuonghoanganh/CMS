@@ -88,7 +88,7 @@ describe('TemplateDetailScreen', () => {
         .getAllByRole('listitem')
         .map((item) => item.textContent),
     ).toEqual([
-      'Thanh điều hướng · nút đặt lịch',
+      'Thanh điều hướng · menu · nút đặt lịch',
       'Hero · ưu đãi và nút đặt lịch',
       'Lợi ích · 3 lý do chọn phòng khám',
       'Giới thiệu bác sĩ',
@@ -113,7 +113,7 @@ describe('TemplateDetailScreen', () => {
       .getAllByRole('term')
       .map((term) => [term.textContent, term.nextElementSibling?.textContent]);
     expect(facts).toEqual([
-      ['Phiên bản', 'v4 · cập nhật 03/12/2026'],
+      ['Phiên bản', 'v5 · cập nhật 03/12/2026'],
       // The template's own theme (ADR-038).
       ['Theme', 'Bạc hà (của mẫu) · 4 color scheme đạt AA'],
       ['Đã dùng', '3 trang trong workspace'],
@@ -219,7 +219,7 @@ describe('TemplateDetailScreen', () => {
       options: {
         body: {
           baseRevision: 3,
-          template: { source: 'system', templateId: 'nha-khoa-uu-dai', version: 4 },
+          template: { source: 'system', templateId: 'nha-khoa-uu-dai', version: 5 },
         },
       },
     });

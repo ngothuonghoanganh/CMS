@@ -3617,6 +3617,35 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
   - Renderer thêm một đoạn script cho ưu đãi có hạn chót.
   - Storage có thêm tiền tố `public/system/samples/`. Mỗi trang tạo từ mẫu đợt B nhận một bản chép ảnh mẫu, nên tốn thêm dung lượng storage.
 
+### ADR-039 — Thanh điều hướng nhiều kiểu: menu trong trang, dính khi cuộn
+
+- **Date:** 2026-12-03 · **Status:** Accepted
+- **Context:**
+  - Thanh điều hướng chỉ có hai variant (`logo-cta`, `announcement`): tên hoặc logo và một nút. Chủ sản phẩm thấy header đơn điệu.
+  - Chủ sản phẩm duyệt toàn bộ bản thử "Header Lab" ngày 2026-12-03 và muốn dùng các kiểu đó trong mẫu. Bốn lựa chọn đã chốt: script nhỏ có dự phòng, công tắc dính riêng, chủ trang chọn menu trên điện thoại, dải thông tin dùng field riêng của header.
+- **Decision:**
+  - **Bốn variant mới của `navbar`:**
+    - `menu` "Logo · menu · nút": 2–5 link tới section trong trang.
+    - `centered` "Logo giữa": cũng 2–5 link, chia hai bên logo; trên điện thoại logo về bên trái như `menu` (logo giữa để lại cho nút và ☰ chưa tới nửa bề ngang, tên dài sẽ chạy dưới chúng).
+    - `overlay` "Trong suốt trên Hero": header nằm trên ảnh của Hero `background`, chữ trắng, có nền của scheme khi cuộn; Hero đó tràn hết bề ngang. Chỉ khi Hero đã có ảnh: chữ trắng giữ AA nhờ lớp phủ tối của ảnh. Section ngay sau không phải Hero `background` có ảnh thì header được vẽ như `menu`, và panel nói lý do. Trên canvas header luôn vẽ như `menu` (mỗi section nằm trong khung riêng); xem trước và trang live mới trong suốt. Không thêm mã kiểm tra mới.
+    - `info_strip` "Dải thông tin": một dải hotline, giờ mở cửa, địa chỉ ngắn phía trên logo, menu và nút. Trên điện thoại dải chỉ còn hotline và giờ.
+  - **Field mới của `navbar`, đều `.optional()`, không `.default()`** (hash Marketplace, ADR-036; như `announcement` của Mốc 1):
+    - `links`: danh sách 0–5 mục, mỗi mục là một nút chỉ nhận link `section` (`linkKinds: ['section']`). `menu`, `centered`, `overlay` cần tối thiểu 2 (`listMin`); `logo-cta` và `announcement` ẩn nó. Không có link trang khác hay link ngoài: khách không rời landing page.
+    - `sticky` (boolean) "Dính khi cuộn", cho mọi variant. Bật thì header dính đầu màn hình (`position: sticky`) và co nhỏ khi cuộn. Thiếu field này là không dính, nên trang cũ giữ như cũ. Trên canvas header đứng yên, như "Thanh dính đáy".
+    - `mobileMenu` (select) "Menu trên điện thoại": `chips` (hàng chip cuộn ngang, mặc định khi thiếu) hoặc `burger` (nút ☰ bằng `<details>`, không cần JavaScript).
+    - `phoneIcon` (boolean) "Trên điện thoại, nút thành biểu tượng gọi": chỉ có tác dụng khi link của nút là `phone`; panel nói điều đó.
+    - `hotline`, `hours`, `address` (chữ, chỉ `info_strip` hiện). Hotline hiện là link `tel:`.
+  - **JavaScript:** link là thẻ `<a href="#section-…">` và chạy khi tắt JavaScript. Một client component nhỏ của `@plp/sections` (như `MotionRuntime`, đồng hồ của `offer`) chỉ thêm hai việc: đánh dấu link của section đang xem (`aria-current="location"`) và lớp "đã cuộn" để co nhỏ và đổi nền `overlay`. Không có script của bên thứ ba.
+  - **Mẫu dùng các kiểu mới** (mỗi mẫu đổi thì tăng `version`, ADR-030): mẫu hệ thống chỉ định link menu theo loại section đích và thứ tự của nó trong các section cùng loại; `buildCompositionFromTemplate` đổi thành id thật, như nút dẫn tới liên hệ. Mẫu `menu` và `centered` bật "Dính khi cuộn" (`centered` dùng ☰ trên điện thoại); mẫu `info_strip` không dính vì dải thông tin làm header cao. `overlay` chưa có mẫu nào dùng vì chưa mẫu nào có Hero `background`; 12 mẫu đợt B (TP9) dùng được.
+- **Reason:**
+  - Menu trong trang giúp khách tìm giá, bác sĩ, địa chỉ mà không rời trang; nút chính luôn trong tầm tay khi header dính.
+  - Variant và field tùy chọn, không có styling tự do (bất biến của editor).
+  - Script chỉ làm đẹp thêm; trang vẫn dùng được khi không có JavaScript.
+- **Consequences:**
+  - `navbarContentSchema` thêm 8 field tùy chọn; nội dung đã lưu parse như cũ, hash Marketplace không đổi.
+  - Renderer thêm một client component nhỏ cho header có menu hoặc dính.
+  - Vài mẫu hệ thống lên phiên bản mới.
+
 ---
 
 ## 5. Lát cắt giao hàng
@@ -3808,6 +3837,7 @@ MP2 đi trước MP3: giấy phép miễn phí đủ để làm và kiểm thử
 | TP7b | Section `team`, `credentials`, `gallery` (Mốc 2)                                                                                | 04, 03     | Xong       |
 | TP8  | Ảnh mẫu minh họa (Mốc 2)                                                                                                        | 03, 05     | Xong       |
 | TP9  | 12 mẫu đợt B (Mốc 2)                                                                                                            | 17, 18     | Xong       |
+| TH1  | Thanh điều hướng nhiều kiểu: `menu`, `centered`, `overlay`, `info_strip`, dính khi cuộn, menu trên điện thoại (ADR-039)         | 04, 03, 09 | Xong       |
 
 **Hoàn thành đợt A** khi một E2E chạy xanh toàn bộ chuỗi:
 

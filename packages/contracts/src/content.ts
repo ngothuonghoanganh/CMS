@@ -90,10 +90,15 @@ function isCalendarDate(value: string): boolean {
 export const phoneLinkSchema = z.object({ kind: z.literal('phone'), phone: phoneSchema });
 /** A button that only opens a Zalo chat (the quick contact's Zalo button). */
 export const zaloLinkSchema = z.object({ kind: z.literal('zalo'), phone: phoneSchema });
+/** A link that only scrolls to a section of the same page (a menu item of the navbar, ADR-039). */
+export const sectionLinkSchema = z.object({
+  kind: z.literal('section'),
+  sectionId: z.string().max(40),
+});
 
 export const linkSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('none') }),
-  z.object({ kind: z.literal('section'), sectionId: z.string().max(40) }),
+  sectionLinkSchema,
   z.object({ kind: z.literal('page'), pageId: idSchema }),
   z.object({
     kind: z.literal('url'),

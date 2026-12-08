@@ -80,7 +80,11 @@ describe('text colors', () => {
     expect(colors.length).toBeGreaterThanOrEqual(40);
     for (const { selector, value } of colors) {
       // Over a Hero photo the text is white on a dark overlay, at least 5.4:1 (Hero.module.css).
-      if (selector.startsWith('.overPhoto ') && value === '#ffffff') {
+      // A see-through navbar lies over that same photo and overlay (ADR-039).
+      if (
+        (selector.startsWith('.overPhoto ') || selector.startsWith('[data-navbar-overlay] ')) &&
+        value === '#ffffff'
+      ) {
         continue;
       }
       expect(value, selector).toMatch(CHECKED);

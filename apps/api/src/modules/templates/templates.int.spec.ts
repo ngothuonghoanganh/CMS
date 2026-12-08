@@ -243,7 +243,7 @@ describe('template library', () => {
 
   it('refuses another version with the current one, and an unknown template, creating nothing', async () => {
     const before = await pageCount(smile.id);
-    for (const version of [1, 2, 99]) {
+    for (const version of [1, 2, 3, 4, 99]) {
       const response = await owner
         .post(`/sites/${smile.id}/pages`, fromTemplate(TEMPLATE_ID, version))
         .expect(409);

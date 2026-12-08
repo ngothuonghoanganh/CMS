@@ -1,10 +1,12 @@
 import type { Composition, SectionInstance, ThemePresetId } from '@plp/contracts';
 import { Fragment, type ReactElement, type ReactNode } from 'react';
 import { pageMotionOf, resolveSectionMotion } from '../schema/motion.js';
+import { NAVBAR_MENU_VARIANTS, navbarOverlayActive } from '../schema/sections/navbar.js';
 import { themePresets } from '../schema/themes.js';
 import type { RenderContext } from './context.js';
 import frame from './frame.module.css';
 import { MotionRuntime } from './motion/MotionRuntime.js';
+import { NavbarRuntime } from './navbar/NavbarRuntime.js';
 import motionStyles from './motion/motion.module.css';
 import { renderSectionContent } from './render.js';
 import { SectionFrame } from './SectionFrame.js';
@@ -59,6 +61,18 @@ export function PageView({ composition, themePresetId, ctx, wrapSection }: PageV
   const header = first?.section.type === 'navbar' ? first : undefined;
   const footer = last && last !== header && last.section.type === 'footer' ? last : undefined;
   const body = rendered.filter((entry) => entry !== header && entry !== footer);
+  // A sticky or see-through bar and its script belong to live pages and previews; on the canvas
+  // each section sits in its own wrapper and the bar stays in place (ADR-039).
+  const live = ctx.mode === 'live';
+  const navbar = header?.section;
+  const sticky = live && navbar?.content.sticky === true;
+  const overlay =
+    live &&
+    navbarOverlayActive(composition.sections, (assetId) => ctx.images[assetId] !== undefined);
+  const navbarScript =
+    live &&
+    navbar !== undefined &&
+    (sticky || overlay || NAVBAR_MENU_VARIANTS.includes(navbar.variant));
   return (
     <div
       className={moving ? `${frame.page} ${motionStyles.root}` : frame.page}
@@ -67,6 +81,9 @@ export function PageView({ composition, themePresetId, ctx, wrapSection }: PageV
         'data-motion-root': '',
         ...(motion.reduceOnMobile && { 'data-motion-reduce-mobile': '' }),
       })}
+      {...(navbarScript && { 'data-navbar-root': '' })}
+      {...(sticky && { 'data-navbar-sticky': '' })}
+      {...(overlay && { 'data-navbar-overlay': '' })}
     >
       {header?.node}
       {ctx.mode === 'live' ? (
@@ -76,7 +93,8 @@ export function PageView({ composition, themePresetId, ctx, wrapSection }: PageV
         <div>{body.map((entry) => entry.node)}</div>
       )}
       {footer?.node}
-      {moving && ctx.mode === 'live' ? <MotionRuntime /> : null}
+      {moving && live ? <MotionRuntime /> : null}
+      {navbarScript ? <NavbarRuntime /> : null}
     </div>
   );
 }
