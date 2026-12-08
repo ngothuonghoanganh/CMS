@@ -38,6 +38,8 @@ const entries = [
   ['o-to', 'Minh họa xe ô tô con màu đỏ trong phòng trưng bày'],
   ['homestay-nhat', 'Minh họa phòng kiểu Nhật: chiếu tatami, bàn thấp, cửa giấy và cành đào'],
   ['bai-bien', 'Minh họa bãi biển: cát, ô che nắng, hàng dừa và biển xanh'],
+  ['spa', 'Minh họa phòng spa: giường trị liệu, khăn gấp, đá nóng và nến thơm'],
+  ['dien-mat-troi', 'Minh họa mái nhà lắp tấm pin mặt trời dưới trời nắng'],
 ] as const;
 
 export type SampleImageKey = (typeof entries)[number][0];

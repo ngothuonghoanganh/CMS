@@ -59,12 +59,19 @@ test.describe('G1 · System templates', () => {
       TEMPLATE,
       'Giới thiệu phòng khám',
       'Phòng khám Đông y',
+      'Niềng răng trả góp',
+      'Phòng khám minh bạch',
     ]);
     await page
       .getByRole('complementary', { name: 'Bộ lọc' })
       .getByRole('checkbox', { name: /Có form thu lead/ })
       .check();
-    await expect(results.getByRole('heading', { level: 2 })).toHaveText([TEMPLATE]);
+    // The two dental templates of wave B (TP9) have a form too.
+    await expect(results.getByRole('heading', { level: 2 })).toHaveText([
+      TEMPLATE,
+      'Niềng răng trả góp',
+      'Phòng khám minh bạch',
+    ]);
     await expect(results.getByRole('button', { name: 'Bỏ lọc Có form thu lead' })).toBeVisible();
 
     await results.getByRole('link', { name: `Xem trước ${TEMPLATE}` }).click();

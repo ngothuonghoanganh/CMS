@@ -84,8 +84,8 @@ function visibleTexts(section: SectionInstance): string[] {
 }
 
 describe('the system catalog', () => {
-  it('has 31 templates with stable, unique ids and names', () => {
-    expect(systemTemplates).toHaveLength(31);
+  it('has 43 templates with stable, unique ids and names', () => {
+    expect(systemTemplates).toHaveLength(43);
     expect(new Set(ids).size).toBe(ids.length);
     expect(new Set(systemTemplates.map((template) => template.name)).size).toBe(ids.length);
     for (const template of systemTemplates) {
@@ -219,8 +219,8 @@ describe.each(ids)('template "%s"', (id) => {
     const link = { kind: 'section', sectionId: target.id };
     expect(getAtPath(only(sections, 'hero').content, 'primaryCta.link')).toEqual(link);
     expect(getAtPath(only(sections, 'navbar').content, 'cta.link')).toEqual(link);
-    // So does the button of a call-to-action band (ADR-037).
-    for (const band of sections.filter((section) => section.type === 'cta_band')) {
+    // So does the button of a call-to-action band (ADR-037), and of an offer (TP9).
+    for (const band of sections.filter((section) => ['cta_band', 'offer'].includes(section.type))) {
       expect(getAtPath(band.content, 'cta.link')).toEqual(link);
     }
   });
@@ -295,8 +295,9 @@ describe('design styles (ADR-038)', () => {
       const ofStyle = systemTemplates.filter((template) => template.designStyle === style);
       const theme = THEME_OF[style];
       if (theme === null) {
-        // The 19 templates of wave A (ADR-037) keep the themes they were drawn with.
-        expect(ofStyle, style).toHaveLength(19);
+        // The 19 templates of wave A (ADR-037) keep the themes they were drawn with; the 12 of
+        // wave B (TP9) use the themes of milestone 1.
+        expect(ofStyle, style).toHaveLength(31);
         continue;
       }
       expect(
@@ -331,6 +332,73 @@ describe('design styles (ADR-038)', () => {
     expect(footer.variant).toBe('legal');
     for (const path of ['legalName', 'taxCode', 'license', 'responsible']) {
       expect(getAtPath(footer.content, path), path).toMatch(/^\[.+\]$/);
+    }
+  });
+});
+
+describe('wave B (ADR-038, TP9)', () => {
+  /** The table of milestone 2: each template, its industry, goal and theme. */
+  const WAVE_B = [
+    ['nieng-rang-tra-gop', 'dental_health', 'promo', 'porcelain'],
+    ['phong-kham-minh-bach', 'dental_health', 'lead', 'porcelain'],
+    ['spa-trai-nghiem-dau', 'spa_beauty', 'lead', 'terracotta'],
+    ['spa-uu-dai-mua', 'spa_beauty', 'promo', 'gold_night'],
+    ['noi-that-bao-gia-tron-goi', 'interior_construction', 'lead', 'editorial'],
+    ['nha-mau-tham-quan', 'interior_construction', 'event', 'editorial'],
+    ['o-to-lai-thu-bao-gia', 'automotive', 'lead', 'steel'],
+    ['bat-dong-san-bang-gia', 'real_estate', 'lead', 'gold_night'],
+    ['kiem-tra-trinh-do', 'education', 'lead', 'porcelain'],
+    ['phong-tap-tap-thu', 'fitness', 'promo', 'steel'],
+    ['dien-mat-troi-khao-sat', 'home_services', 'lead', 'mint'],
+    ['nha-hang-dat-ban', 'food_beverage', 'product', 'terracotta'],
+  ] as const;
+
+  it('adds the twelve templates of the table, in the Vietnamese style, after wave A', () => {
+    expect(ids.slice(-WAVE_B.length)).toEqual(WAVE_B.map(([id]) => id));
+    for (const [id, industry, goal, theme] of WAVE_B) {
+      expect(templateOf(id), id).toMatchObject({
+        industry,
+        goal,
+        themePresetId: theme,
+        designStyle: 'vietnam',
+        version: 1,
+      });
+    }
+  });
+
+  it('uses every section type of TP7, and a Hero with a background photo', () => {
+    const used = new Set(
+      WAVE_B.flatMap(([id]) => templateOf(id).sections.map((section) => section.type)),
+    );
+    for (const type of [
+      'offer',
+      'pricing',
+      'location',
+      'team',
+      'credentials',
+      'gallery',
+    ] as const) {
+      expect(used, type).toContain(type);
+    }
+    const heroes = WAVE_B.map(([id]) => only(build(id).sections, 'hero').variant);
+    expect(heroes).toContain('background');
+  });
+
+  it('puts the licence strip on the dental pages, and the total cost beside every instalment', () => {
+    for (const id of ['nieng-rang-tra-gop', 'phong-kham-minh-bach']) {
+      expect(only(build(id).sections, 'credentials').variant, id).toBe('license_strip');
+    }
+    for (const [id] of WAVE_B) {
+      for (const section of build(id).sections) {
+        if (section.type !== 'pricing' || section.variant !== 'installment') {
+          continue;
+        }
+        const items = getAtPath(section.content, 'items');
+        for (const item of Array.isArray(items) ? items : []) {
+          expect(getAtPath(item, 'total'), id).toMatch(/^\[.+\]$/);
+          expect(getAtPath(item, 'rate'), id).toMatch(/^\[.+\]$/);
+        }
+      }
     }
   });
 });

@@ -21,20 +21,22 @@ test.describe('TP2 · Template library v2', () => {
     const { site } = await setUpSite(page.request);
     await setUpLeadCaptureViaApi(page.request, site.id);
 
-    // 1. The library holds 31 system templates; the new industry narrows it to two.
+    // 1. The library holds 43 system templates; the new industry narrows it to four.
     await page.goto(`/workspaces/${site.workspaceId}/templates?site=${site.id}`);
     await expect(page.getByRole('heading', { level: 1, name: 'Templates' })).toBeVisible();
     const tabs = page.getByRole('navigation', { name: 'Nguồn mẫu' });
-    await expect(tabs.getByRole('link', { name: 'Hệ thống · 31' })).toBeVisible();
+    await expect(tabs.getByRole('link', { name: 'Hệ thống · 43' })).toBeVisible();
     await page
       .getByRole('complementary', { name: 'Bộ lọc' })
       .getByRole('checkbox', { name: /Nội thất & xây dựng/ })
       .check();
     const results = page.getByRole('region', { name: 'Kết quả' });
-    // The second is the Nordic one of ADR-038.
+    // The second is the Nordic one of ADR-038, the last two of wave B (TP9).
     await expect(results.getByRole('heading', { level: 2 })).toHaveText([
       TEMPLATE,
       'Nội thất gỗ đóng theo đơn',
+      'Báo giá dự toán trọn gói',
+      'Tham quan nhà mẫu',
     ]);
 
     // 2. A draft from it opens in the editor.

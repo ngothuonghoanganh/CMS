@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#f3e8de"/>
+  <rect y="620" width="1200" height="280" fill="#d9bfa6"/>
+  <g stroke="#c9ab8f" stroke-width="4"><path d="M0 690 h1200 M0 760 h1200 M0 830 h1200"/></g>
+  <!-- arched window with soft light -->
+  <path d="M760 560 V210 a150 150 0 0 1 300 0 V560z" fill="#ffffff"/>
+  <path d="M780 545 V215 a130 130 0 0 1 260 0 V545z" fill="#e8f0e6"/>
+  <path d="M780 470 q70 -60 130 -20 q70 50 130 -10 V545 H780z" fill="#b9d3ae"/>
+  <rect x="905" y="80" width="10" height="465" fill="#ffffff"/>
+  <!-- treatment bed -->
+  <rect x="180" y="470" width="520" height="70" rx="22" fill="#ffffff"/>
+  <rect x="180" y="455" width="520" height="30" rx="15" fill="#efe3d6"/>
+  <rect x="200" y="540" width="24" height="150" fill="#a4785a"/>
+  <rect x="656" y="540" width="24" height="150" fill="#a4785a"/>
+  <rect x="210" y="600" width="460" height="16" fill="#a4785a"/>
+  <!-- folded towels on bed -->
+  <rect x="560" y="420" width="110" height="36" rx="10" fill="#c7d9c5"/>
+  <rect x="570" y="392" width="90" height="30" rx="10" fill="#e9cfc0"/>
+  <!-- side shelf with towels and bottles -->
+  <rect x="60" y="300" width="90" height="390" rx="6" fill="#b48c6c"/>
+  <rect x="72" y="320" width="66" height="34" rx="8" fill="#ffffff"/>
+  <rect x="72" y="358" width="66" height="34" rx="8" fill="#e9cfc0"/>
+  <rect x="80" y="440" width="18" height="50" rx="6" fill="#8fae9a"/>
+  <rect x="106" y="430" width="22" height="60" rx="6" fill="#d7a77f"/>
+  <!-- stones and candle tray -->
+  <rect x="380" y="640" width="300" height="20" rx="10" fill="#8a6a52"/>
+  <ellipse cx="440" cy="628" rx="40" ry="16" fill="#5d5a57"/>
+  <ellipse cx="440" cy="606" rx="30" ry="12" fill="#77736f"/>
+  <ellipse cx="440" cy="590" rx="20" ry="8" fill="#908b86"/>
+  <rect x="540" y="590" width="40" height="50" rx="8" fill="#fbf6ee"/>
+  <path d="M560 560 q12 18 0 30 q-12 -12 0 -30z" fill="#f0b44c"/>
+  <rect x="610" y="604" width="34" height="36" rx="8" fill="#fbf6ee"/>
+  <path d="M627 578 q10 14 0 24 q-10 -10 0 -24z" fill="#f0b44c"/>
+  <!-- orchid plant -->
+  <rect x="1080" y="560" width="80" height="80" rx="10" fill="#ffffff"/>
+  <path d="M1120 560 q-20 -120 10 -220" stroke="#6f8c5f" stroke-width="6" fill="none"/>
+  <circle cx="1128" cy="350" r="18" fill="#e6a9c4"/><circle cx="1110" cy="400" r="18" fill="#e6a9c4"/><circle cx="1134" cy="450" r="16" fill="#efc1d5"/>
+  <path d="M1120 560 q-60 -20 -70 -60 q50 10 70 60z M1120 560 q60 -20 70 -60 q-50 10 -70 60z" fill="#7fa36c"/>
+</svg>

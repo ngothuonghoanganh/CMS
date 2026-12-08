@@ -3597,6 +3597,12 @@ docs/design/plp-ux-v1 thiết kế UX (chỉ đọc)
     | Tập thử 3 buổi                | Thể hình            | Ưu đãi             | Lửa thép |
     | Khảo sát điện mặt trời áp mái | Dịch vụ tại nhà     | Thu lead           | Bạc hà   |
     | Thực đơn và đặt bàn           | Nhà hàng & F&B      | Giới thiệu dịch vụ | Đất nung |
+
+  - **Chi tiết khi làm (TP9, 2026-12-08):**
+    - 12 mẫu nằm cuối `systemTemplates`, sau đợt A, tổng cộng 43 mẫu. Mẫu nào cũng dùng ít nhất một section của TP7: `offer`, `pricing` (`installment` ghi tổng chi phí và lãi suất cạnh số tiền mỗi tháng), `team`, `credentials` (`license_strip` ở hai mẫu nha khoa), `location`, `gallery`.
+    - Thêm 2 ảnh mẫu `spa` và `dien-mat-troi`, nâng danh mục lên 16 ảnh. Hero `background` ("Ưu đãi theo mùa cao cấp", "Tham quan nhà mẫu") và khung ảnh của section mới để trống chờ ảnh thật của doanh nghiệp.
+    - Nút của section `offer` dẫn tới form, hoặc tới nút Gọi / Zalo, như nút Hero, thanh điều hướng và dải kêu gọi.
+    - "Thực đơn và đặt bàn" có mục tiêu `product` (nhãn "Giới thiệu dịch vụ") và không có form; nút dẫn tới thanh Gọi / Zalo. Chuyển động theo ngành (ADR-032).
 - **Ngoài phạm vi:** form có câu hỏi chọn nhanh (cần sửa ADR-016, chưa chốt), mã QR, bộ đếm số đăng ký, mẫu theo mùa, đợt C.
 - **Reason:**
   - Một phong cách khác ở hình khối và kiểu chữ chứ không chỉ ở màu. Gói những thứ đó vào preset thì đa dạng mà vẫn không có styling tự do.
@@ -3801,7 +3807,7 @@ MP2 đi trước MP3: giấy phép miễn phí đủ để làm và kiểm thử
 | TP7a | Section `offer`, `pricing`, `location`, field `date` và `number`, kiểm tra `offer_expired`, đếm ngược ở renderer (Mốc 2)        | 04, 03, 09 | Xong       |
 | TP7b | Section `team`, `credentials`, `gallery` (Mốc 2)                                                                                | 04, 03     | Xong       |
 | TP8  | Ảnh mẫu minh họa (Mốc 2)                                                                                                        | 03, 05     | Xong       |
-| TP9  | 12 mẫu đợt B (Mốc 2)                                                                                                            | 17, 18     | Chưa làm   |
+| TP9  | 12 mẫu đợt B (Mốc 2)                                                                                                            | 17, 18     | Xong       |
 
 **Hoàn thành đợt A** khi một E2E chạy xanh toàn bộ chuỗi:
 
